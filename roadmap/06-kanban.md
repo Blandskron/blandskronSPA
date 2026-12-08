@@ -8,7 +8,7 @@ Tamaños: **S** ≤ 2 h · **M** ≤ 1 día · **L** ≤ 3 días. **[DUEÑO]** =
 
 | Backlog | Listo para tomar | En curso | En revisión | Hecho |
 | --- | --- | --- | --- | --- |
-| BSK-016 · BSK-017 · BSK-030 … BSK-034 · BSK-041 … BSK-050 · BSK-056 … BSK-060 · BSK-062 … BSK-091 | BSK-001 [DUEÑO] · BSK-002 [DUEÑO] · BSK-003 [DUEÑO] · BSK-004 [DUEÑO] · BSK-014 · BSK-015 · BSK-021 · BSK-022 · BSK-023 · BSK-024 · BSK-025 · BSK-040 · BSK-055 · BSK-061 | | BSK-013 | BSK-020 · BSK-010 · BSK-011 · BSK-012 |
+| BSK-016 · BSK-017 · BSK-030 … BSK-034 · BSK-041 … BSK-050 · BSK-056 … BSK-060 · BSK-062 … BSK-091 | BSK-001 [DUEÑO] · BSK-002 [DUEÑO] · BSK-003 [DUEÑO] · BSK-004 [DUEÑO] · BSK-015 · BSK-021 · BSK-022 · BSK-023 · BSK-024 · BSK-025 · BSK-040 · BSK-055 · BSK-061 | | BSK-014 | BSK-020 · BSK-010 · BSK-011 · BSK-012 · BSK-013 |
 
 > Para mover una tarjeta, edita esta tabla y agrega una línea al **Registro** al final del archivo.
 >
@@ -52,11 +52,6 @@ Tamaños: **S** ≤ 2 h · **M** ≤ 1 día · **L** ≤ 3 días. **[DUEÑO]** =
 ---
 
 ## E1 · Sistema visual Blandskron v2 (`D-15`)
-
-### BSK-013 · Sprite de íconos
-- **Tamaño:** M · **Depende de:** 020 · **Leer:** [03 §6](03-design-system.md#6-iconografía-webstaticiconsspritesvg)
-- **Pasos:** crear `web/static/icons/sprite.svg` con todos los `<symbol>` del diseño v2 (`flecha-der`, `ok`, `simbolo-b`, `documento`, `capas`, `buscar`, `agente`, `rayo`, `equipo`, `engranaje`, `caja`, `brujula`, `sol`, `luna`) y los de interfaz (`flecha-abajo`, `externo`, `correo`, `menu`, `cerrar`, `mas`, `alerta`, `monitor`, `descargar`), usando `currentColor` sin colores fijos y `< 1 KB` por símbolo. Copiar `public/brand/whatsapp-glyph.svg` a `web/static/brand/whatsapp-glyph.svg`.
-- **Aceptación:** todos los íconos aparecen en `/_cota/`; no hay colores hexadecimales fijos en `sprite.svg`; cada `<symbol>` pesa `< 1 KB`.
 
 ### BSK-014 · Separador B
 - **Tamaño:** S · **Depende de:** 011 · **Leer:** [03 §5.1](03-design-system.md) y `blandskron-cl-landing-v2.html`
@@ -283,3 +278,6 @@ Tamaños: **S** ≤ 2 h · **M** ≤ 1 día · **L** ≤ 3 días. **[DUEÑO]** =
 | 2026-12-08 | BSK-012 | → Hecho | Gemini · Bastián | `base.css` y página `/_cota/`. Se aprueba `D-15` (diseño v2 en todo el sitio). |
 | 2026-12-08 | BSK-013 | En curso → En revisión | Gemini | `sprite.svg` (23 símbolos), `whatsapp-glyph.svg` y alineación de fuentes, tokens y base a la v2. |
 | 2026-12-08 | — | — | Claude | Limpieza: se retiran tarjetas hechas, la maqueta Cota (`muestra-cota/`) y `PROMPT-AGENTE.md`, obsoletos tras `D-15`. |
+| 2026-12-08 | BSK-013 | En revisión → Hecho | Bastián | Aprobada; retirada del detalle del tablero. |
+| 2026-12-08 | BSK-014 | Listo para tomar → En curso | Gemini | Inicia componente `_separador.html` y estilos `.sep` en `components.css`. |
+| 2026-12-08 | BSK-014 | En curso → En revisión | Gemini | Crea `templates/components/_separador.html` (símbolo B 17×31 exacto, `aria-hidden="true"`), `static/css/components.css` (`.sep`, `.sep-line`, `.sep-mark`), vista previa en `/_cota/` y pruebas en `test_separador.py`. |

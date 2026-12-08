@@ -1,0 +1,29 @@
+/* Sistema de diseño Blandskron Corporativo v2 · Componentes reutilizables (03-design-system.md §5) */
+@layer components {
+  /* §5.1 Separador Blandskron (símbolo B 17×31) */
+  .sep {
+    display: flex;
+    align-items: center;
+    gap: 1.375rem;
+    max-width: var(--max);
+    margin-inline: auto;
+    padding-inline: var(--pad);
+  }
+
+  .sep-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--sep-line));
+
+    &:last-child {
+      background: linear-gradient(90deg, var(--sep-line), transparent);
+    }
+  }
+
+  .sep-mark {
+    width: 1.0625rem;
+    height: 1.9375rem;
+    color: var(--accent-text);
+    flex: none;
+  }
+}

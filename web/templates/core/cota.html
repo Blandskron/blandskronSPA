@@ -9,6 +9,7 @@
   <link rel="preload" href="{% static 'fonts/inter-var.woff2' %}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{% static 'css/tokens.css' %}">
   <link rel="stylesheet" href="{% static 'css/base.css' %}">
+  <link rel="stylesheet" href="{% static 'css/components.css' %}">
 </head>
 <body class="no-js">
   <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -39,6 +40,8 @@
         </p>
       </div>
     </section>
+
+    {% include "components/_separador.html" %}
 
     <section class="sec sec--compact alt" id="guia-reticula" aria-labelledby="guia-reticula-titulo">
       <div class="wrap guia-stack">
