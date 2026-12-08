@@ -8,7 +8,7 @@ Tamaños: **S** ≤ 2 h · **M** ≤ 1 día · **L** ≤ 3 días. **[DUEÑO]** =
 
 | Backlog | Listo para tomar | En curso | En revisión | Hecho |
 | --- | --- | --- | --- | --- |
-| BSK-010 … BSK-091 | BSK-001 [DUEÑO] · BSK-002 [DUEÑO] · BSK-003 [DUEÑO] · BSK-004 [DUEÑO] | | BSK-020 | |
+| BSK-011 · BSK-012 · BSK-014 … BSK-017 · BSK-030 … BSK-034 · BSK-041 … BSK-050 · BSK-056 … BSK-060 · BSK-062 … BSK-091 | BSK-001 [DUEÑO] · BSK-002 [DUEÑO] · BSK-003 [DUEÑO] · BSK-004 [DUEÑO] · BSK-013 · BSK-021 · BSK-022 · BSK-023 · BSK-024 · BSK-025 · BSK-040 · BSK-055 · BSK-061 | | BSK-010 | BSK-020 |
 
 > Para mover una tarjeta, edita esta tabla y agrega una línea al **Registro** al final del archivo.
 
@@ -316,3 +316,6 @@ Tamaños: **S** ≤ 2 h · **M** ≤ 1 día · **L** ≤ 3 días. **[DUEÑO]** =
 | 2026-12-08 | — | — | Claude | Roadmap creado. |
 | 2026-12-08 | BSK-020 | Listo para tomar → En curso | Gemini | Inicia andamiaje del proyecto Django en `web/`. |
 | 2026-12-08 | BSK-020 | En curso → En revisión | Gemini | Crea proyecto Django 6.0.11 en `web/` con apps `core`, `servicios`, `casos` y `contacto`, `settings.py`, `requirements*.txt`, `example.env`, `pyproject.toml` y `.gitignore`. Verificados `check`, `check --deploy` (solo W021), `migrate`, `makemigrations --check`, `ruff` y `pytest` (2 pruebas). |
+| 2026-12-08 | BSK-020 | En revisión → Hecho | Bastián | Aprobada al indicar continuar; flujo unificado con push directo a `main`. |
+| 2026-12-08 | BSK-010 | Backlog → En curso | Gemini | Desbloqueada por BSK-020; inicia autohospedaje y subconjunto WOFF2 de fuentes. |
+| 2026-12-08 | BSK-010 | En curso → En revisión | Gemini | Genera 5 fuentes WOFF2 con subconjunto latino (214,5 KiB ≤ 220 KB), copia 3 licencias OFL, documenta comandos en `web/static/fonts/README.md` y agrega pruebas en `test_fonts.py`. |
