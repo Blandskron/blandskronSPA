@@ -1,0 +1,1 @@
+"""Vistas públicas de casos."""
