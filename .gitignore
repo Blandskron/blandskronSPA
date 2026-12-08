@@ -28,3 +28,7 @@ __pycache__/
 .ruff_cache/
 *.sqlite3
 web/staticfiles/
+
+# Carpetas locales de referencia (nunca versionar: contienen secretos o borradores privados)
+/blandskron-web-2026/
+/propuesta-landing-comercial/

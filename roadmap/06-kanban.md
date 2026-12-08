@@ -11,6 +11,8 @@ Tamaños: **S** ≤ 2 h · **M** ≤ 1 día · **L** ≤ 3 días. **[DUEÑO]** =
 | BSK-016 · BSK-017 · BSK-030 … BSK-034 · BSK-041 … BSK-050 · BSK-056 … BSK-060 · BSK-062 … BSK-091 | BSK-001 [DUEÑO] · BSK-002 [DUEÑO] · BSK-003 [DUEÑO] · BSK-004 [DUEÑO] · BSK-014 · BSK-015 · BSK-021 · BSK-022 · BSK-023 · BSK-024 · BSK-025 · BSK-040 · BSK-055 · BSK-061 | | BSK-013 | BSK-020 · BSK-010 · BSK-011 · BSK-012 |
 
 > Para mover una tarjeta, edita esta tabla y agrega una línea al **Registro** al final del archivo.
+>
+> Las tarjetas en *Hecho* se retiran del detalle para mantener el tablero corto; su historial queda en el Registro y en `git log`.
 
 ### Épicas
 
@@ -51,21 +53,6 @@ Tamaños: **S** ≤ 2 h · **M** ≤ 1 día · **L** ≤ 3 días. **[DUEÑO]** =
 
 ## E1 · Sistema visual Blandskron v2 (`D-15`)
 
-### BSK-010 · Fuentes autohospedadas
-- **Tamaño:** M · **Depende de:** 020 · **Leer:** [03 §3](03-design-system.md#3-tipografía)
-- **Pasos:** subconjunto latino WOFF2 de **Manrope** (`manrope-var.woff2`), **Inter** (`inter-var.woff2`) e **IBM Plex Mono** (`plex-mono-400.woff2`, `plex-mono-500.woff2`), licencias OFL en `web/static/fonts/licencias/` y comandos documentados en `web/static/fonts/README.md`.
-- **Aceptación:** peso total ≤ 220 KB; soporte completo de caracteres en español; cero peticiones a Google Fonts CDN.
-
-### BSK-011 · tokens.css
-- **Tamaño:** M · **Depende de:** 010 · **Leer:** [03 §2–§4](03-design-system.md)
-- **Pasos:** `web/static/css/tokens.css` en `@layer tokens` con primitivos del Manual de marca v1.0 (`#4A148C`, `#2E0B59`, `#6D28D9`, `#7C3AED`, `#A78BFA`, `#C4B5FD`), semánticos claro/oscuro + `prefers-color-scheme`, `@font-face` con fallbacks métricos, escala tipográfica, radios y movimiento.
-- **Aceptación:** ningún color hexadecimal `#...` fuera de `tokens.css` en `web/static/css/`; contrastes de texto verificados por prueba automática (WCAG AA).
-
-### BSK-012 · base.css
-- **Tamaño:** M · **Depende de:** 011
-- **Pasos:** reset moderno, tipografía base (`body` en Inter, `h1`–`h4` en Manrope, `.eyebrow` en Plex Mono, `.h-xl`, `.h-l`, `.lead`), contenedor `.wrap`/`.contenedor`, secciones `.sec`, `:focus-visible`, `.sr-only`, `.skip`, `.reveal` (visible en `.no-js`) y `prefers-reduced-motion: reduce`; página inicial `/_cota/`.
-- **Aceptación:** `/_cota/` responde 200 en `DEBUG=True` (404 en `DEBUG=False`) y renderiza sin desborde horizontal a 320, 768 y 1440 px en ambos temas.
-
 ### BSK-013 · Sprite de íconos
 - **Tamaño:** M · **Depende de:** 020 · **Leer:** [03 §6](03-design-system.md#6-iconografía-webstaticiconsspritesvg)
 - **Pasos:** crear `web/static/icons/sprite.svg` con todos los `<symbol>` del diseño v2 (`flecha-der`, `ok`, `simbolo-b`, `documento`, `capas`, `buscar`, `agente`, `rayo`, `equipo`, `engranaje`, `caja`, `brujula`, `sol`, `luna`) y los de interfaz (`flecha-abajo`, `externo`, `correo`, `menu`, `cerrar`, `mas`, `alerta`, `monitor`, `descargar`), usando `currentColor` sin colores fijos y `< 1 KB` por símbolo. Copiar `public/brand/whatsapp-glyph.svg` a `web/static/brand/whatsapp-glyph.svg`.
@@ -94,9 +81,6 @@ Tamaños: **S** ≤ 2 h · **M** ≤ 1 día · **L** ≤ 3 días. **[DUEÑO]** =
 ---
 
 ## E2 · Base Django
-
-### BSK-020 · Andamiaje del proyecto en `web/`
-- **Tamaño:** M · **Depende de:** — · **Estado:** Hecho.
 
 ### BSK-021 · Seguridad y CSP
 - **Tamaño:** M · **Depende de:** 020 · **Leer:** [04 §5](04-arquitectura-django.md), `.com/blandskron/security.py` y `links.py`
@@ -293,15 +277,9 @@ Tamaños: **S** ≤ 2 h · **M** ≤ 1 día · **L** ≤ 3 días. **[DUEÑO]** =
 
 | Fecha | Tarjeta | De → a | Quién | Nota |
 | --- | --- | --- | --- | --- |
-| 2026-12-08 | — | — | Claude | Roadmap inicial creado. |
-| 2026-12-08 | BSK-020 | Listo para tomar → En curso | Gemini | Inicia andamiaje del proyecto Django en `web/`. |
-| 2026-12-08 | BSK-020 | En curso → En revisión | Gemini | Crea proyecto Django 6.0.11 en `web/` con 4 apps, `settings.py`, `requirements*.txt`, `example.env`, `pyproject.toml` y `.gitignore`. |
-| 2026-12-08 | BSK-020 | En revisión → Hecho | Bastián | Aprobada; flujo directo en `main`. |
-| 2026-12-08 | BSK-010 | Backlog → En revisión | Gemini | Fuentes WOFF2 autohospedadas iniciales y licencias OFL. |
-| 2026-12-08 | BSK-010 | En revisión → Hecho | Bastián | Aprobada. |
-| 2026-12-08 | BSK-011 | Backlog → En revisión | Gemini | `tokens.css` inicial y pruebas de contraste. |
-| 2026-12-08 | BSK-011 | En revisión → Hecho | Bastián | Aprobada. |
-| 2026-12-08 | BSK-012 | Backlog → En revisión | Gemini | `base.css` inicial y página `/_cota/`. |
-| 2026-12-08 | BSK-012 | En revisión → Hecho | Bastián | Aprobada junto con decisión `D-15`: adoptar el diseño completo de `propuesta-landing-comercial/blandskron-cl-landing-v2.html` (Manual de marca v1.0, 8 soluciones, Casos según `D-03`) y alinear `roadmap/` + `BSK-010..012`. |
-| 2026-12-08 | BSK-013 | Listo para tomar → En curso | Gemini | Alinea `roadmap/` y `BSK-010..012` al diseño v2 e inicia `web/static/icons/sprite.svg` + `whatsapp-glyph.svg`. |
-| 2026-12-08 | BSK-013 | En curso → En revisión | Gemini | Crea `web/static/icons/sprite.svg` (23 símbolos `< 1 KB` con `currentColor`) y `web/static/brand/whatsapp-glyph.svg`, alinea fuentes (Manrope + Inter + Plex Mono, 81,9 KiB), `tokens.css` y `base.css` a `blandskron-cl-landing-v2.html`, y verifica en navegador y 15 pruebas. |
+| 2026-12-08 | BSK-020 | → Hecho | Gemini · Bastián | Proyecto Django 6.0 en `web/` con 4 apps, `settings.py`, `requirements*.txt`, `example.env` y `pyproject.toml`. |
+| 2026-12-08 | BSK-010 | → Hecho | Gemini · Bastián | Fuentes WOFF2 autohospedadas (Manrope, Inter, Plex Mono) y licencias OFL. |
+| 2026-12-08 | BSK-011 | → Hecho | Gemini · Bastián | `tokens.css` del Manual v1.0 y pruebas de contraste. |
+| 2026-12-08 | BSK-012 | → Hecho | Gemini · Bastián | `base.css` y página `/_cota/`. Se aprueba `D-15` (diseño v2 en todo el sitio). |
+| 2026-12-08 | BSK-013 | En curso → En revisión | Gemini | `sprite.svg` (23 símbolos), `whatsapp-glyph.svg` y alineación de fuentes, tokens y base a la v2. |
+| 2026-12-08 | — | — | Claude | Limpieza: se retiran tarjetas hechas, la maqueta Cota (`muestra-cota/`) y `PROMPT-AGENTE.md`, obsoletos tras `D-15`. |

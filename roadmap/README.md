@@ -47,7 +47,7 @@ BSK-020..025 (base Django)     ──┘                                     ├
 
 - Todas las dependencias están en *Hecho*.
 - Las decisiones citadas tienen respuesta o un valor por defecto aplicable en [07-decisiones.md](07-decisiones.md).
-- Los archivos de referencia existen (`blandskron-web-2026/` para piezas backend reutilizables y `propuesta-landing-comercial/blandskron-cl-landing-v2.html` para el diseño).
+- Los archivos de referencia existen (`blandskron-web-2026/` para piezas backend reutilizables y `propuesta-landing-comercial/blandskron-cl-landing-v2.html` para el diseño). Ambas carpetas son **locales y están en `.gitignore`**: el repositorio es público y `blandskron-web-2026/` contiene `.env` y la base SQLite. Nunca las agregues a git.
 
 ## Definición de «hecho» (aplica a toda tarjeta de código)
 
