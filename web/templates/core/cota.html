@@ -1,0 +1,87 @@
+{% load static %}<!doctype html>
+<html lang="es-CL"{% if tema %} data-theme="{{ tema }}"{% endif %}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Sistema de diseño Cota · BLANDSKRON SpA</title>
+  <link rel="preload" href="{% static 'fonts/archivo-var.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{% static 'fonts/source-serif-4-var.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{% static 'css/tokens.css' %}">
+  <link rel="stylesheet" href="{% static 'css/base.css' %}">
+</head>
+<body>
+  <a class="saltar-contenido" href="#contenido">Saltar al contenido principal</a>
+
+  <header class="contenedor">
+    <div class="barra-temas">
+      <span class="texto-datos texto-meta">BLANDSKRON SpA · Referencia Cota</span>
+      <nav aria-label="Vista previa de tema">
+        <a href="{% url 'core:cota' %}">Sistema</a>
+        ·
+        <a href="{% url 'core:cota' %}?tema=light">Tema claro (papel)</a>
+        ·
+        <a href="{% url 'core:cota' %}?tema=dark">Tema oscuro (cianotipo)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="contenedor bloque-vertical" tabindex="-1">
+    <section class="hoja" aria-labelledby="cota-tipografia">
+      <div class="hoja__rotulo">
+        <span class="texto-datos texto-meta">Hoja 01 de 03</span>
+        <span class="texto-chico">Tipografía</span>
+      </div>
+      <div class="hoja__contenido">
+        <p class="texto-datos texto-meta">BLANDSKRON SpA · Ingeniería de software · Santiago de Chile</p>
+        <h1 id="cota-tipografia">Software a medida, <em>medido</em> antes de construirlo.</h1>
+        <p class="texto-entrada">
+          Desarrollamos sistemas, integraciones e inteligencia artificial para empresas que ya saben qué proceso les cuesta tiempo o dinero. Primero medimos ese problema.
+        </p>
+        <h2>Cinco servicios, un mismo método.</h2>
+        <h3>01 · Software a medida</h3>
+        <p class="texto-lectura">
+          Cuando una planilla o un sistema genérico ya no alcanza, construimos la herramienta que tu proceso necesita. La diseñamos para que tu equipo la pueda mantener, no para depender de nosotros.
+        </p>
+        <p>
+          Párrafo de interfaz en Archivo con <a href="#cota-reticula">enlace de prueba</a> y medida máxima de 62 caracteres por línea.
+        </p>
+        <p class="texto-datos texto-meta">Cota referencial · 1 a 2 semanas · 0123456789</p>
+        <p class="texto-chico texto-secundario">Plazos referenciales; se confirman en el diagnóstico.</p>
+      </div>
+    </section>
+
+    <section id="cota-reticula" class="hoja" aria-labelledby="cota-reticula-titulo">
+      <div class="hoja__rotulo">
+        <span class="texto-datos texto-meta">Hoja 02 de 03</span>
+        <span class="texto-chico">Retícula 3 + 9</span>
+      </div>
+      <div class="hoja__contenido">
+        <h2 id="cota-reticula-titulo">Doce columnas en escritorio, seis en tableta y cuatro en móvil.</h2>
+        <p class="texto-secundario">
+          Por debajo de 1024 px el rótulo de hoja queda sobre el titular; desde 1024 px ocupa las columnas 1 a 3 y el contenido las columnas 4 a 12.
+        </p>
+        <div class="reticula" aria-label="Demostración de 12 columnas">
+          {% for col in columnas %}
+          <div class="reticula__celda texto-datos">{{ col|stringformat:"02d" }}</div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section class="hoja" aria-labelledby="cota-utilidades-titulo">
+      <div class="hoja__rotulo">
+        <span class="texto-datos texto-meta">Hoja 03 de 03</span>
+        <span class="texto-chico">Accesibilidad</span>
+      </div>
+      <div class="hoja__contenido">
+        <h2 id="cota-utilidades-titulo">Foco visible, selección y texto para lectores de pantalla.</h2>
+        <p>
+          Prueba el recorrido con teclado sobre <a href="#cota-tipografia">este enlace interno</a> para verificar el anillo de foco en cobre, o selecciona texto para comprobar el tinte de selección.
+          <span class="sr-only">Texto exclusivo para lectores de pantalla.</span>
+        </p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

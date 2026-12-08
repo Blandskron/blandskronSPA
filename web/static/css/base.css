@@ -1,0 +1,327 @@
+/* Sistema de diseño Cota · Base, tipografía y retícula (03-design-system.md §3–§5) */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    border-radius: var(--radio-cero);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    background-color: var(--fondo);
+    color: var(--tinta);
+  }
+
+  body {
+    margin: var(--e-0);
+    min-height: 100vh;
+    background-color: var(--fondo);
+    color: var(--tinta);
+    font-family: var(--fuente-ui);
+    font-size: var(--t-base);
+    font-weight: 400;
+    font-stretch: 100%;
+    line-height: var(--lh-base);
+    overflow-wrap: break-word;
+    transition:
+      background-color var(--m-normal) var(--m-curva),
+      color var(--m-normal) var(--m-curva);
+  }
+
+  img,
+  svg,
+  picture,
+  video,
+  canvas {
+    display: block;
+    max-width: 100%;
+  }
+
+  img {
+    height: auto;
+  }
+
+  input,
+  button,
+  textarea,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  p,
+  figure,
+  blockquote,
+  dl,
+  dd,
+  ul,
+  ol {
+    margin: var(--e-0);
+  }
+
+  ul[role="list"],
+  ol[role="list"] {
+    list-style: none;
+    padding: var(--e-0);
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+  }
+
+  /* §3.1 Tipografía jerárquica */
+  h1 {
+    font-family: var(--fuente-ui);
+    font-size: var(--t-h1);
+    font-weight: 650;
+    font-stretch: 72%;
+    line-height: var(--lh-h1);
+    letter-spacing: var(--ls-h1);
+  }
+
+  h2 {
+    font-family: var(--fuente-ui);
+    font-size: var(--t-h2);
+    font-weight: 600;
+    font-stretch: 75%;
+    line-height: var(--lh-h2);
+  }
+
+  h3 {
+    font-family: var(--fuente-ui);
+    font-size: var(--t-h3);
+    font-weight: 600;
+    font-stretch: 100%;
+    line-height: var(--lh-h3);
+  }
+
+  p {
+    max-width: var(--medida-parrafo);
+    line-height: var(--lh-base);
+  }
+
+  em {
+    font-style: italic;
+  }
+
+  :is(h1, h2, h3) em {
+    font-family: var(--fuente-lectura);
+    font-style: italic;
+    font-weight: 400;
+    font-stretch: 100%;
+    color: inherit;
+  }
+
+  a {
+    color: var(--acento);
+    text-decoration-line: underline;
+    text-decoration-thickness: var(--borde-fino);
+    text-underline-offset: var(--subrayado-offset);
+    transition:
+      text-decoration-thickness var(--m-rapido) var(--m-curva),
+      color var(--m-rapido) var(--m-curva);
+
+    &:hover {
+      text-decoration-thickness: var(--borde-foco);
+    }
+
+    &:visited {
+      color: var(--acento);
+    }
+  }
+
+  .texto-lectura {
+    font-family: var(--fuente-lectura);
+    font-size: var(--t-base);
+    line-height: var(--lh-base);
+    max-width: var(--medida-parrafo);
+  }
+
+  .texto-entrada {
+    font-family: var(--fuente-lectura);
+    font-size: var(--t-entrada);
+    line-height: var(--lh-entrada);
+    max-width: var(--medida-entrada);
+    color: var(--tinta-2);
+  }
+
+  .texto-datos {
+    font-family: var(--fuente-datos);
+    font-size: var(--t-meta);
+    letter-spacing: var(--ls-meta);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .texto-chico {
+    font-size: var(--t-chico);
+  }
+
+  .texto-secundario {
+    color: var(--tinta-2);
+  }
+
+  .texto-meta {
+    color: var(--tinta-3);
+  }
+
+  /* §4.2 Retícula y patrón de sección («hoja») */
+  .contenedor {
+    width: min(var(--contenedor-max), calc(100% - (2 * var(--contenedor-margen))));
+    margin-inline: auto;
+  }
+
+  .reticula {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--calle);
+  }
+
+  .reticula__celda {
+    min-width: 0;
+    padding: var(--e-2) var(--e-1);
+    border: var(--borde-fino) solid var(--linea);
+    background-color: var(--fondo-alterno);
+    text-align: center;
+  }
+
+  .hoja {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--e-3);
+    column-gap: var(--calle);
+    border-top: var(--borde-fino) solid var(--linea-fuerte);
+    padding-block-start: var(--e-5);
+  }
+
+  .hoja + .hoja {
+    margin-block-start: var(--espacio-seccion);
+  }
+
+  .hoja--sin-regla,
+  .separador + .hoja {
+    border-top: none;
+  }
+
+  .hoja__rotulo {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-1);
+  }
+
+  .hoja__contenido {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-6);
+  }
+
+  .bloque-vertical {
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-4);
+    padding-block: var(--e-8);
+  }
+
+  .barra-temas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-4);
+    padding-block: var(--e-4);
+    border-bottom: var(--borde-fino) solid var(--linea-fuerte);
+    align-items: center;
+  }
+
+  @media (min-width: 40rem) {
+    .reticula {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .reticula {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .hoja {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      row-gap: var(--calle);
+    }
+
+    .hoja__rotulo {
+      grid-column: 1 / 4;
+    }
+
+    .hoja__contenido {
+      grid-column: 4 / 13;
+    }
+  }
+
+  /* Foco accesible, selección y utilidades */
+  :focus-visible {
+    outline: var(--borde-foco) solid var(--foco);
+    outline-offset: var(--foco-offset);
+  }
+
+  ::selection {
+    background-color: var(--acento-tinte);
+    color: var(--tinta);
+  }
+
+  .sr-only {
+    position: absolute;
+    width: var(--borde-fino);
+    height: var(--borde-fino);
+    padding: var(--e-0);
+    margin: calc(-1 * var(--borde-fino));
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: var(--e-0);
+  }
+
+  .saltar-contenido {
+    position: absolute;
+    inset-block-start: var(--e-2);
+    inset-inline-start: var(--e-2);
+    z-index: 100;
+    padding: var(--e-3) var(--e-4);
+    background-color: var(--boton-fondo);
+    color: var(--boton-tinta);
+    border: var(--borde-fino) solid var(--linea-fuerte);
+    text-decoration: none;
+
+    &:not(:focus) {
+      width: var(--borde-fino);
+      height: var(--borde-fino);
+      padding: var(--e-0);
+      margin: calc(-1 * var(--borde-fino));
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+
+  /* §5 Movimiento reducido */
+  @media (prefers-reduced-motion: reduce) {
+    html:focus-within {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: var(--m-cero) !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: var(--m-cero) !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

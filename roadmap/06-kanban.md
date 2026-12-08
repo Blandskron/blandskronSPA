@@ -8,7 +8,7 @@ Tamaños: **S** ≤ 2 h · **M** ≤ 1 día · **L** ≤ 3 días. **[DUEÑO]** =
 
 | Backlog | Listo para tomar | En curso | En revisión | Hecho |
 | --- | --- | --- | --- | --- |
-| BSK-012 · BSK-014 … BSK-017 · BSK-030 … BSK-034 · BSK-041 … BSK-050 · BSK-056 … BSK-060 · BSK-062 … BSK-091 | BSK-001 [DUEÑO] · BSK-002 [DUEÑO] · BSK-003 [DUEÑO] · BSK-004 [DUEÑO] · BSK-013 · BSK-021 · BSK-022 · BSK-023 · BSK-024 · BSK-025 · BSK-040 · BSK-055 · BSK-061 | | BSK-011 | BSK-020 · BSK-010 |
+| BSK-015 … BSK-017 · BSK-030 … BSK-034 · BSK-041 … BSK-050 · BSK-056 … BSK-060 · BSK-062 … BSK-091 | BSK-001 [DUEÑO] · BSK-002 [DUEÑO] · BSK-003 [DUEÑO] · BSK-004 [DUEÑO] · BSK-013 · BSK-014 · BSK-021 · BSK-022 · BSK-023 · BSK-024 · BSK-025 · BSK-040 · BSK-055 · BSK-061 | | BSK-012 | BSK-020 · BSK-010 · BSK-011 |
 
 > Para mover una tarjeta, edita esta tabla y agrega una línea al **Registro** al final del archivo.
 
@@ -322,3 +322,6 @@ Tamaños: **S** ≤ 2 h · **M** ≤ 1 día · **L** ≤ 3 días. **[DUEÑO]** =
 | 2026-12-08 | BSK-010 | En revisión → Hecho | Bastián | Aprobada al indicar continuar. |
 | 2026-12-08 | BSK-011 | Backlog → En curso | Gemini | Desbloqueada por BSK-010; inicia creación de `web/static/css/tokens.css`. |
 | 2026-12-08 | BSK-011 | En curso → En revisión | Gemini | Crea `web/static/css/tokens.css` en `@layer tokens` con primitivos, semánticos claro/oscuro/`prefers-color-scheme`, escala tipográfica, espaciado, movimiento y `@font-face` con fallbacks métricos; agrega `test_tokens.py`. |
+| 2026-12-08 | BSK-011 | En revisión → Hecho | Bastián | Aprobada al indicar continuar. |
+| 2026-12-08 | BSK-012 | Backlog → En curso | Gemini | Desbloqueada por BSK-011 (junto con BSK-014 en Listo para tomar); inicia `base.css` y vista inicial `/_cota/`. |
+| 2026-12-08 | BSK-012 | En curso → En revisión | Gemini | Crea `web/static/css/base.css` en `@layer base` y página `/_cota/` (404 con `DEBUG=False`); revisada en navegador a 320, 390, 768, 1024 y 1440 px en temas claro y oscuro sin desborde horizontal. |
