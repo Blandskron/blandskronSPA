@@ -1,0 +1,231 @@
+/* Sistema de diseño Cota · Tokens normativos (03-design-system.md §2–§5) */
+@layer tokens, base, components, pages;
+
+@layer tokens {
+  /* §3 Tipografía autohospedada (WOFF2 subconjunto latino) */
+  @font-face {
+    font-family: "Archivo";
+    src: url("../fonts/archivo-var.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 100 900;
+    font-stretch: 62% 125%;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "Archivo Fallback";
+    src: local("Arial");
+    size-adjust: 105.53%;
+    ascent-override: 83.2%;
+    descent-override: 19.9%;
+    line-gap-override: 0%;
+  }
+
+  @font-face {
+    font-family: "Source Serif 4";
+    src: url("../fonts/source-serif-4-var.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400 600;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "Source Serif 4";
+    src: url("../fonts/source-serif-4-italic-var.woff2") format("woff2");
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "Source Serif 4 Fallback";
+    src: local("Georgia");
+    size-adjust: 102.14%;
+    ascent-override: 101.43%;
+    descent-override: 32.8%;
+    line-gap-override: 0%;
+  }
+
+  @font-face {
+    font-family: "IBM Plex Mono";
+    src: url("../fonts/plex-mono-400.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "IBM Plex Mono";
+    src: url("../fonts/plex-mono-500.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+  }
+
+  :root {
+    /* §2.1 Primitivos de color */
+    --papel-50: #F6F4EE;
+    --papel-100: #EDEAE1;
+    --papel-200: #E0DCD0;
+    --grafito-900: #1A1A17;
+    --grafito-700: #3A3934;
+    --grafito-500: #6B6960;
+    --cobre-600: #A4471F;
+    --cobre-500: #C2582A;
+    --cobre-300: #E8895C;
+    --cobre-100: #F1DED3;
+    --ciano-950: #10243A;
+    --ciano-900: #163049;
+    --ciano-700: #2E4C6B;
+    --ciano-300: #A9BBCD;
+    --ciano-100: #E8EEF4;
+    --ciano-tinte: #2A2F3A;
+
+    --senal-ok-claro: #2F6B3F;
+    --senal-ok-oscuro: #8FD0A0;
+    --senal-error-claro: #A3261B;
+    --senal-error-oscuro: #F29A8F;
+    --senal-aviso-claro: #8A5A00;
+    --senal-aviso-oscuro: #E9C46A;
+
+    /* §3 Familias tipográficas */
+    --fuente-ui: "Archivo", "Archivo Fallback", Arial, sans-serif;
+    --fuente-lectura: "Source Serif 4", "Source Serif 4 Fallback", Georgia, serif;
+    --fuente-datos: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+
+    /* §3.1 Escala tipográfica fluida */
+    --t-meta: 0.8125rem;
+    --t-chico: 0.9375rem;
+    --t-base: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+    --t-entrada: clamp(1.1875rem, 1.05rem + 0.6vw, 1.375rem);
+    --t-h3: clamp(1.25rem, 1.1rem + 0.7vw, 1.5rem);
+    --t-principio: clamp(1.75rem, 1.35rem + 1.8vw, 2.5rem);
+    --t-h2: clamp(1.875rem, 1.3rem + 2.4vw, 3rem);
+    --t-cifra: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+    --t-h1: clamp(2.625rem, 1.4rem + 5vw, 5.25rem);
+
+    --lh-h1: 0.98;
+    --lh-h2: 1.05;
+    --lh-h3: 1.2;
+    --lh-entrada: 1.5;
+    --lh-base: 1.6;
+    --ls-h1: -0.01em;
+    --ls-meta: 0.02em;
+    --medida-parrafo: 62ch;
+    --medida-entrada: 48ch;
+
+    /* §4.1 Espaciado (ritmo base de 4 px = 0.25rem) */
+    --e-0: 0;
+    --e-05: 0.125rem;
+    --e-1: 0.25rem;
+    --e-2: 0.5rem;
+    --e-3: 0.75rem;
+    --e-4: 1rem;
+    --e-5: 1.5rem;
+    --e-6: 2rem;
+    --e-7: 3rem;
+    --e-8: 4rem;
+    --e-9: 6rem;
+    --e-10: 8rem;
+    --espacio-seccion: clamp(var(--e-8), 10vw, var(--e-10));
+
+    /* §4.2–§4.3 Retícula, bordes y dimensiones de componentes */
+    --contenedor-max: 77.5rem;
+    --contenedor-margen: clamp(var(--e-4), 5vw, var(--e-8));
+    --calle: var(--e-5);
+    --radio-cero: 0;
+    --borde-fino: 1px;
+    --borde-foco: 2px;
+    --borde-aviso: 4px;
+    --foco-offset: 3px;
+    --foco-offset-campo: 2px;
+    --subrayado-offset: 0.2em;
+
+    --alto-tactil-min: 2.75rem;
+    --alto-control: 3rem;
+    --alto-cta-cabecera: 2.5rem;
+    --alto-logo: 2rem;
+    --ancho-celda-cajetin-min: 8.75rem;
+    --tope-cota: 0.5625rem;
+    --flecha-cota: 0.3125rem;
+    --separador-marca-ancho: 1.75rem;
+    --separador-marca-alto: 2.125rem;
+    --icono-base: 1.25rem;
+    --icono-chico: 0.75rem;
+    --desplazamiento-flecha: 0.1875rem;
+
+    /* §5 Movimiento */
+    --m-cero: 0ms;
+    --m-rapido: 120ms;
+    --m-normal: 180ms;
+    --m-curva: cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  /* §2.2 Semánticos · Tema claro (papel y grafito, por defecto D-14) */
+  :root,
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --fondo: var(--papel-50);
+    --fondo-alterno: var(--papel-100);
+    --tinta: var(--grafito-900);
+    --tinta-2: var(--grafito-700);
+    --tinta-3: var(--grafito-500);
+    --linea: var(--papel-200);
+    --linea-fuerte: var(--grafito-900);
+    --acento: var(--cobre-600);
+    --acento-deco: var(--cobre-500);
+    --acento-tinte: var(--cobre-100);
+    --boton-fondo: var(--grafito-900);
+    --boton-tinta: var(--papel-50);
+    --boton-hover-tinta: var(--papel-50);
+    --foco: var(--cobre-600);
+    --senal-ok: var(--senal-ok-claro);
+    --senal-error: var(--senal-error-claro);
+    --senal-aviso: var(--senal-aviso-claro);
+  }
+
+  /* §2.2 Semánticos · Tema oscuro (cianotipo) */
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --fondo: var(--ciano-950);
+    --fondo-alterno: var(--ciano-900);
+    --tinta: var(--ciano-100);
+    --tinta-2: var(--ciano-300);
+    --tinta-3: var(--ciano-300);
+    --linea: var(--ciano-700);
+    --linea-fuerte: var(--ciano-100);
+    --acento: var(--cobre-300);
+    --acento-deco: var(--cobre-300);
+    --acento-tinte: var(--ciano-tinte);
+    --boton-fondo: var(--ciano-100);
+    --boton-tinta: var(--ciano-950);
+    --boton-hover-tinta: var(--ciano-950);
+    --foco: var(--cobre-300);
+    --senal-ok: var(--senal-ok-oscuro);
+    --senal-error: var(--senal-error-oscuro);
+    --senal-aviso: var(--senal-aviso-oscuro);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --fondo: var(--ciano-950);
+      --fondo-alterno: var(--ciano-900);
+      --tinta: var(--ciano-100);
+      --tinta-2: var(--ciano-300);
+      --tinta-3: var(--ciano-300);
+      --linea: var(--ciano-700);
+      --linea-fuerte: var(--ciano-100);
+      --acento: var(--cobre-300);
+      --acento-deco: var(--cobre-300);
+      --acento-tinte: var(--ciano-tinte);
+      --boton-fondo: var(--ciano-100);
+      --boton-tinta: var(--ciano-950);
+      --boton-hover-tinta: var(--ciano-950);
+      --foco: var(--cobre-300);
+      --senal-ok: var(--senal-ok-oscuro);
+      --senal-error: var(--senal-error-oscuro);
+      --senal-aviso: var(--senal-aviso-oscuro);
+    }
+  }
+}
