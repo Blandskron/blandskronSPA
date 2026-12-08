@@ -4,82 +4,84 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Sistema de diseño Cota · BLANDSKRON SpA</title>
-  <link rel="preload" href="{% static 'fonts/archivo-var.woff2' %}" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="{% static 'fonts/source-serif-4-var.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <title>Guía visual Blandskron v2 · BLANDSKRON SpA</title>
+  <link rel="preload" href="{% static 'fonts/manrope-var.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{% static 'fonts/inter-var.woff2' %}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{% static 'css/tokens.css' %}">
   <link rel="stylesheet" href="{% static 'css/base.css' %}">
 </head>
-<body>
-  <a class="saltar-contenido" href="#contenido">Saltar al contenido principal</a>
+<body class="no-js">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
 
-  <header class="contenedor">
-    <div class="barra-temas">
-      <span class="texto-datos texto-meta">BLANDSKRON SpA · Referencia Cota</span>
-      <nav aria-label="Vista previa de tema">
+  <header class="wrap">
+    <div class="guia-barra">
+      <span class="eyebrow">BLANDSKRON SpA · Sistema visual v2</span>
+      <nav class="guia-temas" aria-label="Vista previa de tema">
         <a href="{% url 'core:cota' %}">Sistema</a>
-        ·
-        <a href="{% url 'core:cota' %}?tema=light">Tema claro (papel)</a>
-        ·
-        <a href="{% url 'core:cota' %}?tema=dark">Tema oscuro (cianotipo)</a>
+        <a href="{% url 'core:cota' %}?tema=light">Modo claro</a>
+        <a href="{% url 'core:cota' %}?tema=dark">Modo oscuro</a>
       </nav>
     </div>
   </header>
 
-  <main id="contenido" class="contenedor bloque-vertical" tabindex="-1">
-    <section class="hoja" aria-labelledby="cota-tipografia">
-      <div class="hoja__rotulo">
-        <span class="texto-datos texto-meta">Hoja 01 de 03</span>
-        <span class="texto-chico">Tipografía</span>
-      </div>
-      <div class="hoja__contenido">
-        <p class="texto-datos texto-meta">BLANDSKRON SpA · Ingeniería de software · Santiago de Chile</p>
-        <h1 id="cota-tipografia">Software a medida, <em>medido</em> antes de construirlo.</h1>
-        <p class="texto-entrada">
-          Desarrollamos sistemas, integraciones e inteligencia artificial para empresas que ya saben qué proceso les cuesta tiempo o dinero. Primero medimos ese problema.
+  <main id="contenido" tabindex="-1">
+    <section class="sec sec--compact" aria-labelledby="guia-tipografia">
+      <div class="wrap guia-stack">
+        <span class="eyebrow">Tecnología · Formación · Innovación</span>
+        <h1 id="guia-tipografia" class="h-xl">Inteligencia artificial que <span class="accent">funciona en el mundo real.</span></h1>
+        <p class="lead muted">
+          Diseñamos, construimos y operamos agentes de IA, soluciones RAG sobre el conocimiento de tu empresa, automatización inteligente y servicios TI.
         </p>
-        <h2>Cinco servicios, un mismo método.</h2>
-        <h3>01 · Software a medida</h3>
-        <p class="texto-lectura">
-          Cuando una planilla o un sistema genérico ya no alcanza, construimos la herramienta que tu proceso necesita. La diseñamos para que tu equipo la pueda mantener, no para depender de nosotros.
-        </p>
+        <h2 class="h-l">De la estrategia a la operación, en un solo equipo.</h2>
+        <h3>01 · IA generativa y agentes</h3>
         <p>
-          Párrafo de interfaz en Archivo con <a href="#cota-reticula">enlace de prueba</a> y medida máxima de 62 caracteres por línea.
+          Párrafo de interfaz en Inter autohospedada con <a href="#guia-iconos">enlace interno con foco accesible</a>, respetando el Manual de marca Blandskron v1.0.
         </p>
-        <p class="texto-datos texto-meta">Cota referencial · 1 a 2 semanas · 0123456789</p>
-        <p class="texto-chico texto-secundario">Plazos referenciales; se confirman en el diagnóstico.</p>
       </div>
     </section>
 
-    <section id="cota-reticula" class="hoja" aria-labelledby="cota-reticula-titulo">
-      <div class="hoja__rotulo">
-        <span class="texto-datos texto-meta">Hoja 02 de 03</span>
-        <span class="texto-chico">Retícula 3 + 9</span>
-      </div>
-      <div class="hoja__contenido">
-        <h2 id="cota-reticula-titulo">Doce columnas en escritorio, seis en tableta y cuatro en móvil.</h2>
-        <p class="texto-secundario">
-          Por debajo de 1024 px el rótulo de hoja queda sobre el titular; desde 1024 px ocupa las columnas 1 a 3 y el contenido las columnas 4 a 12.
-        </p>
-        <div class="reticula" aria-label="Demostración de 12 columnas">
+    <section class="sec sec--compact alt" id="guia-reticula" aria-labelledby="guia-reticula-titulo">
+      <div class="wrap guia-stack">
+        <div class="sec-head">
+          <div>
+            <span class="eyebrow">Retícula</span>
+            <h2 id="guia-reticula-titulo" class="h-l">Contenedor de 1280 px adaptable.</h2>
+          </div>
+          <p class="lead muted">Cuatro columnas en móvil, seis en tableta y doce en escritorio sin desborde horizontal desde 320 px.</p>
+        </div>
+        <div class="guia-reticula" aria-label="Demostración de 12 columnas">
           {% for col in columnas %}
-          <div class="reticula__celda texto-datos">{{ col|stringformat:"02d" }}</div>
+          <div class="guia-celda">{{ col|stringformat:"02d" }}</div>
           {% endfor %}
         </div>
       </div>
     </section>
 
-    <section class="hoja" aria-labelledby="cota-utilidades-titulo">
-      <div class="hoja__rotulo">
-        <span class="texto-datos texto-meta">Hoja 03 de 03</span>
-        <span class="texto-chico">Accesibilidad</span>
-      </div>
-      <div class="hoja__contenido">
-        <h2 id="cota-utilidades-titulo">Foco visible, selección y texto para lectores de pantalla.</h2>
-        <p>
-          Prueba el recorrido con teclado sobre <a href="#cota-tipografia">este enlace interno</a> para verificar el anillo de foco en cobre, o selecciona texto para comprobar el tinte de selección.
-          <span class="sr-only">Texto exclusivo para lectores de pantalla.</span>
-        </p>
+    <section class="sec sec--compact" id="guia-iconos" aria-labelledby="guia-iconos-titulo">
+      <div class="wrap guia-stack">
+        <div class="sec-head">
+          <div>
+            <span class="eyebrow">Iconografía · BSK-013</span>
+            <h2 id="guia-iconos-titulo" class="h-l">Sprite SVG propio con currentColor.</h2>
+          </div>
+          <p class="lead muted">Todos los símbolos de la portada v2 y de interfaz servidos localmente sin colores fijos.</p>
+        </div>
+        <ul class="guia-iconos">
+          {% for icono in iconos %}
+          <li class="guia-icono-card">
+            <svg class="{% if icono == 'simbolo-b' %}guia-icono-marca{% else %}icono{% endif %}" aria-hidden="true">
+              <use href="{% static 'icons/sprite.svg' %}#{{ icono }}"/>
+            </svg>
+            <span>{{ icono }}</span>
+          </li>
+          {% endfor %}
+          <li class="guia-icono-card">
+            <svg class="icono" aria-hidden="true">
+              <use href="{% static 'brand/whatsapp-glyph.svg' %}#whatsapp"/>
+            </svg>
+            <span>whatsapp</span>
+          </li>
+        </ul>
       </div>
     </section>
   </main>

@@ -8,10 +8,14 @@ class BaseCssYCotaTests(SimpleTestCase):
         base_css = (settings.BASE_DIR / "static" / "css" / "base.css").read_text(encoding="utf-8")
         for fragment in (
             "@layer base",
-            ".contenedor",
-            ".hoja",
+            ".wrap",
+            ".eyebrow",
+            ".h-xl",
+            ".h-l",
+            ".lead",
             ":focus-visible",
             ".sr-only",
+            ".skip",
             "::selection",
             "prefers-reduced-motion: reduce",
         ):
@@ -23,6 +27,8 @@ class BaseCssYCotaTests(SimpleTestCase):
         self.assertEqual(response.status_code, 200)
         html = response.content.decode("utf-8")
         self.assertIn('lang="es-CL"', html)
+        self.assertIn("manrope-var.woff2", html)
+        self.assertIn("inter-var.woff2", html)
         self.assertIn("tokens.css", html)
         self.assertIn("base.css", html)
         self.assertNotIn("style=", html)

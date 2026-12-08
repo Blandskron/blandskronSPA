@@ -2,101 +2,40 @@
 
 ## 1. Arquitectura de marca
 
-Blandskron es una marca con dos caras. Comparten símbolo y apellido, pero no voz ni estética.
+Blandskron articula dos sitios complementarios bajo el Manual de marca v1.0, diferenciados por voz, rol y enfoque visual (`D-13`, `D-15`):
 
 | | **blandskron.com** · persona | **blandskron.cl** · empresa |
 | --- | --- | --- |
-| Quién habla | Bastián Landskron, en primera persona singular. | BLANDSKRON SpA, en primera persona plural. |
-| Para quién | Comunidad técnica, colaboradores, estudiantes, organizadores de charlas, reclutadores. | Dueños y gerentes de pymes y medianas empresas chilenas, jefaturas de operaciones, TI o comercial. |
-| Qué busca | Reputación, trayectoria, código abierto, formación. | Conversaciones comerciales calificadas y proyectos pagados. |
-| Prueba | Credenciales, charlas, repositorios, blog. | Proceso claro, entregables concretos, casos, tecnología propia verificable. |
-| Siguiente paso | «Hablemos» · «Solicitar asesoría». | «Agenda un diagnóstico». |
-| Estética | Nocturna: violeta, Poppins, degradados. | Plano técnico: papel, grafito, cobre, cianotipo; Archivo y Source Serif. |
-| Contenido exclusivo | Blog, credenciales, formación, charlas, biografía. | Servicios con página propia, proceso con plazos, preguntas frecuentes, casos, datos de la empresa. |
+| Quién habla | Bastián Landskron, en primera persona singular. | **BLANDSKRON SpA**, en primera persona plural. |
+| Para quién | Comunidad técnica, colaboradores, estudiantes, organizadores de charlas, reclutadores. | Gerencias, direcciones de operaciones, TI y áreas comerciales de empresas e instituciones en Chile. |
+| Qué busca | Reputación técnica, código abierto, publicaciones y formación. | Reuniones comerciales calificadas, proyectos de IA/software y servicios TI. |
+| Prueba | Credenciales, charlas, repositorios y artículos del blog. | Arquitectura de referencia Agente + RAG, 8 líneas de solución, 4 modelos de prestación TI, laboratorio propio (Agnara y ecosistema Kron), credenciales verificables y casos autorizados. |
+| Siguiente paso | «Hablemos» · «Solicitar asesoría». | «Agenda una reunión» · «Solicitar reunión». |
+| Estética | Nocturna por defecto (`#0F0F0F`), Poppins. | Corporativa luminosa por defecto (`#FFFFFF` / `#F6F6F8`) con modo oscuro (`#090909`), púrpura de marca `#4A148C` / violeta, Manrope + Inter + IBM Plex Mono (`blandskron-cl-landing-v2.html`). |
+| Contenido propio | Blog editorial completo, biografía, charlas, fichas detalladas de portafolio personal. | 8 soluciones corporativas con página propia, IA agéntica, soluciones por industria, modelos de servicio TI, Blandskron Lab, casos empresariales y formulario comercial conectado a gestión de leads. |
 
-### 1.1 Patrones compartidos (lo que permite reconocer la familia)
+### 1.1 Patrones compartidos de la familia Blandskron
 
-Solo estos. Ninguno más debe copiarse del .com.
-
-1. **El símbolo B y el logotipo** del manual de marca v1.0, sin redibujar. En el .cl se usa la versión en tinta sobre papel (tema claro) y en papel sobre cianotipo (tema oscuro).
-2. **El separador B**: línea, símbolo y línea. Es el mismo SVG y la misma estructura; cambian el color y el trazo (ver [03 §6.1](03-design-system.md#61-separador-b-patrón-compartido)).
-3. **Tuteo y lenguaje claro**, sin jerga innecesaria. Las dos webs tratan al lector de tú.
-4. **Ritmo de 4 px** (0,25 rem) como unidad base del espaciado.
-5. **Selector de tema de tres estados** (Sistema, Claro y Oscuro) con la misma ubicación en la cabecera.
-6. **Pie con enlace cruzado**. El .cl dice «Fundada por Bastián Landskron · blandskron.com» y el .com debería decir «Empresa: BLANDSKRON SpA · blandskron.cl» (tarea fuera de este repo, ver BSK-082).
-7. **Estructura legal equivalente**: privacidad, términos y accesibilidad, con el mismo nivel de detalle.
+1. **Logotipo oficial y símbolo B** del manual de marca v1.0, sin redibujar.
+2. **Separador B** (`.sep`): línea atenuada, símbolo B de 17×31 en SVG y línea atenuada.
+3. **Tuteo profesional y lenguaje claro**: directo, concreto y orientado a operación real.
+4. **Conmutador de tema** en cabecera con persistencia sin parpadeo y respeto de `prefers-color-scheme`.
+5. **Enlaces cruzados explícitos**: `blandskron.cl` enlaza al fundador (`blandskron.com`), a sus credenciales verificables (`blandskron.com/credenciales/`) y a sus publicaciones técnicas (`blandskron.com/blog/`).
+6. **Estándar legal y técnico equivalente**: privacidad, términos, accesibilidad WCAG 2.2 AA, CSP estricta sin rastreadores y datos estructurados JSON-LD.
 
 ## 2. Posicionamiento
 
-**Para** empresas chilenas que ya identificaron un proceso que les cuesta tiempo o dinero, **BLANDSKRON SpA** es un estudio de ingeniería de software que **mide el problema antes de construir** y entrega sistemas, integraciones e IA que su equipo puede operar y mantener. **A diferencia de** agencias que venden horas o plantillas, entregamos un alcance medido, código y documentación de propiedad del cliente y una explicación honesta cuando no conviene construir.
+**BLANDSKRON SpA** diseña, construye y opera agentes de IA, soluciones RAG sobre el conocimiento corporativo, automatización inteligente, software a medida y servicios TI para empresas en Chile, pasando del piloto a la producción con seguridad, gobierno y resultados medibles.
 
-**Idea central (tagline):** *Software a medida, medido antes de construirlo.*
+**Titular principal:** *Inteligencia artificial que funciona en el mundo real.*
 
-**Alternativas aprobables (D-02):**
-- «Medimos antes de construir.»
-- «Ingeniería de software a la medida de tu operación.»
+**Principio de marca:** *La buena tecnología no necesita impresionar. Necesita funcionar.*
 
-**Pilares del mensaje**
+## 3. Voz, tono y reglas editoriales
 
-| Pilar | Qué afirma | Cómo se prueba en el sitio |
-| --- | --- | --- |
-| Medida | Partimos por medir el proceso, el costo y el riesgo. | El diagnóstico como primer paso, con un documento entregable. |
-| Propiedad | Lo que construimos es tuyo. | Código, documentación y accesos a nombre del cliente (D-05). |
-| Criterio | Elegimos la tecnología por el problema, no por moda. | La sección «Cómo trabajamos» y las preguntas frecuentes. |
-| Continuidad | El sistema tiene que seguir funcionando cuando nos vamos. | Fase de puesta en marcha, capacitación y soporte. |
-| Prueba técnica | Construimos tecnología propia y abierta. | Agnara (PyPI) y el ecosistema Kron, con repositorios públicos. |
-
-## 3. Voz y tono
-
-**Voz:** técnica sin ser críptica, directa, concreta y chilena neutra. Habla de procesos, plazos, costos y riesgos antes que de tecnologías.
-
-| Hacer | Evitar |
-| --- | --- |
-| «Tu equipo copia datos de una planilla a otro sistema todos los días.» | «Optimizamos tus flujos con soluciones innovadoras.» |
-| «Si no conviene construir, te lo decimos.» | «Llevamos tu negocio al siguiente nivel.» |
-| «Entregas cada dos semanas que puedes probar.» | «Metodologías ágiles de vanguardia.» |
-| Cifras reales o rangos marcados como referenciales. | Métricas inventadas («+200 % de productividad»). |
-| Nombres de tecnologías solo en páginas de servicio y etiquetas. | Siglas en titulares (RAG, MCP, LLM) sin explicación. |
-| Rótulos en español. | Rótulos en inglés («ENGINEERING CORE», «SYSTEMS THINKING»). |
-
-### 3.1 Lista negra de expresiones (no usar en el .cl)
-
-*potenciar, impulsar, soluciones innovadoras, de vanguardia, transformación digital, ecosistema* (salvo «ecosistema Kron» como nombre propio), *sinergia, disruptivo, siguiente nivel, a otro nivel, robusto y escalable* como muletilla, *en la era de la IA, desbloquear, empoderar, sin fricción, experiencias memorables, un viaje*.
-
-### 3.2 Patrones de redacción a evitar (delatan texto generado)
-
-- Antítesis del tipo «No es X, es Y».
-- Tríadas rítmicas encadenadas («rápido, seguro y escalable») en cada párrafo.
-- Guiones largos (—) para incisos. Usa comas, dos puntos o paréntesis.
-- Frases de cierre grandilocuentes al final de cada sección.
-- Preguntas retóricas en cadena.
-- Emojis.
-- Mayúsculas sostenidas en rótulos. La marca BLANDSKRON en mayúsculas es la única excepción.
-
-### 3.3 Convenciones
-
-- La empresa se escribe **BLANDSKRON SpA** la primera vez en cada página y **BLANDSKRON** después.
-- La persona se escribe **Bastián Landskron**.
-- Fechas en formato «8 de diciembre de 2026». Números con punto de miles y coma decimal.
-- Plazos siempre como rango y marcados como referenciales: «1 a 2 semanas».
-- Los CTA empiezan con un verbo en imperativo de tú: «Agenda», «Revisa», «Escríbenos».
-
-## 4. Mensajes por audiencia
-
-| Audiencia | Dolor | Mensaje |
-| --- | --- | --- |
-| Dueño o gerente de pyme | Procesos manuales, dependencia de planillas, sistemas que nadie entiende. | «Medimos cuánto te cuesta hoy y te decimos qué conviene construir.» |
-| Jefatura de operaciones | Errores al traspasar datos y tareas repetitivas. | «Conectamos tus herramientas y queda registro de cada paso.» |
-| Jefatura de TI | Falta de manos, deuda técnica, presión por usar IA con seguridad. | «Un equipo externo que deja código, pruebas y documentación que tu equipo puede mantener.» |
-| Área comercial | Oportunidades perdidas entre WhatsApp y correo. | «Un lugar para cada conversación y cada oportunidad, con IA que propone y personas que aprueban.» |
-
-## 5. Activos de marca necesarios (BSK-004)
-
-| Activo | Estado | Fuente |
-| --- | --- | --- |
-| Logotipo horizontal en SVG (tinta y papel) | Falta en SVG; hay WebP en `public/brand/`. | Manual de marca v1.0 (dueño). |
-| Símbolo B en SVG | El trazo del separador ya es el símbolo (path de 17×31). | `_section-separator.html` del .com. |
-| Imagen social de 1200×630 nueva | Por diseñar (BSK-060). | Se genera con tokens Cota. |
-| Favicon 48 px, `apple-touch-icon` 180 px e ícono SVG | Hay `favicon.png`; faltan el SVG y el de 180 px. | Derivar del símbolo. |
-| Fotografías reales (dueño o equipo trabajando, reuniones) | No hay. | D-08. Si no llegan, el sitio se lanza sin fotos y usa diagramas propios. |
-| Datos legales (razón social, RUT, año de inicio) | Razón social conocida; RUT y año pendientes. | D-04. |
+- **Primera persona plural y tuteo:** «Diseñamos, construimos y operamos…», «Adaptamos a tu operación».
+- **Datos verificables:** nunca publicar métricas de clientes inventadas ni marcadores en borrador como `[Indicador real del cliente...]`. Mientras haya menos de 2 casos reales autorizados en base de datos, la sección Casos permanece oculta (`D-03`).
+- **Convenciones:**
+  - La razón social se escribe **BLANDSKRON SpA** en menciones legales, pie, metadatos y primera referencia formal, y **Blandskron** o **BLANDSKRON** en titulares y navegación según `blandskron-cl-landing-v2.html`.
+  - El fundador se escribe **Bastián Landskron**.
+  - Español de Chile claro; términos técnicos estándar de la industria (`RAG`, `MCP`, `DevSecOps`, `Cloud`, `DevOps`, `BI`) se acompañan de explicación funcional clara.

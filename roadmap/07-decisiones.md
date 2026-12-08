@@ -1,20 +1,21 @@
 # 07 · Decisiones del dueño
 
-Cada decisión tiene un **valor por defecto** para que ningún agente quede bloqueado. Cuando Bastián responda, se anota la respuesta y la fecha, y se crea o actualiza la tarjeta afectada.
+Cada decisión tiene un **valor por defecto** para que ningún agente quede bloqueado. Las respuestas confirmadas por Bastián tienen prioridad sobre cualquier otro documento del roadmap.
 
-| ID | Pregunta | Valor por defecto (se usa mientras no haya respuesta) | Afecta | Respuesta |
+| ID | Pregunta | Valor por defecto | Afecta | Respuesta |
 | --- | --- | --- | --- | --- |
-| D-01 | ¿El «Diagnóstico» es la oferta de entrada? ¿Tiene precio publicado o un rango? | Sí, el diagnóstico es el CTA principal. **Sin precio publicado.** | Hero, FAQ 1, servicios | |
-| D-02 | ¿Se aprueba el tagline «Software a medida, medido antes de construirlo»? | Sí, provisionalmente. | Hero, OG, títulos | |
-| D-03 | ¿Hay casos de clientes publicables, con autorización? ¿Cuáles? | No hay. La sección Casos queda oculta (código listo, sin contenido) y la prueba técnica es la tecnología propia. | BSK-048, portada | |
-| D-04 | Datos de la empresa: RUT, año de inicio de actividades, ¿atiende presencial en la RM?, plazo de primera respuesta, ¿emite factura electrónica?, ¿modelo de equipo (solo fundador o una red de especialistas)? | Se muestran solo la razón social y la sede. **Se ocultan** los campos sin dato. | Cajetín, empresa, FAQ, contacto | |
-| D-05 | ¿El código y la documentación quedan siempre a nombre del cliente? | Se omite la afirmación hasta que se confirme. | Método, FAQ 3, servicio 01 | |
-| D-06 | ¿Correo comercial en el .cl (por ejemplo, contacto@blandskron.cl)? | Se sigue usando contacto@blandskron.com, configurable con `CONTACT_EMAIL_PUBLIC`. | Contacto, pie, JSON-LD | |
-| D-07 | Hosting: ¿cPanel con Python App (como el .com) o Docker en un VPS? | cPanel Python App con `passenger_wsgi.py`. | BSK-023, BSK-080/081 | |
-| D-08 | ¿Habrá fotografías reales (del fundador o del equipo trabajando)? | No. Se lanza solo con diagramas y capturas de productos propios. | Hero, empresa | |
-| D-09 | ¿Cuánto tiempo se conservan los datos de contacto? | 24 meses desde el último contacto. Después se anonimizan los leads descartados. | Privacidad, comando `purgar_leads` | |
-| D-10 | ¿Se menciona la Ley 21.719 (protección de datos) y la Ley 21.663 (ciberseguridad) en el servicio de ciberseguridad y en la política de privacidad? | Se menciona de forma genérica: «nuevas obligaciones de protección de datos personales», sin número de ley, hasta que lo valide una asesoría legal. | Servicio 04, privacidad | |
-| D-11 | ¿Analítica web? | Ninguna. Sin cookies, sin banner y con la CSP cerrada. Si más adelante se quiere, se evaluará una alternativa sin cookies y autohospedada en otra tarjeta. | CSP, privacidad | |
-| D-12 | ¿Dónde vive el código del .com después de la limpieza? | En un repositorio privado nuevo, `github.com/Blandskron/blandskron-web-2026`, creado por el dueño (BSK-001). | BSK-001, BSK-091 | |
-| D-13 | ¿El .com debe enlazar al .cl en su pie («Empresa: BLANDSKRON SpA»)? | Sí. Se hace en el repositorio del .com, fuera de este roadmap. | Patrón compartido 6 | |
-| D-14 | Tema por defecto si el sistema no expresa preferencia. | Claro (papel). | `theme.js` | |
+| D-01 | ¿Cuál es el CTA comercial principal? ¿Tiene precio publicado? | «Agenda una reunión» / «Solicitar reunión» hacia `#contacto` o `/contacto/`, **sin precio publicado**. | Cabecera, Hero, soluciones, contacto | **2026-12-08:** Se usa el enfoque y textos de `blandskron-cl-landing-v2.html` («Agenda una reunión» / «Solicitar reunión», primera reunión de 30 minutos). |
+| D-02 | ¿Titular y propuesta principal de portada? | «Inteligencia artificial que funciona en el mundo real.» | Hero, OG, títulos | **2026-12-08:** Aprobado según `blandskron-cl-landing-v2.html`. |
+| D-03 | ¿Cómo se comporta la sección Casos cuando no hay casos reales autorizados? | Oculta mientras haya menos de 2 casos publicados en el admin de Django; nunca se publican textos entre corchetes. | BSK-048, portada, navegación | **2026-12-08:** Confirmado: ocultar automáticamente la sección Casos mientras haya menos de 2 casos reales publicados en BD (sin marcadores entre corchetes). |
+| D-04 | Datos de la empresa: RUT, año de inicio, modalidad, plazo de respuesta, facturación. | Razón social `BLANDSKRON SpA`, sede `Santiago, Chile`, cobertura remota nacional. Campos sin dato confirmado se omiten. | Empresa, contacto, legal | |
+| D-05 | ¿Propiedad de entregables y código en proyectos a medida? | Se omite cualquier afirmación contractual específica no confirmada; se mantiene el texto de `blandskron-cl-landing-v2.html`. | Servicios, empresa | |
+| D-06 | ¿Correo comercial público? | `contacto@blandskron.com`, configurable con `CONTACT_EMAIL_PUBLIC`. | Contacto, pie, JSON-LD | |
+| D-07 | Hosting: ¿cPanel con Python App (Passenger) o Docker en VPS? | cPanel Python App con `passenger_wsgi.py` (con soporte Docker listo en el repo). | BSK-023, BSK-080/081 | |
+| D-08 | ¿Fotografías reales en el lanzamiento? | No. Se lanza con el diagrama de arquitectura Agente + RAG e iconografía SVG propia. | Hero, empresa | **2026-12-08:** Se usa el diagrama `Arquitectura de referencia · Agente + RAG` de `blandskron-cl-landing-v2.html`. |
+| D-09 | ¿Plazo de conservación de leads de contacto? | 24 meses desde el último contacto; luego `purgar_leads` anonimiza los descartados. | Privacidad, comando `purgar_leads` | |
+| D-10 | ¿Mención a normativa de protección de datos y ciberseguridad? | Mención general («alineados con la normativa vigente»), sin prometer asesoría legal. | Solución 06, privacidad | |
+| D-11 | ¿Analítica web? | Ninguna por defecto. Sin cookies de rastreo, sin banner y con CSP estricta (`'self'`). | CSP, privacidad | |
+| D-12 | ¿Dónde vive el código del .com después de la limpieza? | En un repositorio privado independiente `github.com/Blandskron/blandskron-web-2026` (BSK-001). | BSK-001, BSK-091 | |
+| D-13 | ¿Enlace cruzado entre blandskron.cl y blandskron.com? | Sí: `.cl` enlaza a `blandskron.com` (Fundador, credenciales verificables y blog/insights). | Barra utilitaria, confianza, insights, pie | **2026-12-08:** Confirmado según `blandskron-cl-landing-v2.html`. |
+| D-14 | Tema por defecto si no hay preferencia guardada. | Sigue `prefers-color-scheme` del sistema y cae en Claro (`#FFFFFF`) si no expresa preferencia. | `theme.js`, `tokens.css` | **2026-12-08:** Confirmado según `blandskron-cl-landing-v2.html`. |
+| D-15 | Sistema de diseño, oferta de soluciones y alcance de páginas del sitio Django. | — | Todo el roadmap (`03`, `04`, `05`, `06`) y `web/` | **2026-12-08:** Se adopta en **todo el sitio** el diseño de `propuesta-landing-comercial/blandskron-cl-landing-v2.html` (Manual de marca v1.0: púrpura `#4A148C` / violeta, Manrope + Inter + IBM Plex Mono autohospedadas), con portada v2 completa + páginas interiores para las **8 líneas de solución**, plataformas, casos (condicional D-03), empresa, contacto con BD + SMTP, legales y errores. Trabajo con push directo a `main` e incluyendo siempre `Co-authored-by: gemini-cli <218195315+gemini-cli@users.noreply.github.com>`. |

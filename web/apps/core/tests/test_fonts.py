@@ -3,16 +3,15 @@ from django.test import SimpleTestCase
 from fontTools.ttLib import TTFont
 
 EXPECTED_FONTS = (
-    "archivo-var.woff2",
-    "source-serif-4-var.woff2",
-    "source-serif-4-italic-var.woff2",
+    "manrope-var.woff2",
+    "inter-var.woff2",
     "plex-mono-400.woff2",
     "plex-mono-500.woff2",
 )
 
 EXPECTED_LICENSES = (
-    "archivo-OFL.txt",
-    "source-serif-4-OFL.txt",
+    "manrope-OFL.txt",
+    "inter-OFL.txt",
     "ibm-plex-mono-OFL.txt",
 )
 
@@ -48,16 +47,11 @@ class FuentesAutohospedadasTests(SimpleTestCase):
                         f"El carácter '{char}' (U+{ord(char):04X}) falta en {filename}",
                     )
 
-        with TTFont(self.fonts_dir / "archivo-var.woff2") as archivo:
-            axes = {a.axisTag: (a.minValue, a.maxValue) for a in archivo["fvar"].axes}
-            self.assertEqual(axes["wght"], (100.0, 900.0))
-            self.assertEqual(axes["wdth"], (62.0, 125.0))
+        with TTFont(self.fonts_dir / "manrope-var.woff2") as manrope:
+            axes = {a.axisTag: (a.minValue, a.maxValue) for a in manrope["fvar"].axes}
+            self.assertEqual(axes["wght"], (200.0, 800.0))
 
-        with TTFont(self.fonts_dir / "source-serif-4-var.woff2") as serif:
-            axes = {a.axisTag: (a.minValue, a.maxValue) for a in serif["fvar"].axes}
-            self.assertEqual(axes["opsz"], (8.0, 60.0))
+        with TTFont(self.fonts_dir / "inter-var.woff2") as inter:
+            axes = {a.axisTag: (a.minValue, a.maxValue) for a in inter["fvar"].axes}
+            self.assertEqual(axes["opsz"], (14.0, 32.0))
             self.assertEqual(axes["wght"], (400.0, 600.0))
-
-        with TTFont(self.fonts_dir / "source-serif-4-italic-var.woff2") as serif_italic:
-            axes = {a.axisTag: (a.minValue, a.maxValue) for a in serif_italic["fvar"].axes}
-            self.assertEqual(axes["opsz"], (8.0, 60.0))

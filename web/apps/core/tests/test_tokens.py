@@ -28,6 +28,7 @@ class TokensCssTests(SimpleTestCase):
         content = self.tokens_path.read_text(encoding="utf-8")
         self.assertIn("@layer tokens, base, components, pages;", content)
         self.assertIn("@layer tokens", content)
+        self.assertIn("--brand-purple: #4A148C;", content)
         self.assertIn(':root[data-theme="light"]', content)
         self.assertIn(':root[data-theme="dark"]', content)
         self.assertIn("@media (prefers-color-scheme: dark)", content)
@@ -35,41 +36,35 @@ class TokensCssTests(SimpleTestCase):
         self.assertIn("size-adjust:", content)
         self.assertIn("ascent-override:", content)
 
-    def test_contrastes_coinciden_con_tabla_normativa(self):
+    def test_contrastes_wcag_aa_en_claro_y_oscuro(self):
         content = self.tokens_path.read_text(encoding="utf-8")
         primitives = dict(PRIMITIVE_TOKEN_RE.findall(content))
 
-        expected_pairs = (
-            ("grafito-500", "papel-50", 5.0),
-            ("cobre-600", "papel-50", 5.4),
-            ("cobre-600", "papel-100", 5.0),
-            ("ciano-100", "ciano-950", 13.5),
-            ("ciano-300", "ciano-950", 8.0),
-            ("cobre-300", "ciano-950", 6.1),
-            ("senal-ok-claro", "papel-50", 4.5),
-            ("senal-error-claro", "papel-50", 4.5),
-            ("senal-aviso-claro", "papel-50", 4.5),
-            ("senal-ok-oscuro", "ciano-950", 4.5),
-            ("senal-error-oscuro", "ciano-950", 4.5),
-            ("senal-aviso-oscuro", "ciano-950", 4.5),
+        min_pairs = (
+            ("brand-black", "brand-white", 18.0),
+            ("neutral-600", "brand-white", 6.5),
+            ("brand-purple", "brand-white", 11.5),
+            ("brand-white", "brand-purple", 11.5),
+            ("dark-text", "brand-black", 17.0),
+            ("dark-muted", "brand-black", 7.5),
+            ("violet-400", "brand-black", 7.0),
+            ("brand-white", "violet-700", 5.5),
+            ("signal-ok-light", "brand-white", 4.5),
+            ("signal-err-light", "brand-white", 4.5),
+            ("signal-warn-light", "brand-white", 4.5),
+            ("signal-ok-dark", "brand-black", 4.5),
+            ("signal-err-dark", "brand-black", 4.5),
+            ("signal-warn-dark", "brand-black", 4.5),
         )
-        for fg, bg, expected in expected_pairs:
+        for fg, bg, min_ratio in min_pairs:
             self.assertIn(fg, primitives, f"Falta el primitivo --{fg}")
             self.assertIn(bg, primitives, f"Falta el primitivo --{bg}")
             ratio = _contrast_ratio(primitives[fg], primitives[bg])
-            if expected > 4.5:
-                self.assertAlmostEqual(
-                    round(ratio, 1),
-                    expected,
-                    delta=0.1,
-                    msg=f"Contraste --{fg} sobre --{bg} ({ratio:.2f}:1) difiere de {expected}:1",
-                )
-            else:
-                self.assertGreaterEqual(
-                    ratio,
-                    4.5,
-                    msg=f"Señal --{fg} sobre --{bg} ({ratio:.2f}:1) no cumple WCAG AA (4.5:1)",
-                )
+            self.assertGreaterEqual(
+                ratio,
+                min_ratio,
+                f"Contraste --{fg} sobre --{bg} ({ratio:.2f}:1) es menor a {min_ratio}:1",
+            )
 
     def test_ningun_color_literal_fuera_de_tokens_css(self):
         for css_file in sorted(self.css_dir.glob("*.css")):
