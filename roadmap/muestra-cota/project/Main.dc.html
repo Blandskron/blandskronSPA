@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Portada blandskron.cl</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400&amp;display=swap">
+<style>
+body{margin:0}
+.cota{--fondo:#F6F4EE;--alt:#EDEAE1;--tinta:#1A1A17;--tinta2:#3A3934;--tinta3:#6B6960;--linea:#E0DCD0;--fuerte:#1A1A17;--acento:#A4471F;--deco:#C2582A;--btn:#1A1A17;--btnt:#F6F4EE;background:var(--fondo);color:var(--tinta);font-family:'Archivo',Arial,sans-serif;transition:background-color .18s,color .18s}
+.cota.oscuro{--fondo:#10243A;--alt:#163049;--tinta:#E8EEF4;--tinta2:#A9BBCD;--tinta3:#A9BBCD;--linea:#2E4C6B;--fuerte:#E8EEF4;--acento:#E8895C;--deco:#E8895C;--btn:#E8EEF4;--btnt:#10243A}
+.cota:not(.oscuro) .logo{filter:invert(1)}
+.cota a{color:var(--acento);text-underline-offset:.2em}.cota a:hover{text-decoration-thickness:2px}
+.cota .btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;background:var(--btn);color:var(--btnt);text-decoration:none;font-weight:600;font-size:16px;border:1px solid var(--btn)}
+.cota .btn:hover{background:var(--acento);border-color:var(--acento);color:#F6F4EE}
+.cota .btn2{background:transparent;color:var(--tinta);border-color:var(--fuerte)}.cota .btn2:hover{background:var(--tinta);color:var(--fondo);border-color:var(--tinta)}
+.cota .fila{text-decoration:none;color:var(--tinta)}.cota .fila:hover{background:var(--alt)}.cota .fila:hover .num{color:var(--acento)}
+.cota :focus-visible{outline:2px solid var(--acento);outline-offset:3px}
+.cota summary{cursor:pointer;list-style:none}.cota summary::-webkit-details-marker{display:none}.cota details[open] .cruz{transform:rotate(45deg)}
+.cota .mono{font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.02em}
+.cota .serif{font-family:'Source Serif 4',Georgia,serif}
+.cota .h2{margin:0;font-size:clamp(30px,2.6vw + 14px,48px);font-stretch:75%;font-weight:600;line-height:1.05}
+.cota .hoja{display:flex;flex-wrap:wrap;gap:24px 48px;border-top:1px solid var(--fuerte);padding-top:24px}
+.cota .rot{flex:1 1 200px;max-width:260px;display:flex;flex-direction:column;gap:4px}
+.cota .cuerpo{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:32px}
+.cota input,.cota textarea,.cota select{font:inherit;color:var(--tinta);background:var(--fondo);border:1px solid var(--tinta2);border-radius:0;padding:12px;min-height:48px;box-sizing:border-box;width:100%}
+.cota .seg{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--tinta2);font-size:15px;cursor:pointer;background:var(--fondo);color:var(--tinta)}
+.cota .seg.on{background:var(--tinta);color:var(--fondo);border-color:var(--tinta)}
+</style>
+</helmet>
+<div class="{{tema}}" style="min-height:100vh">
+<div style="max-width:1240px;margin:0 auto;padding:0 clamp(16px,5vw,64px)">
+
+<header style="display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px;padding:18px 0;border-bottom:1px solid var(--fuerte)">
+<a href="#inicio" aria-label="BLANDSKRON, inicio" style="display:flex"><img class="logo" src="/_blob/038bad35f570b2aeaaf797817fb4972a" alt="Blandskron" width="154" height="32" style="height:32px;width:auto"></a>
+<nav aria-label="Principal" style="display:flex;flex-wrap:wrap;gap:8px 24px;font-size:15px;font-weight:500;flex:1 1 360px">
+<a href="#servicios" style="color:var(--tinta);text-decoration:none">Servicios</a>
+<a href="#metodo" style="color:var(--tinta);text-decoration:none">Método</a>
+<a href="#tecnologia" style="color:var(--tinta);text-decoration:none">Tecnología propia</a>
+<a href="#empresa" style="color:var(--tinta);text-decoration:none">Empresa</a>
+<a href="#contacto" style="color:var(--tinta);text-decoration:none">Contacto</a>
+</nav>
+<div role="group" aria-label="Tema" style="display:flex">
+<button type="button" class="seg {{claroOn}}" aria-pressed="{{claroPressed}}" onClick="{{ponerClaro}}" style="font-family:inherit;min-height:40px">Claro</button>
+<button type="button" class="seg {{oscuroOn}}" aria-pressed="{{oscuroPressed}}" onClick="{{ponerOscuro}}" style="font-family:inherit;min-height:40px;margin-left:-1px">Oscuro</button>
+</div>
+<a class="btn" href="#contacto" style="min-height:40px;font-size:15px">Agenda un diagnóstico</a>
+</header>
+
+<section id="inicio" style="padding:clamp(56px,8vw,112px) 0 48px;display:flex;flex-wrap:wrap;gap:48px;align-items:flex-end">
+<div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:28px">
+<p class="mono" style="margin:0;color:var(--tinta3)">BLANDSKRON SpA · Ingeniería de software · Santiago de Chile</p>
+<h1 style="margin:0;font-size:clamp(42px,5vw + 18px,84px);font-stretch:72%;font-weight:650;line-height:.98;letter-spacing:-.01em">Software a medida, <em class="serif" style="font-style:italic;font-weight:400;font-stretch:100%">medido</em> antes de construirlo.</h1>
+<p class="serif" style="margin:0;font-size:clamp(19px,.6vw + 16px,22px);line-height:1.5;max-width:48ch;color:var(--tinta2)">Desarrollamos sistemas, integraciones e inteligencia artificial para empresas que ya saben qué proceso les cuesta tiempo o dinero. Primero medimos ese problema. Después construimos lo justo para resolverlo, y te lo entregamos documentado.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<a class="btn" href="#contacto">Agenda un diagnóstico <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+<a class="btn btn2" href="#servicios">Revisa los servicios</a>
+</div>
+</div>
+<dl style="flex:1 1 320px;max-width:400px;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--fuerte)">
+<div style="padding:12px 14px;border-right:1px solid var(--linea);border-bottom:1px solid var(--linea)"><dt class="mono" style="color:var(--tinta3)">Razón social</dt><dd style="margin:4px 0 0;font-weight:500">BLANDSKRON SpA</dd></div>
+<div style="padding:12px 14px;border-bottom:1px solid var(--linea)"><dt class="mono" style="color:var(--tinta3)">Sede</dt><dd style="margin:4px 0 0;font-weight:500">Santiago, Chile</dd></div>
+<div style="padding:12px 14px;border-right:1px solid var(--linea);border-bottom:1px solid var(--linea)"><dt class="mono" style="color:var(--tinta3)">Rubro</dt><dd style="margin:4px 0 0;font-weight:500">Ingeniería de software</dd></div>
+<div style="padding:12px 14px;border-bottom:1px solid var(--linea)"><dt class="mono" style="color:var(--tinta3)">Primera respuesta</dt><dd style="margin:4px 0 0;font-weight:500">[PLAZO POR CONFIRMAR]</dd></div>
+<div style="padding:12px 14px;grid-column:1 / -1"><dt class="mono" style="color:var(--tinta3)">Fundador</dt><dd style="margin:4px 0 0;font-weight:500">Bastián Landskron · <a href="https://blandskron.com/">blandskron.com</a></dd></div>
+</dl>
+</section>
+
+<div class="mono" style="display:flex;align-items:center;gap:10px;color:var(--tinta2);padding-bottom:96px">
+<span style="width:1px;height:11px;background:var(--deco)"></span><span style="flex:1;height:1px;background:var(--deco)"></span>
+<span>alcance definido antes de escribir código</span>
+<span style="flex:1;height:1px;background:var(--deco)"></span><span style="width:1px;height:11px;background:var(--deco)"></span>
+</div>
+
+<section class="hoja" aria-labelledby="t-sit">
+<div class="rot"><span class="mono" style="color:var(--tinta3)">Hoja 02 de 07</span><span style="font-weight:500;font-size:15px">Situaciones</span></div>
+<div class="cuerpo">
+<h2 id="t-sit" class="h2">Si alguna de estas frases se dice en tu empresa, podemos ayudarte.</h2>
+<ul style="margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px 48px">
+<sc-for list="{{situaciones}}" as="s" hint-placeholder-count="6">
+<li style="border-left:1px solid var(--fuerte);padding-left:20px;display:flex;flex-direction:column;gap:10px">
+<p class="serif" style="margin:0;font-style:italic;font-size:20px;line-height:1.45">«{{s.frase}}»</p>
+<a href="#servicios" style="font-size:15px;font-weight:500">{{s.servicio}}</a>
+</li>
+</sc-for>
+</ul>
+</div>
+</section>
+
+<section id="servicios" class="hoja" aria-labelledby="t-serv" style="margin-top:112px">
+<div class="rot"><span class="mono" style="color:var(--tinta3)">Hoja 03 de 07</span><span style="font-weight:500;font-size:15px">Servicios</span></div>
+<div class="cuerpo">
+<div style="display:flex;flex-direction:column;gap:12px"><h2 id="t-serv" class="h2">Cinco servicios, un mismo método.</h2>
+<p class="serif" style="margin:0;font-size:20px;line-height:1.5;color:var(--tinta2);max-width:52ch">Cada servicio parte por un diagnóstico y termina con algo que tu equipo puede usar, entender y mantener.</p></div>
+<div style="border-top:1px solid var(--linea)">
+<sc-for list="{{servicios}}" as="sv" hint-placeholder-count="5">
+<a class="fila" href="#contacto" style="display:flex;flex-wrap:wrap;gap:12px 32px;padding:24px 12px;border-bottom:1px solid var(--linea);align-items:baseline">
+<span class="num mono" style="font-size:22px;width:40px;color:var(--tinta3)">{{sv.n}}</span>
+<span style="flex:1 1 220px;font-size:22px;font-weight:600">{{sv.nombre}}</span>
+<span style="flex:2 1 320px;display:flex;flex-direction:column;gap:6px"><span class="serif" style="font-size:17px;line-height:1.5;color:var(--tinta2)">{{sv.resumen}}</span><span class="mono" style="color:var(--tinta3)">Entregamos: {{sv.entregamos}}</span></span>
+<span style="font-size:15px;font-weight:500;color:var(--acento);display:inline-flex;gap:8px;align-items:center">Ver servicio <svg aria-hidden="true" width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section id="metodo" class="hoja" aria-labelledby="t-met" style="margin-top:112px">
+<div class="rot"><span class="mono" style="color:var(--tinta3)">Hoja 04 de 07</span><span style="font-weight:500;font-size:15px">Método</span></div>
+<div class="cuerpo">
+<h2 id="t-met" class="h2">Medir, diseñar, construir y dejar funcionando.</h2>
+<ol style="margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:40px 32px">
+<sc-for list="{{fases}}" as="f" hint-placeholder-count="4">
+<li style="display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--fuerte);padding-top:16px">
+<span class="mono" style="font-size:48px;line-height:1;color:var(--tinta)">{{f.n}}</span>
+<h3 style="margin:0;font-size:22px;font-weight:600">{{f.titulo}}</h3>
+<p class="serif" style="margin:0;font-size:17px;line-height:1.55;color:var(--tinta2)">{{f.texto}}</p>
+<div class="mono" style="display:flex;align-items:center;gap:8px;color:var(--tinta2);margin-top:auto">
+<span style="width:1px;height:9px;background:var(--deco)"></span><span style="flex:1;height:1px;background:var(--deco)"></span><span style="white-space:nowrap">{{f.plazo}}</span><span style="flex:1;height:1px;background:var(--deco)"></span><span style="width:1px;height:9px;background:var(--deco)"></span>
+</div>
+</li>
+</sc-for>
+</ol>
+<p class="mono" style="margin:0;color:var(--tinta3)">Plazos referenciales; se confirman en el diagnóstico.</p>
+</div>
+</section>
+
+<div aria-hidden="true" style="display:flex;align-items:center;gap:16px;margin:112px 0 64px">
+<span style="width:1px;height:9px;background:var(--fuerte)"></span><span style="flex:1;height:1px;background:var(--fuerte)"></span>
+<svg width="17" height="31" viewBox="0 0 17 31" style="color:var(--deco)"><path fill="currentColor" d="M1.93614 11.418L11.377 16.1554L13.0259 15.328C14.3021 14.6874 15.0639 13.4502 15.0639 12.0182C15.0639 10.5862 14.3021 9.34897 13.0259 8.70879L1.93614 3.14351V11.418ZM11.377 18.3278L3.97406 22.0422C2.71722 22.6733 1.93614 23.9414 1.93614 25.3516C1.93614 26.6438 2.5898 27.8205 3.6845 28.4994C4.7796 29.1792 6.12085 29.2398 7.27196 28.6614L13.0259 25.774C14.3021 25.1334 15.0639 23.8966 15.0639 22.4646C15.0639 21.0326 14.3021 19.7954 13.0259 19.1552L11.377 18.3278ZM5.61985 31C4.59537 31 3.57563 30.7157 2.66673 30.1524C0.996867 29.1163 0 27.322 0 25.3516C0 23.2006 1.19135 21.2666 3.10816 20.3045L9.21244 17.2414L0 12.6184V0L13.8918 6.97075C15.8087 7.93281 17 9.86722 17 12.0182C17 14.1695 15.8087 16.1036 13.8918 17.066L13.5415 17.2414L13.8918 17.4172C15.8087 18.3792 17 20.3133 17 22.4646C17 24.616 15.8087 26.5496 13.8918 27.5121L8.13786 30.3994C7.33745 30.8009 6.47707 31 5.61985 31Z"/></svg>
+<span style="flex:1;height:1px;background:var(--fuerte)"></span><span style="width:1px;height:9px;background:var(--fuerte)"></span>
+</div>
+
+<figure style="margin:0 0 112px;display:flex;flex-direction:column;gap:16px;align-items:center;text-align:center">
+<blockquote class="serif" style="margin:0;font-size:clamp(28px,2.4vw + 12px,44px);line-height:1.2;max-width:24ch">La buena tecnología no necesita impresionar. Necesita funcionar.</blockquote>
+<figcaption class="mono" style="color:var(--tinta3)">Principio de trabajo de BLANDSKRON</figcaption>
+</figure>
+
+<section id="tecnologia" class="hoja" aria-labelledby="t-tec">
+<div class="rot"><span class="mono" style="color:var(--tinta3)">Hoja 05 de 07</span><span style="font-weight:500;font-size:15px">Tecnología propia</span></div>
+<div class="cuerpo">
+<div style="display:flex;flex-direction:column;gap:12px"><h2 id="t-tec" class="h2">Lo que construimos cuando nadie nos lo encarga.</h2>
+<p class="serif" style="margin:0;font-size:20px;line-height:1.5;color:var(--tinta2);max-width:56ch">Mantenemos proyectos propios y de código abierto. Son nuestro laboratorio: ahí probamos técnicas antes de llevarlas a un proyecto de cliente, y tú puedes revisar el código.</p></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px">
+<sc-for list="{{proyectos}}" as="p" hint-placeholder-count="4">
+<article style="border:1px solid var(--fuerte);display:flex;flex-direction:column">
+<dl style="margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-bottom:1px solid var(--linea)">
+<div style="padding:10px 14px;border-right:1px solid var(--linea)"><dt class="mono" style="color:var(--tinta3)">Proyecto</dt><dd style="margin:2px 0 0;font-weight:600;font-size:18px">{{p.nombre}}</dd></div>
+<div style="padding:10px 14px"><dt class="mono" style="color:var(--tinta3)">Estado</dt><dd class="mono" style="margin:2px 0 0;color:var(--tinta)">{{p.estado}}</dd></div>
+</dl>
+<div style="padding:16px 14px;display:flex;flex-direction:column;gap:12px;flex:1">
+<p class="mono" style="margin:0;color:var(--tinta3)">{{p.rubro}}</p>
+<p class="serif" style="margin:0;font-size:17px;line-height:1.55;color:var(--tinta2)">{{p.texto}}</p>
+<a href="{{p.url}}" style="margin-top:auto;font-size:15px;font-weight:500">Ver en GitHub</a>
+</div>
+</article>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section id="empresa" class="hoja" aria-labelledby="t-emp" style="margin-top:112px">
+<div class="rot"><span class="mono" style="color:var(--tinta3)">Hoja 06 de 07</span><span style="font-weight:500;font-size:15px">Empresa y preguntas</span></div>
+<div class="cuerpo">
+<h2 id="t-emp" class="h2">Una empresa chilena de ingeniería, con nombre y apellido.</h2>
+<p class="serif" style="margin:0;font-size:19px;line-height:1.55;color:var(--tinta2);max-width:60ch">BLANDSKRON SpA es una empresa de ingeniería de software con sede en Santiago. La fundó Bastián Landskron, ingeniero de software dedicado al desarrollo, la inteligencia artificial aplicada y la formación técnica. Su trayectoria está en <a href="https://blandskron.com/">blandskron.com</a>.</p>
+<div style="border-top:1px solid var(--linea)">
+<sc-for list="{{preguntas}}" as="q" hint-placeholder-count="4">
+<details style="border-bottom:1px solid var(--linea)">
+<summary style="display:flex;justify-content:space-between;gap:16px;align-items:center;padding:20px 0;font-size:19px;font-weight:600">{{q.p}}<svg class="cruz" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.5" style="flex:none;transition:transform .18s"><path d="M7 0v14M0 7h14"/></svg></summary>
+<p class="serif" style="margin:0 0 20px;font-size:17px;line-height:1.55;color:var(--tinta2);max-width:62ch">{{q.r}}</p>
+</details>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section id="contacto" class="hoja" aria-labelledby="t-con" style="margin-top:112px;margin-bottom:112px">
+<div class="rot"><span class="mono" style="color:var(--tinta3)">Hoja 07 de 07</span><span style="font-weight:500;font-size:15px">Contacto</span></div>
+<div class="cuerpo">
+<div style="display:flex;flex-direction:column;gap:12px"><h2 id="t-con" class="h2">Cuéntanos qué proceso quieres mejorar.</h2>
+<p class="serif" style="margin:0;font-size:19px;line-height:1.55;color:var(--tinta2);max-width:56ch">Con tres datos podemos empezar: qué hace hoy tu equipo, qué herramientas usa y qué resultado esperas.</p></div>
+<form style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px 24px">
+<label style="display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:500">Nombre<input type="text" name="nombre" autocomplete="name"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:500">Correo<input type="email" name="correo" autocomplete="email"><span style="font-weight:400;color:var(--tinta3);font-size:14px">Te responderemos a esta dirección.</span></label>
+<fieldset style="grid-column:1 / -1;border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:10px">
+<legend style="font-size:15px;font-weight:500;padding:0;margin-bottom:10px">¿Qué necesitas?</legend>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{necesidades}}" as="n" hint-placeholder-count="6">
+<button type="button" class="seg {{n.clase}}" aria-pressed="{{n.pressed}}" onClick="{{n.pick}}" style="font-family:inherit">{{n.label}}</button>
+</sc-for>
+</div>
+</fieldset>
+<label style="grid-column:1 / -1;display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:500">Cuéntanos el proceso<textarea name="mensaje" rows="4"></textarea><span style="font-weight:400;color:var(--tinta3);font-size:14px">Qué hace hoy tu equipo, qué herramientas usa y qué resultado esperas.</span></label>
+<label style="grid-column:1 / -1;display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.5"><input type="checkbox" style="width:20px;min-height:20px;height:20px;margin-top:2px;accent-color:var(--acento);flex:none">He leído la política de privacidad y acepto que BLANDSKRON SpA use estos datos para responder mi consulta.</label>
+<div style="grid-column:1 / -1"><button type="button" class="btn" style="font-family:inherit;cursor:pointer">Enviar consulta</button></div>
+</form>
+</div>
+</section>
+
+<footer style="border-top:1px solid var(--fuerte);padding:32px 0 40px;display:flex;flex-direction:column;gap:32px">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));border:1px solid var(--fuerte)">
+<div style="padding:20px;border-right:1px solid var(--linea);display:flex;flex-direction:column;gap:12px"><img class="logo" src="/_blob/038bad35f570b2aeaaf797817fb4972a" alt="Blandskron" width="134" height="28" style="height:28px;width:auto;align-self:flex-start"><span class="serif" style="font-size:16px;color:var(--tinta2)">Ingeniería de software para empresas en Chile.</span></div>
+<div style="padding:20px;border-right:1px solid var(--linea);display:flex;flex-direction:column;gap:8px;font-size:15px"><span class="mono" style="color:var(--tinta3)">Navegación</span><a href="#servicios">Servicios</a><a href="#metodo">Método</a><a href="#tecnologia">Tecnología propia</a><a href="#empresa">Empresa</a></div>
+<div style="padding:20px;border-right:1px solid var(--linea);display:flex;flex-direction:column;gap:8px;font-size:15px"><span class="mono" style="color:var(--tinta3)">Contacto</span><a href="#contacto">contacto@blandskron.com</a><span>WhatsApp</span><span>Santiago de Chile</span></div>
+<div style="padding:20px;display:flex;flex-direction:column;gap:8px;font-size:15px"><span class="mono" style="color:var(--tinta3)">Legal</span><a href="#inicio">Privacidad</a><a href="#inicio">Términos</a><a href="#inicio">Accesibilidad</a></div>
+</div>
+<p class="mono" style="margin:0;color:var(--tinta3)">© 2026 BLANDSKRON SpA · Santiago de Chile · Fundada por Bastián Landskron · blandskron.com</p>
+</footer>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"oscuro":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":6000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const oscuro = this.state.oscuro ?? this.props.oscuro ?? false;
+    const elegida = this.state.necesidad ?? 'no_se';
+    const nec = [['software','Software a medida'],['ia','Inteligencia artificial'],['auto','Automatización'],['seg','Ciberseguridad'],['cons','Consultoría o formación'],['no_se','Aún no lo sé']];
+    return {
+      tema: oscuro ? 'cota oscuro' : 'cota',
+      claroOn: oscuro ? '' : 'on', oscuroOn: oscuro ? 'on' : '',
+      claroPressed: oscuro ? 'false' : 'true', oscuroPressed: oscuro ? 'true' : 'false',
+      ponerClaro: () => this.setState({ oscuro: false }),
+      ponerOscuro: () => this.setState({ oscuro: true }),
+      situaciones: [
+        { frase: 'Todos los días copiamos datos de una planilla a otro sistema.', servicio: 'Automatización de procesos' },
+        { frase: 'Tenemos un sistema interno que nadie se atreve a tocar.', servicio: 'Software a medida' },
+        { frase: 'Queremos usar IA con nuestros documentos, pero sin exponer información.', servicio: 'Inteligencia artificial aplicada' },
+        { frase: 'Los clientes nos escriben por WhatsApp y por correo, y se nos pierden oportunidades.', servicio: 'Automatización de procesos' },
+        { frase: 'Nos piden cumplir requisitos de seguridad y no sabemos por dónde empezar.', servicio: 'Ciberseguridad aplicada' },
+        { frase: 'Antes de invertir, necesitamos una segunda opinión técnica.', servicio: 'Consultoría y formación' }
+      ],
+      servicios: [
+        { n: '01', nombre: 'Software a medida', resumen: 'Aplicaciones web, APIs y sistemas internos hechos alrededor de cómo trabaja tu equipo.', entregamos: 'sistema en producción · código y documentación · capacitación' },
+        { n: '02', nombre: 'Inteligencia artificial aplicada', resumen: 'Asistentes que consultan tus documentos y sistemas, con límites claros sobre qué pueden ver y hacer.', entregamos: 'asistente evaluado · registro de consultas · controles de acceso' },
+        { n: '03', nombre: 'Automatización de procesos', resumen: 'Conectamos tus herramientas para que los datos viajen solos y quede registro de cada paso.', entregamos: 'flujos documentados · alertas · reintentos sin duplicados' },
+        { n: '04', nombre: 'Ciberseguridad aplicada', resumen: 'Revisamos y reforzamos la seguridad de tus aplicaciones y datos, priorizando por impacto.', entregamos: 'informe priorizado · correcciones · guía para tu equipo' },
+        { n: '05', nombre: 'Consultoría y formación', resumen: 'Te acompañamos en decisiones técnicas y capacitamos a tu equipo con ejercicios sobre su propio trabajo.', entregamos: 'recomendación escrita · talleres · material reutilizable' }
+      ],
+      fases: [
+        { n: '01', titulo: 'Diagnóstico', texto: 'Conversamos con quienes hacen el trabajo, medimos el proceso y te entregamos alcance, riesgos y costo estimado. Si no conviene construir, te lo decimos.', plazo: '1 a 2 semanas' },
+        { n: '02', titulo: 'Diseño', texto: 'Definimos contigo la arquitectura, las pantallas clave y los criterios para dar cada parte por terminada.', plazo: '1 a 2 semanas' },
+        { n: '03', titulo: 'Construcción', texto: 'Trabajamos en ciclos cortos. Cada entrega se puede probar, no es una presentación.', plazo: 'cada 2 semanas' },
+        { n: '04', titulo: 'Puesta en marcha', texto: 'Instalamos, capacitamos a tu equipo, entregamos la documentación y acordamos cómo seguimos.', plazo: 'según proyecto' }
+      ],
+      proyectos: [
+        { nombre: 'Agnara', estado: 'Publicado · 1.0.4', rubro: 'Framework Python', texto: 'Un framework para que aplicaciones web y agentes de IA usen la misma lógica de negocio, sin duplicarla.', url: 'https://github.com/Blandskron/agnara' },
+        { nombre: 'KronDocs', estado: 'Demo documentada', rubro: 'Inteligencia documental', texto: 'Búsqueda en documentos con respuestas asistidas por IA que citan sus fuentes.', url: 'https://github.com/Blandskron/KronDocs' },
+        { nombre: 'KronFlow', estado: 'Candidato Community', rubro: 'CRM y automatización', texto: 'Reúne las conversaciones de WhatsApp, ordena oportunidades y propone respuestas que una persona aprueba.', url: 'https://github.com/Blandskron/KronFlow' },
+        { nombre: 'KronShield', estado: 'Piloto local', rubro: 'Ciberseguridad defensiva', texto: 'Herramientas para documentar autorizaciones, alcance y evidencias en revisiones de seguridad.', url: 'https://github.com/Blandskron/KronShield' }
+      ],
+      preguntas: [
+        { p: '¿Cuánto cuesta un proyecto?', r: 'Depende del alcance, y por eso empezamos con un diagnóstico. Al terminarlo recibes un costo estimado y un plan por etapas. [VALOR DEL DIAGNÓSTICO POR CONFIRMAR]' },
+        { p: '¿Trabajan con empresas fuera de Santiago?', r: 'Sí. Trabajamos en remoto con empresas de todo Chile y coordinamos visitas cuando el proyecto lo requiere.' },
+        { p: '¿Qué pasa después de la entrega?', r: 'Acordamos un plan de soporte según el uso del sistema: correcciones, mejoras o acompañamiento a tu equipo técnico.' },
+        { p: '¿Mis datos se usan para entrenar modelos de IA?', r: 'No. Configuramos los servicios de IA para que no usen tus datos en entrenamiento y definimos qué información puede consultar cada asistente.' }
+      ],
+      necesidades: nec.map(([k, label]) => ({ label, clase: k === elegida ? 'on' : '', pressed: k === elegida ? 'true' : 'false', pick: () => this.setState({ necesidad: k }) }))
+    };
+  }
+}
+</script>
+</body>
+</html>
