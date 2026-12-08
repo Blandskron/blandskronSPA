@@ -1,7 +1,7 @@
 /* CTA */
 .contact {
-  background: #0e0a13;
-  color: #fff;
+  background: var(--section-soft);
+  color: var(--ink);
   position: relative;
   overflow: hidden;
 }
@@ -10,7 +10,7 @@
   position: absolute;
   width: 900px;
   height: 850px;
-  background: radial-gradient(circle, rgba(92, 29, 160, 0.35), transparent 65%);
+  background: radial-gradient(circle, var(--glow), transparent 65%);
   right: -260px;
   top: -400px;
 }
@@ -29,23 +29,23 @@
   margin: 24px 0;
 }
 .contact h2 span {
-  color: #b38be0;
+  color: var(--brand-text);
 }
 .contact p {
   font-size: 0.875rem;
   line-height: 1.9;
-  color: #aea3ba;
+  color: var(--muted);
   max-width: 530px;
   margin: 0;
 }
 .contact-aside {
-  border: 1px solid #493654;
-  background: rgba(255, 255, 255, 0.03);
-  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: var(--radius-card);
   padding: 29px;
 }
 .contact-aside .micro {
-  color: #ae8dd5;
+  color: var(--brand-text);
   font: 0.5625rem var(--mono);
   letter-spacing: 1px;
 }
@@ -62,8 +62,8 @@
   justify-content: space-between;
   gap: 10px;
   align-items: center;
-  background: #fff;
-  color: #291334;
+  background: var(--button-contrast);
+  color: var(--button-contrast-ink);
   border-radius: 10px;
   padding: 15px;
   font-size: 0.8125rem;
@@ -71,17 +71,17 @@
   overflow-wrap: anywhere;
 }
 .email-link:hover {
-  background: #ece0fa;
+  background: var(--button-contrast-hover);
 }
 .contact-meta {
   margin-top: 20px;
   font: 0.625rem var(--mono);
-  color: #92849b;
+  color: var(--muted);
 }
 footer {
-  background: #0e0a13;
-  border-top: 1px solid #2a2232;
-  color: #908599;
+  background: var(--section-soft);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
   padding: 30px 0 42px;
 }
 .footer-inner {
@@ -103,10 +103,10 @@ footer {
   font-size: 0.6875rem;
 }
 .footer-nav a:hover {
-  color: #fff;
+  color: var(--ink);
 }
 .copyright {
   font: 0.5625rem var(--mono);
   margin-top: 26px;
-  color: #9b90a5;
+  color: var(--muted);
 }

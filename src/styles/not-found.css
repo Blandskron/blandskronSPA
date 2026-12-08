@@ -1,10 +1,8 @@
 .error-page {
-  background: radial-gradient(
-    ellipse at top right,
-    var(--deep),
-    var(--black) 65%
-  );
-  color: var(--white);
+  background:
+    radial-gradient(ellipse at top right, var(--glow), transparent 65%),
+    var(--paper);
+  color: var(--ink);
   min-height: 100svh;
   display: flex;
   flex-direction: column;

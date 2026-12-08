@@ -18,7 +18,7 @@
   padding-bottom: 4px;
 }
 .emphasis-violet {
-  color: var(--violet);
+  color: var(--brand-text);
 }
 /* Services bento */
 .bento {
@@ -29,8 +29,8 @@
   gap: 14px;
 }
 .service-card {
-  background: #fff;
-  border: 1px solid #e9e5ed;
+  background: var(--surface);
+  border: 1px solid var(--line);
   border-radius: var(--radius-card);
   position: relative;
   overflow: hidden;
@@ -42,11 +42,6 @@
     transform 0.25s,
     box-shadow 0.25s,
     border-color 0.25s;
-}
-.service-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 22px 55px rgba(46, 11, 89, 0.08);
-  border-color: #cec0e1;
 }
 .service-card.wide {
   grid-column: span 7;
@@ -61,7 +56,7 @@
 }
 .service-card .number {
   font: 500 0.625rem var(--mono);
-  color: #676071;
+  color: var(--muted);
   letter-spacing: 1px;
 }
 .service-card h3 {
@@ -70,9 +65,9 @@
   margin: 17px 0 10px;
 }
 .service-card p {
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   line-height: 1.8;
-  color: #716b78;
+  color: var(--muted);
   max-width: 290px;
   margin: 0;
 }
@@ -83,42 +78,42 @@
   gap: 9px;
   font-size: 0.6875rem;
   font-weight: 700;
-  color: var(--violet);
+  color: var(--brand-text);
   padding-top: 23px;
 }
 .service-card .card-link span {
   font-size: 1.1875rem;
 }
 .service-card.dark {
-  background: #171020;
-  color: #fff;
-  border-color: #392a47;
+  background: var(--surface-alt);
+  color: var(--ink);
+  border-color: var(--line);
 }
 .service-card.dark .number {
-  color: #baa4d0;
+  color: var(--brand-text);
 }
 .service-card.dark p {
-  color: #b2a5be;
+  color: var(--muted);
 }
 .service-card.dark .card-link {
-  color: #dac0fd;
+  color: var(--brand-text);
 }
 .service-card .icon-square {
   height: 39px;
   width: 39px;
   border-radius: var(--radius-control);
-  border: 1px solid #e7ddf0;
-  background: #f6f1fb;
+  border: 1px solid var(--line);
+  background: var(--soft-accent);
   display: grid;
   place-items: center;
-  color: var(--violet);
+  color: var(--brand-text);
   font-size: 1.1875rem;
   margin-bottom: 2px;
 }
 .service-card.dark .icon-square {
-  background: #32213f;
-  color: #c6a7ed;
-  border-color: #4b3460;
+  background: var(--raised-accent);
+  color: var(--brand-text);
+  border-color: var(--line);
 }
 .art {
   pointer-events: none;
@@ -166,11 +161,11 @@
   width: 226px;
   max-width: 55%;
   padding: 17px 14px;
-  background: #21192b;
-  border: 1px solid #443151;
+  background: var(--code-surface);
+  border: 1px solid var(--line);
   border-radius: 12px;
   transform: rotate(-5deg);
-  box-shadow: 0 16px 35px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 12px 28px var(--shadow);
 }
 .code-art .dots {
   display: flex;
@@ -181,15 +176,15 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #80668e;
+  background: var(--line-accent);
 }
 .code-art code {
   display: block;
-  color: #cab8d9;
+  color: var(--muted);
   font: 0.5625rem/2 var(--mono);
 }
 .code-art code span {
-  color: #ae77f0;
+  color: var(--brand-text);
 }
 .mini-flow {
   position: absolute;
@@ -201,15 +196,15 @@
 }
 .mini-flow i {
   font: 0.5625rem var(--mono);
-  background: #f0eaf7;
-  color: #714a9b;
-  border: 1px solid #e5d8f4;
+  background: var(--soft-accent);
+  color: var(--brand-text);
+  border: 1px solid var(--line);
   border-radius: 7px;
   padding: 8px;
 }
 .mini-flow b {
   font-size: 0.8125rem;
-  color: #9a7ab7;
+  color: var(--brand-text);
 }
 .small .card-link {
   margin-top: 24px;

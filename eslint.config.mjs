@@ -17,7 +17,10 @@ export default [
     files: ["tests/**/*.mjs"],
     languageOptions: { globals: { document: "readonly" } },
   },
-  { files: ["src/**/*.ts"], languageOptions: { globals: globals.browser } },
+  {
+    files: ["src/**/*.ts", "public/theme.js"],
+    languageOptions: { globals: globals.browser },
+  },
   {
     files: ["*.mjs", "scripts/**/*.mjs", "tests/**/*.mjs"],
     languageOptions: { globals: globals.node },

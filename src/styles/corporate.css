@@ -1,16 +1,9 @@
-.subpage-header {
-  background: var(--black);
-  color: var(--white);
-  border-bottom: 1px solid #2a2232;
-}
 .subpage-header .container {
-  min-height: 4.375rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 0.5rem 1rem;
-  padding-block: 0.5rem;
 }
 .subpage-header a:not(.logo) {
   min-height: 44px;
@@ -24,7 +17,7 @@
 .footer-brand p {
   margin: 0.75rem 0 0;
   max-width: 36ch;
-  color: #b8adbf;
+  color: var(--muted);
   font-size: 0.875rem;
   line-height: 1.55;
 }
@@ -35,7 +28,7 @@
   gap: 0.5rem 1.5rem;
   margin-top: 1.5rem;
   padding-top: 1rem;
-  border-top: 1px solid #382d43;
+  border-top: 1px solid var(--line);
 }
 .site-footer .footer-nav {
   gap: 0.35rem 1.25rem;
@@ -46,12 +39,12 @@
   align-items: center;
   gap: 0.25em;
   min-height: 30px;
-  color: #c3b7cc;
+  color: var(--muted);
   font-size: 0.8125rem;
   overflow-wrap: anywhere;
 }
 .site-footer .footer-nav a:hover {
-  color: var(--white);
+  color: var(--ink);
 }
 .whatsapp-contact {
   display: flex;

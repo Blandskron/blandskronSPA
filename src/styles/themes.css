@@ -1,0 +1,85 @@
+:root {
+  color-scheme: dark;
+  --paper: #100d16;
+  --hero-surface: #0b0910;
+  --section-soft: #15101d;
+  --surface: #1a1423;
+  --surface-alt: #21182c;
+  --code-surface: #15101e;
+  --soft-accent: #2b1c3b;
+  --raised-accent: #38234f;
+  --ink: #f2edf8;
+  --muted: #bcb0ca;
+  --brand-text: #d0b8f3;
+  --success-text: #b1e9ca;
+  --line: #433650;
+  --line-accent: #89739f;
+  --glow: #61359b45;
+  --grid-ink: #ffffff08;
+  --glass: #1b1425d9;
+  --glass-scrolled: #1b1425f2;
+  --shadow: #0005;
+  --control-fill: #ffffff08;
+  --control-hover: #ffffff16;
+  --button-contrast: #e9def7;
+  --button-contrast-hover: #dcccf1;
+  --button-contrast-ink: #251535;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --paper: #f0eff3;
+  --hero-surface: #eeedf3;
+  --section-soft: #eae8ef;
+  --surface: #f6f5f8;
+  --surface-alt: #eeeaf3;
+  --code-surface: #e9e4f0;
+  --soft-accent: #e8def4;
+  --raised-accent: #ded0ef;
+  --ink: #241a30;
+  --muted: #564c64;
+  --brand-text: #5a288d;
+  --success-text: #20613f;
+  --line: #d2c8df;
+  --line-accent: #9278ab;
+  --glow: #ab79d92c;
+  --grid-ink: #4a148c0b;
+  --glass: #f5f2f8dc;
+  --glass-scrolled: #f5f2f8f2;
+  --shadow: #2e0b5924;
+  --control-fill: #4a148c08;
+  --control-hover: #4a148c15;
+  --button-contrast: #4a148c;
+  --button-contrast-hover: #6321ac;
+  --button-contrast-ink: #fff;
+}
+
+:root[data-theme="light"] :is(.logo img, .hero .core-logo) {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .theme-changing
+    :is(
+      body,
+      .hero,
+      .intro,
+      .thesis,
+      .work,
+      .process,
+      .statement,
+      .contact,
+      .site-footer,
+      .service-card,
+      .project,
+      .contact-aside,
+      .diagram-shell,
+      .mobile-nav,
+      .theme-toggle
+    ) {
+    transition:
+      background-color 220ms ease,
+      border-color 220ms ease,
+      color 220ms ease;
+  }
+}

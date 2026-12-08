@@ -11,7 +11,7 @@ button:focus-visible {
   outline-offset: 3px;
 }
 .skip-link {
-  position: absolute;
+  position: fixed;
   z-index: 50;
   top: 12px;
   left: 16px;
@@ -33,9 +33,9 @@ button:focus-visible {
   gap: 8px;
   min-height: 44px;
   padding: 8px 12px;
-  border: 1px solid #796986;
+  border: 1px solid var(--line-accent);
   border-radius: 10px;
-  color: var(--white);
+  color: var(--ink);
   cursor: pointer;
   list-style: none;
 }
@@ -50,7 +50,7 @@ button:focus-visible {
     no-repeat;
 }
 .mobile-menu[open] .menu-toggle {
-  background: #30213f;
+  background: var(--soft-accent);
 }
 .mobile-menu[open] .mobile-nav {
   display: flex;
@@ -76,9 +76,6 @@ button:focus-visible {
 .card-link {
   align-self: start;
 }
-.hero {
-  background-color: var(--black);
-}
 .hero h1 {
   font-size: clamp(2.5rem, 4.55vw, 4.35rem);
 }
@@ -91,17 +88,17 @@ button:focus-visible {
   height: auto;
 }
 .footnote-divider {
-  color: #8a8194;
+  color: var(--muted);
 }
 .thesis-list {
   padding: 0;
   list-style: none;
 }
 .thesis .eyebrow {
-  color: #cfb2ef;
+  color: var(--brand-text);
 }
 .contact .eyebrow {
-  color: #d9c0f7;
+  color: var(--brand-text);
 }
 .diagram-label {
   margin-bottom: 13px;
@@ -138,9 +135,6 @@ button:focus-visible {
   .hero h1 {
     font-size: clamp(2.5rem, 5.2vw, 3.75rem);
   }
-  .header-inner {
-    gap: 14px;
-  }
   .header-cta {
     padding-inline: 9px;
   }
@@ -153,23 +147,12 @@ button:focus-visible {
   .mobile-menu {
     display: block;
   }
-  .mobile-nav {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    background: #17101f;
-    border-bottom: 1px solid #392948;
-    padding: 12px max(24px, calc((100% - var(--max)) / 2)) 16px;
-    flex-direction: column;
-    box-shadow: 0 20px 36px #0005;
-  }
   .mobile-nav a {
     display: flex;
     align-items: center;
     min-height: 44px;
-    color: var(--white);
-    border-bottom: 1px solid #ffffff22;
+    color: var(--ink);
+    border-bottom: 1px solid var(--line);
     font-size: 0.875rem;
   }
   .mobile-nav a:hover {
@@ -184,7 +167,7 @@ button:focus-visible {
     padding-top: 115px;
   }
   .service-card.wide .ai-art {
-    opacity: 0.36;
+    opacity: 0.22;
     bottom: 15px;
   }
   .project {

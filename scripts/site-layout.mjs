@@ -39,10 +39,14 @@ export function renderSiteLayout(html, { url, legalApproved, year }) {
         body +
         "</a>"
       : "";
+  const themeToggle =
+    '<button class="theme-toggle" type="button" aria-label="Tema claro" aria-pressed="false" hidden><span class="theme-sun" aria-hidden="true">☀</span><span class="theme-moon" aria-hidden="true">☾</span></button>';
   const subheader =
-    '<header class="subpage-header"><div class="container">' +
+    '<header class="subpage-header glass-header"><div class="container">' +
     logo() +
-    '<a href="/">Inicio <span aria-hidden="true">↗</span></a></div></header>';
+    '<div class="subpage-actions"><a href="/">Inicio <span aria-hidden="true">↗</span></a>' +
+    themeToggle +
+    '</div></div></header><script type="module" src="/src/navigation.ts"></script>';
   const footer =
     '<footer class="site-footer"><div class="container"><div class="footer-inner">' +
     '<div class="footer-brand">' +
@@ -83,6 +87,7 @@ export function renderSiteLayout(html, { url, legalApproved, year }) {
     : "";
   const slots = {
     "site-header": subheader,
+    "theme-toggle": themeToggle,
     "site-footer": footer,
     "whatsapp-floating": floating,
     "whatsapp-contact": contact,

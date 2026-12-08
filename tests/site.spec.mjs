@@ -72,6 +72,26 @@ test("móvil: apertura con teclado, Escape, foco y selección", async ({
   await expect(page.locator("#proyectos")).toBeFocused();
 });
 
+test("la barra flotante permanece visible y deja libre el destino de las anclas", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 700 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const header = page.getByRole("banner");
+  const top = (await header.boundingBox()).y;
+  await page.getByRole("link", { name: "Explorar soluciones" }).click();
+  await expect(page).toHaveURL(/#capacidades$/);
+  await expect(header).toHaveAttribute("data-scrolled", "");
+  const floated = await header.boundingBox();
+  expect(floated.y).toBe(top);
+  const section = await page.locator("#capacidades").boundingBox();
+  expect(section.y).toBeGreaterThan(floated.y + floated.height);
+  await expect(page.locator(".is-revealing")).toHaveCount(0);
+  await header.getByRole("link", { name: "BLANDSKRON, ir al inicio" }).click();
+  await expect(header).not.toHaveAttribute("data-scrolled");
+});
+
 test("sin JavaScript: servicios, proyectos y menú nativo", async ({
   browser,
 }) => {
@@ -93,6 +113,42 @@ test("sin JavaScript: servicios, proyectos y menú nativo", async ({
       .getByRole("link", { name: /contacto@blandskron\.com/ }),
   ).toBeVisible();
   await page.close();
+});
+
+test("tema claro accesible y persistente entre páginas y recargas", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 812 });
+  await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
+  await page.goto("/");
+  const html = page.locator("html");
+  const toggle = page.getByRole("button", { name: "Tema claro" });
+  await expect(html).toHaveCSS("color-scheme", "dark");
+  await expect(toggle).toHaveAttribute("aria-pressed", "false");
+  await toggle.focus();
+  await page.keyboard.press("Space");
+  await expect(toggle).toHaveAttribute("aria-pressed", "true");
+  await expect(html).toHaveCSS("color-scheme", "light");
+  await expect(toggle).toBeFocused();
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(320);
+  await page.locator("summary").click();
+  await expect(
+    page.getByRole("navigation", { name: "Navegación móvil" }),
+  ).toBeVisible();
+  expect(
+    (await new AxeBuilder({ page }).withTags(wcag).analyze()).violations,
+  ).toEqual([]);
+  await page.keyboard.press("Escape");
+  await page.getByRole("link", { name: "Política de privacidad" }).click();
+  await expect(page).toHaveURL(/\/privacidad\/$/);
+  await expect(html).toHaveCSS("color-scheme", "light");
+  await page.reload();
+  await expect(toggle).toHaveAttribute("aria-pressed", "true");
+  await toggle.click();
+  await page.reload();
+  await expect(html).toHaveCSS("color-scheme", "dark");
 });
 
 for (const width of [320, 375, 768, 901, 1024, 1440]) {

@@ -1,3 +1,5 @@
+import "./motion";
+
 const menu = document.querySelector<HTMLDetailsElement>(".mobile-menu");
 const summary = menu?.querySelector("summary");
 
@@ -45,4 +47,6 @@ if (menu && summary) {
       menu.open = false;
     }
   });
+
+  document.documentElement.classList.add("nav-enhanced");
 }

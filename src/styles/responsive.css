@@ -32,9 +32,6 @@
   .container {
     width: min(100% - 38px, var(--max));
   }
-  .site-header {
-    height: 70px;
-  }
 
   .desktop-nav,
   .header-cta {
