@@ -1,0 +1,31 @@
+{% load static %}<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page_title|default:"Blandskron · Inteligencia artificial, automatización y servicios TI para empresas" }}</title>
+<meta name="description" content="{{ page_description|default:'BLANDSKRON SpA diseña, construye y opera agentes de IA, soluciones RAG, automatización inteligente y servicios TI para empresas en Chile.' }}">
+<link rel="canonical" href="{{ canonical_url|default:default_canonical_url }}">
+<meta name="robots" content="{% if site_noindex %}noindex, nofollow{% else %}{{ robots_directive|default:'index, follow' }}{% endif %}">
+<meta name="theme-color" content="#FFFFFF" id="theme-color">
+
+<meta property="og:locale" content="es_CL">
+<meta property="og:type" content="{{ og_type|default:'website' }}">
+<meta property="og:site_name" content="{{ SITIO.razon_social }}">
+<meta property="og:title" content="{{ page_title|default:'Blandskron · Inteligencia artificial, automatización y servicios TI para empresas' }}">
+<meta property="og:description" content="{{ page_description|default:'BLANDSKRON SpA diseña, construye y opera agentes de IA, soluciones RAG, automatización inteligente y servicios TI para empresas en Chile.' }}">
+<meta property="og:url" content="{{ canonical_url|default:default_canonical_url }}">
+<meta property="og:image" content="{{ og_image|default:SITIO.url }}{% if not og_image %}{% static 'brand/logo-square.png' %}{% endif %}">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ page_title|default:'Blandskron · Inteligencia artificial, automatización y servicios TI para empresas' }}">
+<meta name="twitter:description" content="{{ page_description|default:'BLANDSKRON SpA diseña, construye y opera agentes de IA, soluciones RAG, automatización inteligente y servicios TI para empresas en Chile.' }}">
+
+<link rel="icon" type="image/svg+xml" href="{% static 'brand/favicon.svg' %}">
+<link rel="icon" type="image/png" sizes="48x48" href="{% static 'brand/favicon.png' %}">
+<link rel="apple-touch-icon" sizes="180x180" href="{% static 'brand/apple-touch-icon.png' %}">
+
+<script src="{% static 'js/theme.js' %}"></script>
+<link rel="preload" href="{% static 'fonts/manrope-var.woff2' %}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{% static 'fonts/inter-var.woff2' %}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{% static 'css/tokens.css' %}">
+<link rel="stylesheet" href="{% static 'css/base.css' %}">
+<link rel="stylesheet" href="{% static 'css/components.css' %}">
+<link rel="stylesheet" href="{% static 'css/pages.css' %}">

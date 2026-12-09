@@ -1,0 +1,55 @@
+{% load static %}<div class="util" role="navigation" aria-label="Enlaces de servicio">
+  <div class="wrap">
+    <span>Chile · Español</span>
+    <a href="{% if es_portada %}#talento{% else %}/#talento{% endif %}">Trabaja con nosotros</a>
+    <a href="{{ SITIO.fundador_url }}" rel="noopener noreferrer">Fundador · blandskron.com</a>
+    <a href="{% if es_portada %}#contacto{% else %}/#contacto{% endif %}">Contacto</a>
+  </div>
+</div>
+
+<header class="header" id="header">
+  <div class="wrap">
+    {% include "components/_logo.html" with href=es_portada|yesno:"#inicio,/" %}
+
+    <nav class="nav" aria-label="Principal">
+      <a href="{% if es_portada %}#soluciones{% else %}/#soluciones{% endif %}"{% if seccion_activa == 'servicios' %} aria-current="page"{% endif %}>Soluciones</a>
+      <a href="{% if es_portada %}#ia-agentica{% else %}/#ia-agentica{% endif %}">IA agéntica</a>
+      <a href="{% if es_portada %}#industrias{% else %}/#industrias{% endif %}">Industrias</a>
+      <a href="{% if es_portada %}#modelos{% else %}/#modelos{% endif %}">Servicios TI</a>
+      <a href="{% if es_portada %}#plataformas{% else %}/#plataformas{% endif %}"{% if seccion_activa == 'tecnologia' %} aria-current="page"{% endif %}>Plataformas</a>
+      {% if casos_visibles %}
+      <a href="{% if es_portada %}#casos{% else %}/#casos{% endif %}"{% if seccion_activa == 'casos' %} aria-current="page"{% endif %}>Casos</a>
+      {% endif %}
+    </nav>
+
+    <button class="theme-btn" type="button" id="theme-btn" aria-label="Cambiar a modo oscuro" aria-pressed="false">
+      <svg class="sun" aria-hidden="true"><use href="{% static 'icons/sprite.svg' %}#sol"/></svg>
+      <svg class="moon" aria-hidden="true"><use href="{% static 'icons/sprite.svg' %}#luna"/></svg>
+    </button>
+
+    <a class="btn btn-primary" href="{% if es_portada %}#contacto{% else %}/#contacto{% endif %}">
+      Agenda una reunión
+      <svg aria-hidden="true"><use href="{% static 'icons/sprite.svg' %}#flecha-der"/></svg>
+    </a>
+
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav">
+      <span aria-hidden="true"></span>Menú
+    </button>
+  </div>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Móvil">
+    <a href="{% if es_portada %}#soluciones{% else %}/#soluciones{% endif %}"{% if seccion_activa == 'servicios' %} aria-current="page"{% endif %}>Soluciones</a>
+    <a href="{% if es_portada %}#ia-agentica{% else %}/#ia-agentica{% endif %}">IA agéntica</a>
+    <a href="{% if es_portada %}#industrias{% else %}/#industrias{% endif %}">Industrias</a>
+    <a href="{% if es_portada %}#modelos{% else %}/#modelos{% endif %}">Servicios TI</a>
+    <a href="{% if es_portada %}#plataformas{% else %}/#plataformas{% endif %}"{% if seccion_activa == 'tecnologia' %} aria-current="page"{% endif %}>Plataformas</a>
+    {% if casos_visibles %}
+    <a href="{% if es_portada %}#casos{% else %}/#casos{% endif %}"{% if seccion_activa == 'casos' %} aria-current="page"{% endif %}>Casos</a>
+    {% endif %}
+    <a href="{% if es_portada %}#insights{% else %}/#insights{% endif %}">Insights</a>
+    <a class="btn btn-primary" href="{% if es_portada %}#contacto{% else %}/#contacto{% endif %}">
+      Agenda una reunión
+      <svg aria-hidden="true"><use href="{% static 'icons/sprite.svg' %}#flecha-der"/></svg>
+    </a>
+  </nav>
+</header>

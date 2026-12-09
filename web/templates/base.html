@@ -1,0 +1,23 @@
+{% load static %}<!doctype html>
+<html lang="es-CL"{% if tema %} data-theme="{{ tema }}" data-theme-forced="true"{% endif %}>
+<head>
+  {% include "partials/_head.html" %}
+  {% block meta %}{% endblock %}
+  {% block structured_data %}{% endblock %}
+</head>
+<body class="no-js {% block body_class %}{% endblock %}">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  {% block header %}{% include "partials/_header.html" %}{% endblock %}
+  {% include "partials/_avisos.html" %}
+
+  <main id="contenido" tabindex="-1">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% block footer %}{% include "partials/_footer.html" %}{% endblock %}
+
+  <script src="{% static 'js/site.js' %}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

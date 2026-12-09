@@ -1,0 +1,18 @@
+{# Parámetros: usa `messages` de Django o `avisos_demo` (lista con claves `tags` y `message`). #}
+{% load static %}{% with lista_avisos=avisos_demo|default:messages %}{% if lista_avisos %}
+<div class="wrap avisos" aria-live="polite">
+  {% for msg in lista_avisos %}
+  {% with tags=msg.tags|default:"" %}
+  <div
+    class="aviso {% if 'error' in tags %}aviso--error{% elif 'warning' in tags or 'aviso' in tags %}aviso--aviso{% elif 'success' in tags or 'ok' in tags %}aviso--ok{% endif %}"
+    role="{% if 'error' in tags %}alert{% else %}status{% endif %}"
+  >
+    <svg aria-hidden="true">
+      <use href="{% static 'icons/sprite.svg' %}#{% if 'error' in tags or 'warning' in tags or 'aviso' in tags %}alerta{% else %}ok{% endif %}"/>
+    </svg>
+    <span>{{ msg.message|default:msg }}</span>
+  </div>
+  {% endwith %}
+  {% endfor %}
+</div>
+{% endif %}{% endwith %}
