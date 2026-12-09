@@ -1,0 +1,89 @@
+name: Validar Django (blandskron.cl)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  django-checks:
+    name: Lint, seguridad y pruebas unitarias
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    env:
+      DJANGO_SECRET_KEY: ci-ejemplo-clave-no-productiva-con-mas-de-cincuenta-caracteres-0123456789
+      DJANGO_DEBUG: "false"
+      DJANGO_ALLOWED_HOSTS: blandskron.cl,www.blandskron.cl
+      DJANGO_CSRF_TRUSTED_ORIGINS: https://blandskron.cl
+      DJANGO_SECURE_SSL_REDIRECT: "true"
+      DJANGO_ADMIN_PATH: panel-bsk
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: web/requirements*.txt
+
+      - name: Instalar dependencias
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-dev.txt
+
+      - name: Verificar lint y formato con Ruff
+        run: |
+          python -m ruff check .
+          python -m ruff format --check .
+
+      - name: Verificar configuracion de produccion y migraciones
+        run: |
+          python manage.py check --deploy
+          python manage.py makemigrations --check --dry-run
+          python manage.py collectstatic --noinput
+
+      - name: Ejecutar pruebas Django (pytest)
+        run: python -m pytest apps
+
+  django-e2e:
+    name: E2E y accesibilidad (Playwright Chromium)
+    needs: django-checks
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    env:
+      DJANGO_SECRET_KEY: ci-ejemplo-clave-no-productiva-con-mas-de-cincuenta-caracteres-0123456789
+      DJANGO_DEBUG: "false"
+      DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1,testserver
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: web/requirements*.txt
+
+      - name: Instalar dependencias y Chromium
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-dev.txt
+          python -m playwright install --with-deps chromium
+
+      - name: Ejecutar suite E2E o prueba de humo de Chromium
+        run: |
+          if [ -d tests/e2e ]; then
+            python -m pytest tests/e2e
+          else
+            python -c "from playwright.sync_api import sync_playwright; p = sync_playwright().start(); b = p.chromium.launch(); b.close(); p.stop()"
+          fi

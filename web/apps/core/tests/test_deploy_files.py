@@ -31,3 +31,18 @@ class DespliegueDockerYPassengerTests(SimpleTestCase):
 
         self.assertIn("**/.env", dockerignore)
         self.assertIn("**/*.sqlite3", dockerignore)
+
+    def test_workflow_ci_django_configurado_con_python_313_y_e2e(self):
+        workflow_path = self.repo_root / ".github" / "workflows" / "django.yml"
+        self.assertTrue(workflow_path.is_file())
+        workflow = workflow_path.read_text(encoding="utf-8")
+        for fragment in (
+            'python-version: "3.13"',
+            "ruff check .",
+            "ruff format --check .",
+            "manage.py check --deploy",
+            "manage.py makemigrations --check --dry-run",
+            "pytest apps",
+            "playwright install --with-deps chromium",
+        ):
+            self.assertIn(fragment, workflow)
