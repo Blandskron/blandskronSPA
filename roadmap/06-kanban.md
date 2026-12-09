@@ -8,7 +8,7 @@ Tamaños: **S** ≤ 2 h · **M** ≤ 1 día · **L** ≤ 3 días. **[DUEÑO]** =
 
 | Backlog | Listo para tomar | En curso | En revisión | Hecho |
 | --- | --- | --- | --- | --- |
-| BSK-016 · BSK-017 · BSK-030 … BSK-034 · BSK-041 … BSK-050 · BSK-056 … BSK-060 · BSK-062 … BSK-091 | BSK-001 [DUEÑO] · BSK-002 [DUEÑO] · BSK-003 [DUEÑO] · BSK-004 [DUEÑO] · BSK-022 · BSK-023 · BSK-024 · BSK-025 · BSK-040 · BSK-055 · BSK-061 | | BSK-021 | BSK-020 · BSK-010 · BSK-011 · BSK-012 · BSK-013 · BSK-014 · BSK-015 |
+| BSK-016 · BSK-017 · BSK-031 · BSK-032 · BSK-034 · BSK-041 … BSK-050 · BSK-056 … BSK-060 · BSK-062 … BSK-091 | BSK-001 [DUEÑO] · BSK-002 [DUEÑO] · BSK-003 [DUEÑO] · BSK-004 [DUEÑO] · BSK-030 · BSK-033 · BSK-040 · BSK-055 · BSK-061 | | BSK-022 · BSK-023 · BSK-024 · BSK-025 | BSK-020 · BSK-010 · BSK-011 · BSK-012 · BSK-013 · BSK-014 · BSK-015 · BSK-021 |
 
 > Para mover una tarjeta, edita esta tabla y agrega una línea al **Registro** al final del archivo.
 >
@@ -66,11 +66,6 @@ Tamaños: **S** ≤ 2 h · **M** ≤ 1 día · **L** ≤ 3 días. **[DUEÑO]** =
 ---
 
 ## E2 · Base Django
-
-### BSK-021 · Seguridad y CSP
-- **Tamaño:** M · **Depende de:** 020 · **Leer:** [04 §5](04-arquitectura-django.md), `.com/blandskron/security.py` y `links.py`
-- **Pasos:** `config/security.py` con CSP estricta y cabeceras `Permissions-Policy` y `Cross-Origin-Opener-Policy`; `apps/core/links.py` y filtro `es_externo` para hosts de `blandskron.cl`.
-- **Aceptación:** `check --deploy` sin errores (solo `W021` documentado) y prueba exacta de cabecera CSP.
 
 ### BSK-022 · Estáticos con WhiteNoise
 - **Tamaño:** S · **Depende de:** 020
@@ -277,3 +272,8 @@ Tamaños: **S** ≤ 2 h · **M** ≤ 1 día · **L** ≤ 3 días. **[DUEÑO]** =
 | 2026-12-09 | BSK-015 | En revisión → Hecho | Bastián | Aprobada; retirada del detalle del tablero. |
 | 2026-12-09 | BSK-021 | Listo para tomar → En curso | Gemini | Inicia `config/security.py` (CSP estricta y cabeceras), `apps/core/links.py` y filtro `es_externo`. |
 | 2026-12-09 | BSK-021 | En curso → En revisión | Gemini | Implementa `SecurityHeadersMiddleware` (CSP estricta sin `unsafe-inline`, `Permissions-Policy`, `Cross-Origin-Opener-Policy`), `apps/core/links.py`, filtro `es_externo`, ajustes HSTS/cookies/SameSite y 26 pruebas en verde. |
+| 2026-12-09 | BSK-021 | En revisión → Hecho | Bastián | Aprobada al autorizar avance por lotes/épicas; desbloquea `BSK-030`. |
+| 2026-12-09 | BSK-022 | Listo para tomar → En revisión | Gemini | Configura `WhiteNoiseMiddleware`, `CompressedManifestStaticFilesStorage`, `WHITENOISE_MAX_AGE=31536000` y `test_staticfiles.py`. |
+| 2026-12-09 | BSK-023 | Listo para tomar → En revisión | Gemini | Crea `Dockerfile`, `docker-compose.yml` (`blandskron/blandskron-cl`), `docker-entrypoint.sh` (LF vía `.gitattributes`), `.dockerignore`, `web/passenger_wsgi.py` y pruebas en `test_deploy_files.py`. |
+| 2026-12-09 | BSK-024 | Listo para tomar → En revisión | Gemini | Crea `.github/workflows/django.yml` (Python 3.13: Ruff, `check --deploy`, `makemigrations --check`, `collectstatic`, `pytest` y job E2E con Playwright Chromium). |
+| 2026-12-09 | BSK-025 | Listo para tomar → En revisión | Gemini | Crea `AGENTS.md` raíz y `web/README.md` y verifica resolución de todos los enlaces Markdown en `test_docs_links.py` (31 pruebas OK). |
