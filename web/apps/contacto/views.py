@@ -14,6 +14,7 @@ from apps.contacto.services import (
     generar_marca_tiempo,
     resolver_necesidad_preseleccionada,
 )
+from apps.core.seo import schema_pagina_interior
 
 SESION_CORREO = "contacto_correo"
 SESION_ENVIADO = "contacto_enviado"
@@ -39,6 +40,7 @@ def _renderizar_formulario(request: HttpRequest, form: ContactoForm, *, status: 
         "form": form,
         "page_title": PAGE_TITLE,
         "page_description": PAGE_DESCRIPTION,
+        "structured_data": schema_pagina_interior((("Inicio", "/"), ("Contacto", "/contacto/"))),
     }
     return render(request, "contacto/contacto.html", contexto, status=status)
 

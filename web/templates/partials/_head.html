@@ -12,11 +12,14 @@
 <meta property="og:title" content="{{ page_title|default:'Blandskron · Inteligencia artificial, automatización y servicios TI para empresas' }}">
 <meta property="og:description" content="{{ page_description|default:'BLANDSKRON SpA diseña, construye y opera agentes de IA, soluciones RAG, automatización inteligente y servicios TI para empresas en Chile.' }}">
 <meta property="og:url" content="{{ canonical_url|default:default_canonical_url }}">
-<meta property="og:image" content="{{ og_image|default:SITIO.url }}{% if not og_image %}{% static 'brand/logo-square.png' %}{% endif %}">
+<meta property="og:image" content="{{ og_image|default:SITIO.url }}{% if not og_image %}{% static 'brand/social.png' %}{% endif %}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ page_title|default:'Blandskron · Inteligencia artificial, automatización y servicios TI para empresas' }}">
 <meta name="twitter:description" content="{{ page_description|default:'BLANDSKRON SpA diseña, construye y opera agentes de IA, soluciones RAG, automatización inteligente y servicios TI para empresas en Chile.' }}">
+<meta name="twitter:image" content="{{ og_image|default:SITIO.url }}{% if not og_image %}{% static 'brand/social.png' %}{% endif %}">
 
 <link rel="icon" type="image/svg+xml" href="{% static 'brand/favicon.svg' %}">
 <link rel="icon" type="image/png" sizes="48x48" href="{% static 'brand/favicon.png' %}">

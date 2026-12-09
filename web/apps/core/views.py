@@ -1,5 +1,7 @@
 """Vistas principales del núcleo de blandskron.cl."""
 
+from xml.sax.saxutils import escape as xml_escape
+
 from django import forms
 from django.conf import settings
 from django.http import Http404, HttpRequest, HttpResponse
@@ -8,6 +10,7 @@ from django.template.loader import render_to_string
 
 from apps.casos.models import Caso, casos_visibles
 from apps.contacto.forms import ContactoForm
+from apps.core.seo import schema_pagina_interior, schema_portada
 from apps.servicios.content import (
     CERTIFICACIONES,
     CICLO_VIDA_IA,
@@ -19,6 +22,7 @@ from apps.servicios.content import (
     PILARES_IA,
     PIPELINE_PASOS,
     PLATAFORMAS_PORTADA,
+    PLATAFORMAS_PROPIAS,
     SERVICIOS,
     TECNOLOGIAS_MARQUEE,
     VALORES_TALENTO,
@@ -219,6 +223,7 @@ def inicio(request: HttpRequest) -> HttpResponse:
             "insights": INSIGHTS,
             "valores_talento": VALORES_TALENTO,
             "form": form,
+            "structured_data": schema_portada(),
         },
     )
 
@@ -238,6 +243,7 @@ def empresa(request: HttpRequest) -> HttpResponse:
             "modelos_servicio": MODELOS_SERVICIO,
             "certificaciones": CERTIFICACIONES,
             "valores_talento": VALORES_TALENTO,
+            "structured_data": schema_pagina_interior((("Inicio", "/"), ("Empresa", "/empresa/"))),
         },
     )
 
@@ -252,6 +258,9 @@ def privacidad(request: HttpRequest) -> HttpResponse:
                 "Política de privacidad de blandskron.cl: tratamiento de datos del formulario "
                 "de contacto comercial, conservación y ejercicio de derechos."
             ),
+            "structured_data": schema_pagina_interior(
+                (("Inicio", "/"), ("Política de privacidad", "/privacidad/"))
+            ),
         },
     )
 
@@ -263,6 +272,7 @@ def terminos(request: HttpRequest) -> HttpResponse:
         {
             "page_title": "Términos de uso | BLANDSKRON SpA",
             "page_description": ("Términos de uso del sitio comercial blandskron.cl de BLANDSKRON SpA."),
+            "structured_data": schema_pagina_interior((("Inicio", "/"), ("Términos de uso", "/terminos/"))),
         },
     )
 
@@ -276,6 +286,9 @@ def accesibilidad(request: HttpRequest) -> HttpResponse:
             "page_description": (
                 "Compromiso de accesibilidad WCAG 2.2 nivel AA en blandskron.cl y canales "
                 "para reportar barreras de acceso."
+            ),
+            "structured_data": schema_pagina_interior(
+                (("Inicio", "/"), ("Declaración de accesibilidad", "/accesibilidad/"))
             ),
         },
     )
@@ -314,3 +327,97 @@ def error_500(request: HttpRequest) -> HttpResponse:
         },
     )
     return HttpResponse(html, status=500)
+
+
+def sitemap_xml(request: HttpRequest) -> HttpResponse:
+    """Mapa XML con rutas indexables, las 8 soluciones y casos publicados si aplica."""
+    base = settings.SITE_URL.rstrip("/")
+    rutas: list[str] = [
+        "/",
+        "/servicios/",
+        *(s.url for s in SERVICIOS),
+        "/tecnologia-propia/",
+        "/empresa/",
+        "/contacto/",
+        "/privacidad/",
+        "/terminos/",
+        "/accesibilidad/",
+    ]
+    if casos_visibles():
+        rutas.append("/casos/")
+        rutas.extend(caso.get_absolute_url() for caso in Caso.objects.publicados())
+
+    items = "\n".join(f"  <url><loc>{xml_escape(f'{base}{ruta}')}</loc></url>" for ruta in rutas)
+    xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"{items}\n"
+        "</urlset>\n"
+    )
+    return HttpResponse(xml, content_type="application/xml; charset=utf-8")
+
+
+def robots_txt(request: HttpRequest) -> HttpResponse:
+    base = settings.SITE_URL.rstrip("/")
+    if settings.SITE_NOINDEX:
+        cuerpo = "User-agent: *\nDisallow: /\n"
+    else:
+        cuerpo = (
+            "User-agent: *\n"
+            f"Disallow: /{settings.DJANGO_ADMIN_PATH}/\n"
+            "Disallow: /contacto/gracias/\n"
+            "Disallow: /_cota/\n"
+            f"Sitemap: {base}/sitemap.xml\n"
+        )
+    return HttpResponse(cuerpo, content_type="text/plain; charset=utf-8")
+
+
+def llms_txt(request: HttpRequest) -> HttpResponse:
+    base = settings.SITE_URL.rstrip("/")
+    soluciones_md = "\n".join(f"- [{s.nombre}]({base}{s.url}): {s.resumen}" for s in SERVICIOS)
+    plataformas_md = "\n".join(
+        f"- [{p.nombre}]({p.url}) ({p.estado}): {p.resumen}" for p in PLATAFORMAS_PROPIAS
+    )
+    cuerpo = (
+        "# BLANDSKRON SpA (blandskron.cl)\n\n"
+        "> Inteligencia artificial que funciona en el mundo real. Diseñamos, construimos y "
+        "operamos agentes de IA, soluciones RAG sobre el conocimiento corporativo, "
+        "automatización inteligente y servicios TI para empresas en Chile.\n\n"
+        "## Soluciones\n\n"
+        f"{soluciones_md}\n\n"
+        "## Blandskron Lab · Plataformas propias\n\n"
+        f"{plataformas_md}\n\n"
+        "## Información corporativa y contacto\n\n"
+        f"- Empresa: {base}/empresa/\n"
+        f"- Contacto comercial: {base}/contacto/\n"
+        f"- Correo: {settings.CONTACT_EMAIL_PUBLIC}\n"
+        "- Sede: Santiago, Chile (cobertura remota nacional)\n"
+        "- Fundador: https://blandskron.com/\n"
+    )
+    return HttpResponse(cuerpo, content_type="text/plain; charset=utf-8")
+
+
+def humans_txt(request: HttpRequest) -> HttpResponse:
+    cuerpo = (
+        "/* EQUIPO */\n"
+        "Empresa: BLANDSKRON SpA\n"
+        "Fundador: Bastián Landskron (https://blandskron.com/)\n"
+        f"Contacto: {settings.CONTACT_EMAIL_PUBLIC}\n"
+        "Ubicación: Santiago, Chile\n\n"
+        "/* SITIO */\n"
+        "Idioma: Español (es-CL)\n"
+        "Tecnología: Python, Django, WhiteNoise, HTML semántico, CSS moderno\n"
+        "Tipografía: Manrope, Inter, IBM Plex Mono (autohospedadas)\n"
+    )
+    return HttpResponse(cuerpo, content_type="text/plain; charset=utf-8")
+
+
+def security_txt(request: HttpRequest) -> HttpResponse:
+    base = settings.SITE_URL.rstrip("/")
+    cuerpo = (
+        f"Contact: mailto:{settings.CONTACT_EMAIL_PUBLIC}\n"
+        "Expires: 2027-12-31T23:59:59.000Z\n"
+        "Preferred-Languages: es, en\n"
+        f"Canonical: {base}/.well-known/security.txt\n"
+    )
+    return HttpResponse(cuerpo, content_type="text/plain; charset=utf-8")

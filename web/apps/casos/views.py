@@ -4,6 +4,7 @@ from django.http import Http404, HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, render
 
 from apps.casos.models import Caso, casos_visibles
+from apps.core.seo import schema_pagina_interior
 
 
 def _exigir_casos_visibles() -> None:
@@ -24,6 +25,7 @@ def indice(request: HttpRequest) -> HttpResponse:
                 "autorización de cada cliente."
             ),
             "seccion_activa": "casos",
+            "structured_data": schema_pagina_interior((("Inicio", "/"), ("Casos", "/casos/"))),
         },
     )
 
@@ -39,5 +41,8 @@ def detalle(request: HttpRequest, slug: str) -> HttpResponse:
             "page_title": f"{caso.titulo} · Casos | BLANDSKRON SpA",
             "page_description": caso.desafio[:155],
             "seccion_activa": "casos",
+            "structured_data": schema_pagina_interior(
+                (("Inicio", "/"), ("Casos", "/casos/"), (caso.titulo, caso.get_absolute_url()))
+            ),
         },
     )
