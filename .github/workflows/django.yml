@@ -63,6 +63,7 @@ jobs:
       DJANGO_SECRET_KEY: ci-ejemplo-clave-no-productiva-con-mas-de-cincuenta-caracteres-0123456789
       DJANGO_DEBUG: "false"
       DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1,testserver
+      DJANGO_SECURE_SSL_REDIRECT: "false"
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
@@ -80,10 +81,7 @@ jobs:
           python -m pip install -r requirements-dev.txt
           python -m playwright install --with-deps chromium
 
-      - name: Ejecutar suite E2E o prueba de humo de Chromium
+      - name: Recopilar estaticos y ejecutar suite E2E
         run: |
-          if [ -d tests/e2e ]; then
-            python -m pytest tests/e2e
-          else
-            python -c "from playwright.sync_api import sync_playwright; p = sync_playwright().start(); b = p.chromium.launch(); b.close(); p.stop()"
-          fi
+          python manage.py collectstatic --noinput
+          python -m pytest tests/e2e
