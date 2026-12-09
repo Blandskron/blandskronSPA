@@ -8,7 +8,7 @@ Tamaños: **S** ≤ 2 h · **M** ≤ 1 día · **L** ≤ 3 días. **[DUEÑO]** =
 
 | Backlog | Listo para tomar | En curso | En revisión | Hecho |
 | --- | --- | --- | --- | --- |
-| BSK-016 · BSK-017 · BSK-030 … BSK-034 · BSK-041 … BSK-050 · BSK-056 … BSK-060 · BSK-062 … BSK-091 | BSK-001 [DUEÑO] · BSK-002 [DUEÑO] · BSK-003 [DUEÑO] · BSK-004 [DUEÑO] · BSK-021 · BSK-022 · BSK-023 · BSK-024 · BSK-025 · BSK-040 · BSK-055 · BSK-061 | | BSK-015 | BSK-020 · BSK-010 · BSK-011 · BSK-012 · BSK-013 · BSK-014 |
+| BSK-016 · BSK-017 · BSK-030 … BSK-034 · BSK-041 … BSK-050 · BSK-056 … BSK-060 · BSK-062 … BSK-091 | BSK-001 [DUEÑO] · BSK-002 [DUEÑO] · BSK-003 [DUEÑO] · BSK-004 [DUEÑO] · BSK-022 · BSK-023 · BSK-024 · BSK-025 · BSK-040 · BSK-055 · BSK-061 | | BSK-021 | BSK-020 · BSK-010 · BSK-011 · BSK-012 · BSK-013 · BSK-014 · BSK-015 |
 
 > Para mover una tarjeta, edita esta tabla y agrega una línea al **Registro** al final del archivo.
 >
@@ -52,11 +52,6 @@ Tamaños: **S** ≤ 2 h · **M** ≤ 1 día · **L** ≤ 3 días. **[DUEÑO]** =
 ---
 
 ## E1 · Sistema visual Blandskron v2 (`D-15`)
-
-### BSK-015 · Logotipo y favicons
-- **Tamaño:** S · **Depende de:** 020 (usa plan B mientras BSK-004 no entregue SVG nuevo)
-- **Pasos:** copiar `public/brand/blandskron-360.webp` y `blandskron-720.webp` a `web/static/brand/`, configurar `.logo` con `filter: var(--logo-filter)` para legibilidad perfecta en claro y oscuro (igual que `blandskron-cl-landing-v2.html`), generar `web/static/brand/favicon.svg` desde el símbolo B oficial y `apple-touch-icon.png` de 180×180 px (más `favicon.png`).
-- **Aceptación:** logotipo nítido en ambos temas y favicons listos y verificados.
 
 ### BSK-016 · Página de referencia `/_cota/` completa
 - **Tamaño:** M · **Depende de:** 012, 013, 014, 033, 034
@@ -279,3 +274,6 @@ Tamaños: **S** ≤ 2 h · **M** ≤ 1 día · **L** ≤ 3 días. **[DUEÑO]** =
 | 2026-12-09 | BSK-014 | En revisión → Hecho | Bastián | Aprobada; retirada del detalle del tablero. |
 | 2026-12-09 | BSK-015 | Listo para tomar → En curso | Gemini | Inicia copia de logotipo WebP responsive y generación de `favicon.svg` y `apple-touch-icon.png` (180×180). |
 | 2026-12-09 | BSK-015 | En curso → En revisión | Gemini | Agrega `blandskron-360.webp`, `blandskron-720.webp`, `favicon.svg`, `favicon.png` (48×48), `apple-touch-icon.png` (180×180) y `logo-square.png`, componente `components/_logo.html`, estilos `.brand` y pruebas en `test_brand.py` (21 pruebas OK). |
+| 2026-12-09 | BSK-015 | En revisión → Hecho | Bastián | Aprobada; retirada del detalle del tablero. |
+| 2026-12-09 | BSK-021 | Listo para tomar → En curso | Gemini | Inicia `config/security.py` (CSP estricta y cabeceras), `apps/core/links.py` y filtro `es_externo`. |
+| 2026-12-09 | BSK-021 | En curso → En revisión | Gemini | Implementa `SecurityHeadersMiddleware` (CSP estricta sin `unsafe-inline`, `Permissions-Policy`, `Cross-Origin-Opener-Policy`), `apps/core/links.py`, filtro `es_externo`, ajustes HSTS/cookies/SameSite y 26 pruebas en verde. |
