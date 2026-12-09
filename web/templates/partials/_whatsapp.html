@@ -1,0 +1,7 @@
+{# Botón flotante de WhatsApp. Solo se renderiza si BLANDSKRON_WHATSAPP está configurado (BSK-058). #}
+{% load static %}{% if SITIO.whatsapp_url %}
+<a class="wa-flotante" href="{{ SITIO.whatsapp_url }}" rel="noopener noreferrer" target="_blank">
+  <svg aria-hidden="true"><use href="{% static 'brand/whatsapp-glyph.svg' %}#whatsapp"/></svg>
+  <span class="sr-only">Escríbenos por WhatsApp (abre en otra pestaña)</span>
+</a>
+{% endif %}

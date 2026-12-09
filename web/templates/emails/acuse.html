@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="es-CL">
+<head><meta charset="utf-8"><title>Recibimos tu solicitud</title></head>
+<body>
+  <p>Hola {{ lead.nombre }}:</p>
+  <p>Gracias por escribir a {{ razon_social }}. Recibimos tu solicitud sobre <strong>{{ interes_legible }}</strong> y nuestro equipo te contactará para coordinar una primera reunión de 30 minutos.</p>
+  <p><strong>Copia de tu mensaje:</strong></p>
+  <blockquote>{{ lead.mensaje|linebreaksbr }}</blockquote>
+  <p>Si necesitas agregar información, responde este correo o escríbenos a <a href="mailto:{{ correo_publico }}">{{ correo_publico }}</a>.</p>
+  <p>— {{ razon_social }}<br><a href="{{ sitio_url }}">{{ sitio_url }}</a></p>
+</body>
+</html>

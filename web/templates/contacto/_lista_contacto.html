@@ -1,0 +1,8 @@
+{# Lista lateral de canales de contacto (Correo, WhatsApp si está configurado y Oficina). #}
+<ul class="contact-list">
+  <li><span class="contact-label">Correo</span><a href="mailto:{{ SITIO.correo }}">{{ SITIO.correo }}</a></li>
+  {% if SITIO.whatsapp_url %}
+  <li><span class="contact-label">WhatsApp</span><a href="{{ SITIO.whatsapp_url }}" rel="noopener noreferrer">{{ SITIO.whatsapp_legible }}</a></li>
+  {% endif %}
+  <li><span class="contact-label">Oficina</span><span class="contact-val">{{ SITIO.ciudad }}</span></li>
+</ul>

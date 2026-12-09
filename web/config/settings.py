@@ -10,6 +10,8 @@ from urllib.parse import urlsplit
 from django.core.exceptions import ImproperlyConfigured
 from dotenv import load_dotenv
 
+from config.whatsapp import validar_whatsapp_configurado
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
 
@@ -75,11 +77,7 @@ SITE_NOINDEX = _env_bool("SITE_NOINDEX", default=False)
 
 CONTACT_EMAIL_PUBLIC = os.getenv("CONTACT_EMAIL_PUBLIC", "contacto@blandskron.com").strip()
 
-BLANDSKRON_WHATSAPP = os.getenv("BLANDSKRON_WHATSAPP", "").strip()
-if BLANDSKRON_WHATSAPP and not re.fullmatch(r"\+[1-9]\d{7,14}", BLANDSKRON_WHATSAPP):
-    raise ImproperlyConfigured(
-        "BLANDSKRON_WHATSAPP debe tener formato + seguido de 8 a 15 dígitos, o quedar vacío."
-    )
+BLANDSKRON_WHATSAPP = validar_whatsapp_configurado(os.getenv("BLANDSKRON_WHATSAPP", ""))
 
 POLITICA_PRIVACIDAD_VERSION = os.getenv("POLITICA_PRIVACIDAD_VERSION", "2026-12").strip() or "2026-12"
 

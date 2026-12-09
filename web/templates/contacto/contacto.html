@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<section class="sec alt" id="contacto" aria-labelledby="contacto-titulo">
+  <div class="wrap">
+    <div class="contact">
+      <div class="contact-copy">
+        {% include "components/_eyebrow.html" with texto="Hablemos" %}
+        <h1 id="contacto-titulo" class="h-l">Agenda una reunión con nuestro equipo.</h1>
+        <p class="lead muted">Cuéntanos tu desafío. En una primera reunión de 30 minutos revisamos tu caso, identificamos oportunidades de IA y automatización y te proponemos un siguiente paso concreto.</p>
+        {% include "contacto/_lista_contacto.html" %}
+      </div>
+
+      {% include "contacto/_formulario.html" with form=form %}
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}<script src="{% static 'js/form.js' %}" defer></script>{% endblock %}

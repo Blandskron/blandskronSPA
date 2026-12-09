@@ -1,0 +1,41 @@
+{# Parámetros: form (ContactoForm). Formulario comercial reutilizable en /contacto/ y en la sección #contacto de portada. #}
+{% load static core_forms %}
+<form class="form" action="{% url 'contacto:formulario' %}" method="post" novalidate data-contact-form>
+  {% csrf_token %}
+  {% include "components/_resumen_errores.html" with form=form %}
+
+  {% include "components/_campo.html" with field=form.nombre %}
+  {% include "components/_campo.html" with field=form.correo %}
+  {% include "components/_campo.html" with field=form.empresa %}
+  {% include "components/_campo.html" with field=form.cargo %}
+  {% include "components/_campo.html" with field=form.telefono full=True %}
+  {% include "components/_campo.html" with field=form.necesidad estilo="chips" full=True %}
+  {% include "components/_campo.html" with field=form.mensaje full=True %}
+
+  {% with field=form.consentimiento fid=form.consentimiento.auto_id %}
+  <div class="consent-group full{% if field.errors %} invalid{% endif %}">
+    <label class="consent" for="{{ fid }}">
+      {% widget_accesible field %}
+      <span>Acepto que {{ SITIO.razon_social }} use estos datos para responder mi solicitud, según su <a href="/privacidad/">política de privacidad</a>.</span>
+    </label>
+    {% if field.errors %}
+    <span class="err" id="{{ fid }}-err">
+      <svg aria-hidden="true"><use href="{% static 'icons/sprite.svg' %}#alerta"/></svg>
+      {{ field.errors|first }}
+    </span>
+    {% endif %}
+  </div>
+  {% endwith %}
+
+  <div class="honeypot" aria-hidden="true">
+    <label for="{{ form.sitio_web.auto_id }}">{{ form.sitio_web.label }}</label>
+    {{ form.sitio_web }}
+  </div>
+  {{ form.marca_tiempo }}
+  {{ form.origen }}
+
+  <div class="full form-actions">
+    {% include "components/_boton.html" with texto="Solicitar reunión" tipo_boton="submit" %}
+    <p class="form-status" id="form-status" role="status"></p>
+  </div>
+</form>

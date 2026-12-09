@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="sec" aria-labelledby="gracias-titulo">
+  <div class="wrap">
+    <div class="contact-copy">
+      {% include "components/_eyebrow.html" with texto="Solicitud recibida" %}
+      <h1 id="gracias-titulo" class="h-l">Recibimos tu solicitud.</h1>
+      {% if correo_confirmacion %}
+      <p class="lead muted">Te escribiremos a <strong>{{ correo_confirmacion }}</strong> para coordinar una primera reunión de 30 minutos.</p>
+      {% else %}
+      <p class="lead muted">Nuestro equipo revisará tu mensaje y te contactará para coordinar una primera reunión de 30 minutos.</p>
+      {% endif %}
+      {% if SITIO.whatsapp_url %}
+      <p class="muted">¿Es urgente? Escríbenos por <a href="{{ SITIO.whatsapp_url }}" rel="noopener noreferrer">WhatsApp ({{ SITIO.whatsapp_legible }})</a>.</p>
+      {% endif %}
+      <div class="form-actions">
+        {% include "components/_boton.html" with texto="Volver al inicio" href="/" %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

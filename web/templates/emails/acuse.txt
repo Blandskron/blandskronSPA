@@ -1,0 +1,13 @@
+{% autoescape off %}Hola {{ lead.nombre }}:
+
+Gracias por escribir a {{ razon_social }}. Recibimos tu solicitud sobre «{{ interes_legible }}» y nuestro equipo te contactará para coordinar una primera reunión de 30 minutos.
+
+Copia de tu mensaje:
+{{ lead.mensaje }}
+
+Si necesitas agregar información, responde este correo o escríbenos a {{ correo_publico }}.
+
+—
+{{ razon_social }}
+{{ sitio_url }}
+{% endautoescape %}

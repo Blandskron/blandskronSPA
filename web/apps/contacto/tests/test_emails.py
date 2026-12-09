@@ -1,0 +1,109 @@
+"""Pruebas de BSK-057: acuse y notificación interna con tolerancia a fallos SMTP."""
+
+import smtplib
+from unittest import mock
+
+from django.core import mail
+from django.core.cache import cache
+from django.test import TestCase, override_settings
+from django.urls import reverse
+
+from apps.contacto.emails import enviar_correos_contacto
+from apps.contacto.models import Lead
+from apps.contacto.tests.test_formulario import LOCMEM, datos_validos
+from apps.contacto.views import AVISO_FALLO_SMTP
+
+
+@override_settings(
+    EMAIL_BACKEND=LOCMEM,
+    CONTACT_NOTIFY_EMAIL="equipo@blandskron.test",
+    DEFAULT_FROM_EMAIL="BLANDSKRON SpA <noreply@blandskron.test>",
+    EMAIL_SUBJECT_PREFIX="[BLANDSKRON] ",
+    SITE_URL="https://blandskron.cl",
+)
+class CorreosContactoTests(TestCase):
+    def setUp(self) -> None:
+        cache.clear()
+
+    def _enviar_formulario(self, **extra: str):
+        return self.client.post(reverse("contacto:formulario"), datos_validos(**extra), follow=True)
+
+    def test_acuse_texto_y_html_y_notificacion_interna_con_enlace_admin(self):
+        self._enviar_formulario()
+        lead = Lead.objects.get()
+        self.assertEqual(len(mail.outbox), 2)
+        notificacion, acuse = mail.outbox
+
+        self.assertEqual(acuse.subject, "[BLANDSKRON] Recibimos tu solicitud")
+        self.assertEqual(acuse.to, ["ana@empresa.cl"])
+        self.assertEqual(acuse.reply_to, ["equipo@blandskron.test"])
+        self.assertIn("Hola Ana Pérez", acuse.body)
+        self.assertIn("RAG", acuse.body)
+        self.assertIn("asistente RAG sobre nuestros manuales", acuse.body)
+        html, mime = acuse.alternatives[0]
+        self.assertEqual(mime, "text/html")
+        self.assertIn("<strong>RAG</strong>", html)
+        self.assertNotIn("style=", html)
+
+        self.assertEqual(notificacion.to, ["equipo@blandskron.test"])
+        self.assertEqual(notificacion.reply_to, ["ana@empresa.cl"])
+        self.assertIn("Nueva solicitud comercial: Ana Pérez (Empresa SpA)", notificacion.subject)
+        for esperado in ("Gerenta TI", "+56 9 1234 5678", "/servicios/rag-y-conocimiento-corporativo/"):
+            self.assertIn(esperado, notificacion.body)
+        ruta_admin = reverse("admin:contacto_lead_change", args=[lead.pk])
+        self.assertIn(f"https://blandskron.cl{ruta_admin}", notificacion.body)
+
+    def test_html_del_acuse_escapa_contenido_del_usuario(self):
+        self._enviar_formulario(mensaje="<script>alert('x')</script> necesitamos ayuda")
+        acuse = mail.outbox[1]
+        html = acuse.alternatives[0][0]
+        self.assertNotIn("<script>", html)
+        self.assertIn("&lt;script&gt;", html)
+
+    def test_fallo_smtp_conserva_lead_registra_excepcion_y_avisa(self):
+        with (
+            mock.patch(
+                "django.core.mail.EmailMessage.send",
+                side_effect=smtplib.SMTPServerDisconnected("caído"),
+            ),
+            self.assertLogs("apps.contacto.emails", level="ERROR") as logs,
+        ):
+            response = self._enviar_formulario()
+
+        self.assertEqual(Lead.objects.count(), 1)
+        self.assertEqual(response.redirect_chain[-1][0], reverse("contacto:gracias"))
+        self.assertIn(AVISO_FALLO_SMTP, response.content.decode("utf-8"))
+        self.assertEqual(len(logs.records), 2)
+        self.assertTrue(all(r.exc_info for r in logs.records))
+
+    def test_fallo_solo_del_acuse_no_impide_la_notificacion(self):
+        original = mail.EmailMessage.send
+
+        def enviar(self, fail_silently=False):
+            if self.to == ["ana@empresa.cl"]:
+                raise OSError("conexión rechazada")
+            return original(self, fail_silently=fail_silently)
+
+        with (
+            mock.patch("django.core.mail.EmailMessage.send", enviar),
+            self.assertLogs("apps.contacto.emails", level="ERROR"),
+        ):
+            response = self._enviar_formulario()
+
+        self.assertEqual(len(mail.outbox), 1)
+        self.assertEqual(mail.outbox[0].to, ["equipo@blandskron.test"])
+        self.assertIn(AVISO_FALLO_SMTP, response.content.decode("utf-8"))
+
+    def test_resultado_envio_y_asunto_sin_saltos_de_linea(self):
+        lead = Lead.objects.create(
+            nombre="Ana",
+            correo="ana@empresa.cl",
+            empresa="Línea 1\r\nBcc: otro@x.y",
+            mensaje="Mensaje de prueba suficiente.",
+            consentimiento_en="2026-12-09T10:00:00-03:00",
+            version_politica="2026-12",
+        )
+        resultado = enviar_correos_contacto(lead)
+        self.assertTrue(resultado.completo)
+        self.assertNotIn("\n", mail.outbox[0].subject)
+        self.assertNotIn("\r", mail.outbox[0].subject)

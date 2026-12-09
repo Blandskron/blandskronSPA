@@ -12,6 +12,10 @@ HASHED_CSS_RE = re.compile(r"^/static/css/tokens\.[0-9a-f]{12}\.css$")
 
 
 class WhiteNoiseStaticFilesTests(SimpleTestCase):
+    # response.close() emite request_finished -> close_old_connections; si otra prueba ya
+    # abrió la conexión SQLite (p. ej. apps.contacto), pytest-django exige permitir la BD.
+    databases = {"default"}
+
     def test_collectstatic_genera_hash_y_whitenoise_sirve_cache_inmutable(self):
         with tempfile.TemporaryDirectory() as tmp_dir:
             manifest_storages = {

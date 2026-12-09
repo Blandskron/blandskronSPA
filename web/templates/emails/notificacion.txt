@@ -1,0 +1,17 @@
+{% autoescape off %}Nueva solicitud comercial en {{ sitio_url }}
+
+Nombre: {{ lead.nombre }}
+Correo: {{ lead.correo }}
+Empresa: {{ lead.empresa|default:"—" }}
+Cargo: {{ lead.cargo|default:"—" }}
+Teléfono: {{ lead.telefono|default:"—" }}
+Interés: {{ interes_legible }}
+Ruta de origen: {{ lead.origen|default:"—" }}
+Versión de política aceptada: {{ lead.version_politica }}
+Recibido: {{ creado_local }}
+
+Mensaje:
+{{ lead.mensaje }}
+
+Ver en el admin: {{ admin_url }}
+{% endautoescape %}

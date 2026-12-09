@@ -1998,11 +1998,55 @@
     }
   }
 
+  /* §5.17 Botón flotante de WhatsApp (BSK-058) */
+  .wa-flotante {
+    position: fixed;
+    inset-block-end: clamp(1rem, 3vw, 1.5rem);
+    inset-inline-end: clamp(1rem, 3vw, 1.5rem);
+    z-index: 40;
+    display: inline-grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: var(--r-pill);
+    background-color: var(--accent);
+    color: var(--on-accent);
+    box-shadow: 0 0.75rem 2rem var(--shadow);
+    transition:
+      transform var(--m-fast),
+      box-shadow var(--m-fast);
+
+    & svg {
+      width: 1.75rem;
+      height: 1.75rem;
+    }
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 1rem 2.5rem var(--shadow);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--accent-text);
+      outline-offset: 3px;
+    }
+  }
+
+  @media print {
+    .wa-flotante {
+      display: none;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .marquee-track,
     .steps::before,
     .panel {
       animation: none !important;
+    }
+
+    .wa-flotante {
+      transition: none;
     }
   }
 }
