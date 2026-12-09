@@ -34,15 +34,17 @@
     justify-content: center;
     gap: 0.75rem;
     min-height: 3.25rem;
-    padding-inline: 1.625rem;
+    max-width: 100%;
+    padding: 0.75rem 1.5rem;
     border-radius: var(--r-sm);
     font-family: var(--display);
     font-weight: 700;
     font-size: var(--t-btn);
+    text-align: center;
     text-decoration: none;
     border: 1.5px solid transparent;
     cursor: pointer;
-    white-space: nowrap;
+    white-space: normal;
     transition:
       background-color var(--m-fast),
       color var(--m-fast),

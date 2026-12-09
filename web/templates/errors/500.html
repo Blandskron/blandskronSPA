@@ -1,0 +1,28 @@
+{% load static %}<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Error del servidor (500) | BLANDSKRON SpA</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="{% static 'brand/favicon.svg' %}">
+  <link rel="stylesheet" href="{% static 'css/tokens.css' %}">
+  <link rel="stylesheet" href="{% static 'css/base.css' %}">
+  <link rel="stylesheet" href="{% static 'css/components.css' %}">
+  <link rel="stylesheet" href="{% static 'css/pages.css' %}">
+</head>
+<body>
+  <main id="contenido" class="sec" tabindex="-1">
+    <div class="wrap">
+      <div class="error-box">
+        <span class="eyebrow">Error 500</span>
+        <h1 class="h-xl">Ocurrió un problema en nuestro servidor.</h1>
+        <p class="lead muted">Intenta nuevamente en unos minutos o escríbenos a <a href="mailto:{{ correo|default:'contacto@blandskron.com' }}">{{ correo|default:'contacto@blandskron.com' }}</a>.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/">Volver al inicio</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

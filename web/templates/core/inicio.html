@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+{% include "core/secciones/_hero.html" %}
+{% include "components/_separador.html" %}
+{% include "core/secciones/_soluciones.html" %}
+{% include "core/secciones/_ia_agentica.html" %}
+{% include "core/secciones/_industrias.html" %}
+{% include "core/secciones/_modelos.html" %}
+{% include "components/_separador.html" %}
+{% include "core/secciones/_plataformas.html" %}
+{% if mostrar_casos %}
+{% include "core/secciones/_casos.html" %}
+{% endif %}
+{% include "core/secciones/_confianza.html" %}
+{% include "core/secciones/_insights.html" %}
+{% include "components/_separador.html" %}
+{% include "core/secciones/_talento.html" %}
+{% include "core/secciones/_contacto.html" %}
+{% endblock %}
+
+{% block scripts %}<script src="{% static 'js/form.js' %}" defer></script>{% endblock %}

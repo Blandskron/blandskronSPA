@@ -1,0 +1,37 @@
+{% load static %}<section class="sec alt" id="ia-agentica" aria-labelledby="ag-title">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        {% include "components/_eyebrow.html" with texto="IA agéntica" %}
+        <h2 id="ag-title" class="h-l">Agentes que conocen tu negocio y actúan con control.</h2>
+      </div>
+      <p class="lead muted">Un agente útil necesita tres cosas: acceso al conocimiento correcto, permiso para actuar sobre tus sistemas y reglas claras de supervisión. Las diseñamos juntas desde el primer día.</p>
+    </div>
+
+    <div class="pillars">
+      {% for pilar in pilares_ia %}
+      <article class="pillar{% if pilar.destacado %} feature{% endif %} reveal">
+        <span class="tag">{{ pilar.etiqueta }}</span>
+        <h3>{{ pilar.titulo }}</h3>
+        <ul>
+          {% for punto in pilar.puntos %}
+          <li>
+            <svg aria-hidden="true"><use href="{% static 'icons/sprite.svg' %}#ok"/></svg>
+            {{ punto }}
+          </li>
+          {% endfor %}
+        </ul>
+      </article>
+      {% endfor %}
+    </div>
+
+    <ol class="lifecycle" id="lifecycle" aria-label="Ciclo de vida de un agente">
+      {% for etapa in ciclo_vida_ia %}
+      <li>
+        <h4>{{ etapa.titulo }}</h4>
+        <p class="muted">{{ etapa.texto }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>

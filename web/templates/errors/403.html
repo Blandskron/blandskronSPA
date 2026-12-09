@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="sec" aria-labelledby="err-403-title">
+  <div class="wrap">
+    <div class="error-box">
+      {% include "components/_eyebrow.html" with texto="Error 403" %}
+      <h1 id="err-403-title" class="h-xl">No tienes permiso para acceder a esta página.</h1>
+      <p class="lead muted">Si crees que se trata de un error, vuelve al inicio o escríbenos directamente.</p>
+      <div class="hero-actions">
+        {% include "components/_boton.html" with texto="Volver al inicio" href="/" variante="primary" %}
+        {% include "components/_boton.html" with texto="Contacto" href="/contacto/" variante="ghost" icono="ninguno" %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

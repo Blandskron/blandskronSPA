@@ -4,6 +4,25 @@ from django import forms
 from django.conf import settings
 from django.http import Http404, HttpRequest, HttpResponse
 from django.shortcuts import render
+from django.template.loader import render_to_string
+
+from apps.casos.models import Caso, casos_visibles
+from apps.contacto.forms import ContactoForm
+from apps.servicios.content import (
+    CERTIFICACIONES,
+    CICLO_VIDA_IA,
+    FRASES_ROTATIVAS,
+    HERO_METRICAS,
+    INDUSTRIAS,
+    INSIGHTS,
+    MODELOS_SERVICIO,
+    PILARES_IA,
+    PIPELINE_PASOS,
+    PLATAFORMAS_PORTADA,
+    SERVICIOS,
+    TECNOLOGIAS_MARQUEE,
+    VALORES_TALENTO,
+)
 
 SPRITE_ICONS = (
     "flecha-der",
@@ -166,3 +185,132 @@ def cota(request: HttpRequest) -> HttpResponse:
             "avisos_demo": avisos_demo,
         },
     )
+
+
+def inicio(request: HttpRequest) -> HttpResponse:
+    mostrar_casos = casos_visibles()
+    casos_publicados = list(Caso.objects.publicados()[:3]) if mostrar_casos else []
+    form = ContactoForm(origen_inicial="/")
+    return render(
+        request,
+        "core/inicio.html",
+        {
+            "page_title": (
+                "Blandskron · Inteligencia artificial, automatización y servicios TI para empresas"
+            ),
+            "page_description": (
+                "BLANDSKRON SpA diseña, construye y opera agentes de IA, soluciones RAG, "
+                "automatización inteligente y servicios TI para empresas en Chile."
+            ),
+            "frases_rotativas": FRASES_ROTATIVAS,
+            "frases_rotativas_attr": "|".join(FRASES_ROTATIVAS),
+            "pipeline_pasos": PIPELINE_PASOS,
+            "hero_metricas": HERO_METRICAS,
+            "servicios": SERVICIOS,
+            "pilares_ia": PILARES_IA,
+            "ciclo_vida_ia": CICLO_VIDA_IA,
+            "industrias": INDUSTRIAS,
+            "modelos_servicio": MODELOS_SERVICIO,
+            "plataformas_portada": PLATAFORMAS_PORTADA,
+            "mostrar_casos": mostrar_casos,
+            "casos_portada": casos_publicados,
+            "certificaciones": CERTIFICACIONES,
+            "tecnologias_marquee": TECNOLOGIAS_MARQUEE,
+            "insights": INSIGHTS,
+            "valores_talento": VALORES_TALENTO,
+            "form": form,
+        },
+    )
+
+
+def empresa(request: HttpRequest) -> HttpResponse:
+    return render(
+        request,
+        "core/empresa.html",
+        {
+            "page_title": "Empresa · BLANDSKRON SpA",
+            "page_description": (
+                "Conoce a BLANDSKRON SpA: nuestro enfoque de ingeniería en IA aplicada, modelos "
+                "de trabajo, certificaciones verificables y equipo en Chile."
+            ),
+            "seccion_activa": "empresa",
+            "hero_metricas": HERO_METRICAS,
+            "modelos_servicio": MODELOS_SERVICIO,
+            "certificaciones": CERTIFICACIONES,
+            "valores_talento": VALORES_TALENTO,
+        },
+    )
+
+
+def privacidad(request: HttpRequest) -> HttpResponse:
+    return render(
+        request,
+        "legal/privacidad.html",
+        {
+            "page_title": "Política de privacidad | BLANDSKRON SpA",
+            "page_description": (
+                "Política de privacidad de blandskron.cl: tratamiento de datos del formulario "
+                "de contacto comercial, conservación y ejercicio de derechos."
+            ),
+        },
+    )
+
+
+def terminos(request: HttpRequest) -> HttpResponse:
+    return render(
+        request,
+        "legal/terminos.html",
+        {
+            "page_title": "Términos de uso | BLANDSKRON SpA",
+            "page_description": ("Términos de uso del sitio comercial blandskron.cl de BLANDSKRON SpA."),
+        },
+    )
+
+
+def accesibilidad(request: HttpRequest) -> HttpResponse:
+    return render(
+        request,
+        "legal/accesibilidad.html",
+        {
+            "page_title": "Declaración de accesibilidad | BLANDSKRON SpA",
+            "page_description": (
+                "Compromiso de accesibilidad WCAG 2.2 nivel AA en blandskron.cl y canales "
+                "para reportar barreras de acceso."
+            ),
+        },
+    )
+
+
+def error_403(request: HttpRequest, exception: Exception | None = None) -> HttpResponse:
+    return render(
+        request,
+        "errors/403.html",
+        {
+            "page_title": "Acceso denegado (403) | BLANDSKRON SpA",
+            "robots_directive": "noindex, nofollow",
+        },
+        status=403,
+    )
+
+
+def error_404(request: HttpRequest, exception: Exception | None = None) -> HttpResponse:
+    return render(
+        request,
+        "errors/404.html",
+        {
+            "page_title": "Página no encontrada (404) | BLANDSKRON SpA",
+            "robots_directive": "noindex, nofollow",
+        },
+        status=404,
+    )
+
+
+def error_500(request: HttpRequest) -> HttpResponse:
+    """Respuesta 500 autónoma: no ejecuta consultas a BD ni context processors."""
+    html = render_to_string(
+        "errors/500.html",
+        {
+            "correo": settings.CONTACT_EMAIL_PUBLIC,
+        },
+    )
+    return HttpResponse(html, status=500)

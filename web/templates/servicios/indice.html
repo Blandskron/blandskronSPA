@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<section class="pagina-interior-cabecera" aria-labelledby="serv-ind-title">
+  <div class="wrap">
+    <nav aria-label="Ruta de navegación">
+      <ol class="migas">
+        <li><a href="/">Inicio</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page">Soluciones</li>
+      </ol>
+    </nav>
+    <div class="interior-intro">
+      {% include "components/_eyebrow.html" with texto="Soluciones · 8 líneas" %}
+      <h1 id="serv-ind-title" class="h-xl">De la estrategia a la operación, en un solo equipo.</h1>
+      <p class="lead muted">Organizamos nuestra oferta por el problema que resuelve, no por la tecnología que usa. Cada solución se puede contratar por separado o combinarse en un programa de transformación.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="serv-lista-title">
+  <div class="wrap">
+    <h2 id="serv-lista-title" class="sr-only">Catálogo de soluciones</h2>
+    <div class="solutions">
+      {% for solucion in servicios %}
+      {% include "components/_solucion_card.html" with solucion=solucion cta_texto="Ver solución" %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% include "components/_separador.html" %}
+
+<section class="sec" aria-labelledby="serv-modelos-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        {% include "components/_eyebrow.html" with texto="Prestación de servicios TI" %}
+        <h2 id="serv-modelos-title" class="h-l">Elige cómo trabajamos juntos.</h2>
+      </div>
+      <p class="lead muted">Desde un proyecto acotado hasta la operación continua de tus plataformas.</p>
+    </div>
+    <div class="models">
+      {% for modelo in modelos %}
+      <article class="model">
+        <span class="ic"><svg aria-hidden="true"><use href="{% static 'icons/sprite.svg' %}#{{ modelo.icono }}"/></svg></span>
+        <h3>{{ modelo.nombre }}</h3>
+        <p>{{ modelo.texto }}</p>
+        <div class="fit"><b>Ideal para</b>{{ modelo.ideal }}</div>
+      </article>
+      {% endfor %}
+    </div>
+
+    <div class="band">
+      <div>
+        <small>Siguiente paso</small>
+        <p>Conversemos 30 minutos sobre tu caso y te proponemos un siguiente paso concreto.</p>
+      </div>
+      {% include "components/_boton.html" with texto="Agenda una reunión" href="/contacto/" variante="primary" %}
+    </div>
+  </div>
+</section>
+{% endblock %}

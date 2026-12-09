@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<section class="pagina-interior-cabecera" aria-labelledby="sol-det-title">
+  <div class="wrap">
+    <nav aria-label="Ruta de navegación">
+      <ol class="migas">
+        <li><a href="/">Inicio</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href="{% url 'servicios:indice' %}">Soluciones</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page">{{ servicio.nombre }}</li>
+      </ol>
+    </nav>
+
+    <div class="interior-intro">
+      {% include "components/_eyebrow.html" with texto="Solución "|add:servicio.numero %}
+      <h1 id="sol-det-title" class="h-xl">{{ servicio.nombre }}</h1>
+      <p class="lead muted">{{ servicio.intro }}</p>
+      {% if servicio.etiquetas %}
+      <ul class="etiquetas-lista" aria-label="Capacidades clave">
+        {% for tag in servicio.etiquetas %}
+        <li>{{ tag }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+      <div class="hero-actions">
+        {% include "components/_boton.html" with texto="Solicitar reunión sobre esta solución" href=servicio.url_contacto variante="primary" %}
+        {% include "components/_boton.html" with texto="Ver todas las soluciones" href="/servicios/" variante="ghost" icono="ninguno" %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="det-alcance-title">
+  <div class="wrap">
+    <div class="detalle-grid">
+      <article class="detalle-bloque">
+        <span class="tag">Qué incluye</span>
+        <h2 id="det-alcance-title">Alcance técnico</h2>
+        <ul class="lista-check">
+          {% for item in servicio.alcance %}
+          <li>
+            <svg aria-hidden="true"><use href="{% static 'icons/sprite.svg' %}#ok"/></svg>
+            <span>{{ item }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </article>
+
+      <article class="detalle-bloque">
+        <span class="tag">Resultados concretos</span>
+        <h2>Entregables</h2>
+        <ul class="lista-check">
+          {% for item in servicio.entregables %}
+          <li>
+            <svg aria-hidden="true"><use href="{% static 'icons/sprite.svg' %}#ok"/></svg>
+            <span>{{ item }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" aria-labelledby="det-etapas-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        {% include "components/_eyebrow.html" with texto="Cómo lo ejecutamos" %}
+        <h2 id="det-etapas-title" class="h-l">Del diagnóstico a la operación.</h2>
+      </div>
+      <p class="lead muted">Cada iniciativa parte con casos de uso priorizados y pasa a producción con métricas acordadas contigo.</p>
+    </div>
+    <ol class="lifecycle in" aria-label="Etapas de trabajo">
+      {% for etapa in etapas %}
+      <li>
+        <h4>{{ etapa.titulo }}</h4>
+        <p class="muted">{{ etapa.texto }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+{% if servicio.preguntas %}
+<section class="sec" aria-labelledby="det-faq-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        {% include "components/_eyebrow.html" with texto="Preguntas frecuentes" %}
+        <h2 id="det-faq-title" class="h-l">Dudas habituales antes de empezar.</h2>
+      </div>
+    </div>
+    <div class="faq-lista">
+      {% for faq in servicio.preguntas %}
+      <details class="faq-item"{% if forloop.first %} open{% endif %}>
+        <summary>
+          <span>{{ faq.pregunta }}</span>
+          <svg aria-hidden="true"><use href="{% static 'icons/sprite.svg' %}#mas"/></svg>
+        </summary>
+        <p class="muted">{{ faq.respuesta }}</p>
+      </details>
+      {% endfor %}
+    </div>
+
+    <div class="band">
+      <div>
+        <small>{{ servicio.nombre }}</small>
+        <p>Revisemos tu caso en una reunión de 30 minutos.</p>
+      </div>
+      {% include "components/_boton.html" with texto="Agenda una reunión" href=servicio.url_contacto variante="primary" %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% include "components/_separador.html" %}
+
+<section class="sec" aria-labelledby="det-otros-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        {% include "components/_eyebrow.html" with texto="Otras líneas de solución" %}
+        <h2 id="det-otros-title" class="h-l">Soluciones complementarias.</h2>
+      </div>
+    </div>
+    <div class="solutions">
+      {% for otro in otros_servicios %}
+      {% include "components/_solucion_card.html" with solucion=otro cta_texto="Ver solución" %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

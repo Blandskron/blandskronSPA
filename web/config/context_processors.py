@@ -6,6 +6,7 @@ from urllib.parse import quote
 from django.conf import settings
 from django.http import HttpRequest
 from django.utils import timezone
+from django.utils.functional import SimpleLazyObject
 
 WHATSAPP_DEFAULT_MESSAGE = "Hola, quiero agendar una reunión con Blandskron."
 
@@ -23,6 +24,17 @@ def formatear_whatsapp_legible(numero: str) -> str:
     if limpio.startswith("+569") and len(limpio) == 12:
         return f"+56 9 {limpio[4:8]} {limpio[8:]}"
     return limpio
+
+
+def _casos_visibles() -> bool:
+    from django.db import DatabaseError
+
+    from apps.casos.models import casos_visibles
+
+    try:
+        return casos_visibles()
+    except (DatabaseError, AssertionError):
+        return False
 
 
 def sitio(request: HttpRequest) -> dict[str, Any]:
@@ -47,4 +59,6 @@ def sitio(request: HttpRequest) -> dict[str, Any]:
         "default_canonical_url": f"{settings.SITE_URL}{path}",
         "site_noindex": settings.SITE_NOINDEX,
         "es_portada": path == "/",
+        # Evaluación diferida: solo consulta la BD si la plantilla usa la variable (D-03).
+        "casos_visibles": SimpleLazyObject(_casos_visibles),
     }

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="pagina-interior-cabecera" aria-labelledby="acc-title">
+  <div class="wrap">
+    <nav aria-label="Ruta de navegación">
+      <ol class="migas">
+        <li><a href="/">Inicio</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page">Declaración de accesibilidad</li>
+      </ol>
+    </nav>
+    <div class="interior-intro">
+      {% include "components/_eyebrow.html" with texto="Accesibilidad" %}
+      <h1 id="acc-title" class="h-xl">Declaración de accesibilidad</h1>
+      <p class="legal-date">Última actualización: <time datetime="2026-12-09">9 de diciembre de 2026</time></p>
+      <p class="lead muted">{{ SITIO.razon_social }} se compromete a garantizar la accesibilidad digital de blandskron.cl conforme a las Pautas de Accesibilidad para el Contenido Web (WCAG) 2.2 nivel AA.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-label="Detalle de accesibilidad">
+  <div class="wrap">
+    <article class="legal-doc">
+      <h2>Medidas adoptadas</h2>
+      <ul>
+        <li>Estructura semántica con regiones claras, jerarquía de encabezados y enlace «Saltar al contenido» visible al recibir foco.</li>
+        <li>Navegación completa mediante teclado en menús, selector de tema, pestañas de industrias (patrón WAI-ARIA con flechas, Inicio y Fin), preguntas frecuentes y formularios.</li>
+        <li>Contraste de color verificado en modo claro y modo oscuro sobre todos los pares de texto, botones y controles interactivos.</li>
+        <li>Diseño adaptable sin desplazamiento horizontal desde 320 px de ancho y con texto ampliado.</li>
+        <li>Respeto automático de la preferencia del sistema <code>prefers-reduced-motion</code> para pausar animaciones y transiciones.</li>
+        <li>Formularios con etiquetas explícitas, estados <code>aria-invalid</code> y <code>aria-describedby</code>, resumen de errores enfocable y operación funcional incluso sin JavaScript.</li>
+      </ul>
+
+      <h2>Estado de conformidad y mejora continua</h2>
+      <p>El sitio se desarrolla y verifica con pruebas automatizadas de accesibilidad (axe-core) y revisión manual por teclado en anchos móviles, de tableta y de escritorio. Si detectas alguna barrera que impida acceder al contenido o completar el formulario, te agradecemos informárnosla.</p>
+
+      <h2>Contacto para reportes de accesibilidad</h2>
+      <p>Escríbenos a <a href="mailto:{{ SITIO.correo }}?subject=Accesibilidad">{{ SITIO.correo }}</a> con el asunto «Accesibilidad», indicando la página y el problema encontrado. Evaluaremos el reporte para corregirlo a la brevedad.</p>
+    </article>
+  </div>
+</section>
+{% endblock %}

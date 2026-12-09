@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="sec" aria-labelledby="err-404-title">
+  <div class="wrap">
+    <div class="error-box">
+      {% include "components/_eyebrow.html" with texto="Error 404" %}
+      <h1 id="err-404-title" class="h-xl">No encontramos esta página.</h1>
+      <p class="lead muted">Puede que el enlace haya cambiado o que la dirección tenga un error.</p>
+      <div class="hero-actions">
+        {% include "components/_boton.html" with texto="Ir al inicio" href="/" variante="primary" %}
+        {% include "components/_boton.html" with texto="Ver soluciones" href="/servicios/" variante="ghost" icono="ninguno" %}
+        {% include "components/_boton.html" with texto="Contacto" href="/contacto/" variante="link" %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

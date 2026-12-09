@@ -1,0 +1,30 @@
+<section class="sec" id="confianza" aria-labelledby="tr-title">
+  <div class="wrap">
+    <div class="trust">
+      <div class="trust-copy reveal">
+        {% include "components/_eyebrow.html" with texto="Confianza" %}
+        <h2 id="tr-title" class="h-l">Conocimiento certificado, prácticas verificables.</h2>
+        <p class="lead muted">Nuestro equipo fundador cuenta con certificaciones en inteligencia artificial, gobierno de IA, agilidad y nube. Cada credencial se puede verificar públicamente.</p>
+        <div>
+          {% include "components/_boton.html" with texto="Ver credenciales verificables" href=SITIO.credenciales_url variante="link" %}
+        </div>
+      </div>
+
+      <ul class="certs reveal">
+        {% for cert in certificaciones %}
+        <li>
+          <strong>{{ cert.nombre }}</strong>
+          <span>{{ cert.emisor }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="marquee" aria-label="Tecnologías con las que trabajamos">
+      <div class="marquee-track">
+        {% for tech in tecnologias_marquee %}<span>{{ tech }}</span>{% endfor %}
+        {% for tech in tecnologias_marquee %}<span aria-hidden="true">{{ tech }}</span>{% endfor %}
+      </div>
+    </div>
+  </div>
+</section>

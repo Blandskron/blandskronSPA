@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="pagina-interior-cabecera" aria-labelledby="term-title">
+  <div class="wrap">
+    <nav aria-label="Ruta de navegación">
+      <ol class="migas">
+        <li><a href="/">Inicio</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page">Términos de uso</li>
+      </ol>
+    </nav>
+    <div class="interior-intro">
+      {% include "components/_eyebrow.html" with texto="Información legal" %}
+      <h1 id="term-title" class="h-xl">Términos de uso</h1>
+      <p class="legal-date">Última actualización: <time datetime="2026-12-09">9 de diciembre de 2026</time></p>
+      <p class="lead muted">blandskron.cl es el sitio comercial e informativo de {{ SITIO.razon_social }}, Chile. Presenta nuestras líneas de solución, plataformas propias y canales de contacto.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-label="Detalle de los términos de uso">
+  <div class="wrap">
+    <article class="legal-doc">
+      <h2>Consultas y contratación</h2>
+      <p>El sitio no tiene carrito de compras, pagos en línea ni un mecanismo automático de contratación. Enviar el formulario de contacto o escribir por correo o mensajería permite iniciar una conversación comercial; no implica por sí solo aceptar una oferta ni encargar un servicio. El alcance, precio, plazos y condiciones de cada proyecto se acuerdan en la propuesta o el contrato correspondiente. Estos términos regulan el uso del sitio y no sustituyen dicho acuerdo ni restringen derechos legales.</p>
+
+      <h2>Uso del sitio</h2>
+      <p>Puedes consultar y compartir enlaces al contenido. Usa el sitio de forma lícita, sin interferir en su disponibilidad, enviar solicitudes automatizadas masivas, eludir controles de acceso o suplantar a otra persona.</p>
+
+      <h2>Contenido, marcas y código abierto</h2>
+      <p>Los textos, elementos visuales, marcas y logotipos están sujetos a los derechos de sus titulares. Su reutilización requiere autorización cuando la ley o la licencia aplicable no la permitan. Cada proyecto de código abierto de Blandskron Lab enlazado desde el sitio se rige por la licencia publicada en su propio repositorio. Las referencias a marcas o plataformas externas identifican el servicio correspondiente y no indican patrocinio ni afiliación.</p>
+
+      <h2>Enlaces, disponibilidad y actualizaciones</h2>
+      <p>Los enlaces externos llevan a sitios sujetos a sus propias condiciones y políticas. {{ SITIO.razon_social }} puede corregir, actualizar o retirar contenido del sitio, y el acceso puede interrumpirse temporalmente por mantenimiento o fallos técnicos. La información publicada describe capacidades generales; para confirmar condiciones concretas de un proyecto, consulta a nuestro equipo.</p>
+
+      <h2>Contacto y legislación</h2>
+      <p>Para consultas sobre este sitio o su contenido, escribe a <a href="mailto:{{ SITIO.correo }}">{{ SITIO.correo }}</a>. Este sitio se rige por la legislación chilena, sin perjuicio de las normas imperativas que correspondan. El tratamiento de datos personales se describe en la <a href="/privacidad/">política de privacidad</a>.</p>
+    </article>
+  </div>
+</section>
+{% endblock %}

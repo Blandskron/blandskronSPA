@@ -1,0 +1,21 @@
+{% load static %}<section class="sec sec--no-top" id="modelos" aria-labelledby="mod-title">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        {% include "components/_eyebrow.html" with texto="Prestación de servicios TI" %}
+        <h2 id="mod-title" class="h-l">Elige cómo trabajamos juntos.</h2>
+      </div>
+      <p class="lead muted">Desde un proyecto acotado hasta la operación continua de tus plataformas. El modelo se ajusta a tu madurez tecnológica y a tu presupuesto.</p>
+    </div>
+    <div class="models">
+      {% for modelo in modelos_servicio %}
+      <article class="model reveal">
+        <span class="ic"><svg aria-hidden="true"><use href="{% static 'icons/sprite.svg' %}#{{ modelo.icono }}"/></svg></span>
+        <h3>{{ modelo.nombre }}</h3>
+        <p>{{ modelo.texto }}</p>
+        <div class="fit"><b>Ideal para</b>{{ modelo.ideal }}</div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

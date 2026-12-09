@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<section class="pagina-interior-cabecera" aria-labelledby="emp-title">
+  <div class="wrap">
+    <nav aria-label="Ruta de navegación">
+      <ol class="migas">
+        <li><a href="/">Inicio</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page">Empresa</li>
+      </ol>
+    </nav>
+    <div class="interior-intro">
+      {% include "components/_eyebrow.html" with texto="Empresa · BLANDSKRON SpA" %}
+      <h1 id="emp-title" class="h-xl">Ingeniería aplicada para que la IA funcione en producción.</h1>
+      <p class="lead muted">{{ SITIO.razon_social }} es una empresa chilena de tecnología con sede en {{ SITIO.ciudad }} y cobertura remota nacional. Diseñamos, construimos y operamos agentes de IA, soluciones RAG, automatización inteligente, software a medida y servicios TI.</p>
+    </div>
+
+    <div class="proof" aria-label="Datos de Blandskron">
+      <ul>
+        {% for metrica in hero_metricas %}
+        <li>
+          <strong>{{ metrica.valor }}</strong>
+          <span>{{ metrica.texto }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="emp-modelos-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        {% include "components/_eyebrow.html" with texto="Cómo trabajamos" %}
+        <h2 id="emp-modelos-title" class="h-l">Cuatro formas de colaborar con tu equipo.</h2>
+      </div>
+      <p class="lead muted">Desde proyectos llave en mano hasta operación continua con niveles de servicio acordados.</p>
+    </div>
+    <div class="models">
+      {% for modelo in modelos_servicio %}
+      <article class="model">
+        <span class="ic"><svg aria-hidden="true"><use href="{% static 'icons/sprite.svg' %}#{{ modelo.icono }}"/></svg></span>
+        <h3>{{ modelo.nombre }}</h3>
+        <p>{{ modelo.texto }}</p>
+        <div class="fit"><b>Ideal para</b>{{ modelo.ideal }}</div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% include "components/_separador.html" %}
+
+<section class="sec" aria-labelledby="emp-fundador-title">
+  <div class="wrap">
+    <div class="trust">
+      <div class="trust-copy">
+        {% include "components/_eyebrow.html" with texto="Dirección técnica y credenciales" %}
+        <h2 id="emp-fundador-title" class="h-l">Conocimiento certificado, prácticas verificables.</h2>
+        <p class="lead muted">Liderada por {{ SITIO.fundador_nombre }}, la empresa combina ingeniería de software, ciberseguridad e inteligencia artificial aplicada con código abierto verificable.</p>
+        <div class="hero-actions">
+          {% include "components/_boton.html" with texto="Sitio del fundador" href=SITIO.fundador_url variante="ghost" %}
+          {% include "components/_boton.html" with texto="Ver credenciales verificables" href=SITIO.credenciales_url variante="link" %}
+        </div>
+      </div>
+
+      <ul class="certs">
+        {% for cert in certificaciones %}
+        <li>
+          <strong>{{ cert.nombre }}</strong>
+          <span>{{ cert.emisor }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" aria-labelledby="emp-cultura-title">
+  <div class="wrap">
+    <div class="talent">
+      <div class="talent-copy">
+        {% include "components/_eyebrow.html" with texto="Cultura y talento" %}
+        <h2 id="emp-cultura-title" class="h-l">Construye el futuro de la IA aplicada con nosotros.</h2>
+        <p class="lead muted">Buscamos personas curiosas, rigurosas y con ganas de resolver problemas reales con tecnología.</p>
+        <div>
+          {% include "components/_boton.html" with texto="Envíanos tu perfil" href="mailto:"|add:SITIO.correo|add:"?subject=Postulaci%C3%B3n%20Blandskron" variante="ghost" %}
+        </div>
+      </div>
+
+      <ul class="values">
+        {% for valor in valores_talento %}
+        <li>
+          <strong>{{ valor.titulo }}</strong>
+          <span>{{ valor.texto }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="band">
+      <div>
+        <small>Principio Blandskron</small>
+        <p>La buena tecnología no necesita impresionar. Necesita funcionar.</p>
+      </div>
+      {% include "components/_boton.html" with texto="Agenda una reunión" href="/contacto/" variante="primary" %}
+    </div>
+  </div>
+</section>
+{% endblock %}

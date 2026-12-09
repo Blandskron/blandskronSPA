@@ -1,0 +1,31 @@
+<section class="sec" id="talento" aria-labelledby="tal-title">
+  <div class="wrap">
+    <div class="talent reveal">
+      <div class="talent-copy">
+        {% include "components/_eyebrow.html" with texto="Talento" %}
+        <h2 id="tal-title" class="h-l">Construye el futuro de la IA aplicada con nosotros.</h2>
+        <p class="lead muted">Buscamos personas curiosas, rigurosas y con ganas de resolver problemas reales con tecnología.</p>
+        <div>
+          {% include "components/_boton.html" with texto="Envíanos tu perfil" href="mailto:"|add:SITIO.correo|add:"?subject=Postulaci%C3%B3n%20Blandskron" variante="ghost" %}
+        </div>
+      </div>
+
+      <ul class="values">
+        {% for valor in valores_talento %}
+        <li>
+          <strong>{{ valor.titulo }}</strong>
+          <span>{{ valor.texto }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="band reveal">
+      <div>
+        <small>Principio Blandskron</small>
+        <p>La buena tecnología no necesita impresionar. Necesita funcionar.</p>
+      </div>
+      {% include "components/_boton.html" with texto="Agenda una reunión" href="#contacto" variante="primary" %}
+    </div>
+  </div>
+</section>

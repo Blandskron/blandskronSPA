@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="pagina-interior-cabecera" aria-labelledby="priv-title">
+  <div class="wrap">
+    <nav aria-label="Ruta de navegación">
+      <ol class="migas">
+        <li><a href="/">Inicio</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page">Política de privacidad</li>
+      </ol>
+    </nav>
+    <div class="interior-intro">
+      {% include "components/_eyebrow.html" with texto="Información legal" %}
+      <h1 id="priv-title" class="h-xl">Política de privacidad</h1>
+      <p class="legal-date">Última actualización: <time datetime="2026-12-09">9 de diciembre de 2026</time> · Versión 2026-12</p>
+      <p class="lead muted">Esta política explica qué datos pueden tratarse cuando visitas blandskron.cl o te comunicas con {{ SITIO.razon_social }} mediante el formulario de contacto o los canales ofrecidos en el sitio.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-label="Detalle de la política de privacidad">
+  <div class="wrap">
+    <article class="legal-doc">
+      <h2>Responsable y contacto</h2>
+      <p>{{ SITIO.razon_social }}, Chile, es responsable del tratamiento de datos personales que realiza a través de sus canales corporativos. Para consultas de privacidad y solicitudes sobre tus datos, escribe a <a href="mailto:{{ SITIO.correo }}?subject=Privacidad">{{ SITIO.correo }}</a> con el asunto «Privacidad».</p>
+
+      <h2>Formulario de contacto y consultas comerciales</h2>
+      <p>Cuando envías una solicitud en el formulario de contacto, registramos únicamente los datos que ingresas: nombre y apellido, correo corporativo, empresa y cargo (opcionales), teléfono o WhatsApp (opcional), área de interés y el mensaje con tu desafío, además de la fecha de envío, la ruta del sitio desde la que escribiste y la constancia de aceptación de esta política.</p>
+      <p>Usamos esta información exclusivamente para responder tu solicitud, coordinar una reunión, dar seguimiento comercial y preparar una propuesta si la solicitas. Si nos escribes por correo electrónico o WhatsApp, tratamos los datos que compartas en ese canal con la misma finalidad. Evita enviar contraseñas, datos sensibles o información personal de terceros que no sea necesaria.</p>
+
+      <h2>Navegación, registros técnicos y cookies</h2>
+      <p>El sitio no incorpora código de analítica web, publicidad ni cookies de seguimiento. Utilizamos almacenamiento local del navegador solo si eliges manualmente el tema claro u oscuro, y cookies técnicas estrictamente necesarias para la protección CSRF y la confirmación del formulario de contacto. Para proteger el formulario contra envíos automatizados, el límite de frecuencia por hora utiliza un resumen criptográfico (hash) de la dirección IP en memoria temporal, sin guardar direcciones IP en claro en la base de datos.</p>
+      <p>El alojamiento puede registrar datos técnicos de conexión (IP, fecha, ruta, código de respuesta y navegador) para operar el servicio, diagnosticar fallos y resguardar su seguridad. Los sitios externos enlazados se rigen por sus propias políticas.</p>
+
+      <h2>Base para el tratamiento</h2>
+      <p>El tratamiento de los datos del formulario se basa en tu consentimiento expreso e informado al marcar la casilla correspondiente antes de enviar la solicitud, conforme a la legislación chilena vigente. También pueden aplicarse habilitaciones u obligaciones previstas por ley. Visitar el sitio o abrir un enlace no equivale a consentir envíos publicitarios u otros usos ajenos a tu consulta.</p>
+
+      <h2>Acceso a los datos y proveedores</h2>
+      <p>Acceden a los registros únicamente las personas encargadas de atender solicitudes comerciales o mantener el servicio y, cuando corresponda, los proveedores de alojamiento, correo electrónico o mensajería necesarios para operar el canal elegido. También pueden comunicarse datos cuando lo exija una obligación legal. El tratamiento podría realizarse fuera de Chile según la infraestructura del proveedor correspondiente, aplicando los requisitos legales vigentes.</p>
+
+      <h2>Conservación y seguridad</h2>
+      <p>Conservamos las solicitudes de contacto comercial hasta por <strong>24 meses</strong> desde el último contacto registrado para dar seguimiento a propuestas y atender obligaciones legales. Transcurrido ese plazo, los registros marcados como descartados se anonimizan periódicamente eliminando los datos personales identificables. El sitio opera sobre HTTPS con política de seguridad de contenidos (CSP) estricta y acceso restringido al panel administrativo.</p>
+
+      <h2>Cómo ejercer tus derechos</h2>
+      <p>Conforme a la normativa aplicable, puedes solicitar acceso a tus datos, su rectificación, eliminación, oposición o bloqueo cuando proceda. Escribe a <a href="mailto:{{ SITIO.correo }}?subject=Privacidad">{{ SITIO.correo }}</a> indicando qué solicitas y la consulta a la que te refieres. Si es necesario verificar tu identidad o representación, pediremos solo la información mínima indispensable; no adjuntes documentos de identidad en tu primer mensaje.</p>
+
+      <h2>Cambios a esta política</h2>
+      <p>Actualizaremos esta página si cambian los canales de contacto, los tratamientos descritos o el marco normativo aplicable. La fecha y versión al inicio identifican el texto vigente.</p>
+    </article>
+  </div>
+</section>
+{% endblock %}

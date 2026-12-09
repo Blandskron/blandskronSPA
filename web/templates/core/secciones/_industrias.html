@@ -1,0 +1,57 @@
+{% load static %}<section class="sec" id="industrias" aria-labelledby="ind-title">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        {% include "components/_eyebrow.html" with texto="Industrias" %}
+        <h2 id="ind-title" class="h-l">Soluciones pensadas para tu sector.</h2>
+      </div>
+      <p class="lead muted">Cada industria tiene sus datos, sus regulaciones y sus cuellos de botella. Partimos de casos de uso probados y los adaptamos a tu operación.</p>
+    </div>
+
+    <div class="ind reveal">
+      <div class="tablist" role="tablist" aria-label="Industrias" id="tablist">
+        {% for ind in industrias %}
+        <button
+          class="tab"
+          type="button"
+          id="tab-{{ ind.slug }}"
+          role="tab"
+          aria-controls="panel-{{ ind.slug }}"
+          aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+          tabindex="{% if forloop.first %}0{% else %}-1{% endif %}"
+        >
+          <span>{{ ind.nombre }}</span>
+          <svg aria-hidden="true"><use href="{% static 'icons/sprite.svg' %}#flecha-der"/></svg>
+        </button>
+        {% endfor %}
+      </div>
+
+      <div class="panels" id="panels">
+        {% for ind in industrias %}
+        <div
+          class="panel"
+          id="panel-{{ ind.slug }}"
+          role="tabpanel"
+          aria-labelledby="tab-{{ ind.slug }}"
+          tabindex="0"{% if not forloop.first %}
+          hidden{% endif %}
+        >
+          <div>
+            {% include "components/_eyebrow.html" with texto=ind.nombre %}
+            <h3>{{ ind.titular }}</h3>
+          </div>
+          <div class="uses">
+            {% for uso in ind.usos %}
+            <div class="use">
+              <strong>{{ uso.titulo }}</strong>
+              <p>{{ uso.texto }}</p>
+            </div>
+            {% endfor %}
+          </div>
+          {% include "components/_boton.html" with texto="Explorar casos de uso para tu empresa" href="#contacto" variante="link" %}
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>

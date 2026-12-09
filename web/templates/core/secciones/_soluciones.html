@@ -1,0 +1,16 @@
+<section class="sec" id="soluciones" aria-labelledby="sol-title">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        {% include "components/_eyebrow.html" with texto="Soluciones" %}
+        <h2 id="sol-title" class="h-l">De la estrategia a la operación, en un solo equipo.</h2>
+      </div>
+      <p class="lead muted">Organizamos nuestra oferta por el problema que resuelve, no por la tecnología que usa. Cada solución se puede contratar por separado o combinarse en un programa de transformación.</p>
+    </div>
+    <div class="solutions">
+      {% for solucion in servicios %}
+      {% include "components/_solucion_card.html" with solucion=solucion cta_texto="Ver solución" clase_extra="reveal" %}
+      {% endfor %}
+    </div>
+  </div>
+</section>

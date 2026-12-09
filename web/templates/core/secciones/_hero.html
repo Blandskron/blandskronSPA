@@ -1,0 +1,52 @@
+{% load static %}<section class="hero" id="inicio" aria-labelledby="hero-title">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        {% include "components/_eyebrow.html" with texto="Tecnología · Formación · Innovación" %}
+        <h1 id="hero-title" class="h-xl">Inteligencia artificial que <span class="accent">funciona en el mundo real.</span></h1>
+        <p class="rotator" aria-live="polite">
+          <span class="dot" aria-hidden="true"></span>
+          <span class="rotator-word" id="rotator" data-phrases="{{ frases_rotativas_attr }}">{{ frases_rotativas.0 }}</span>
+        </p>
+        <p class="lead">Diseñamos, construimos y operamos agentes de IA, soluciones RAG sobre el conocimiento de tu empresa, automatización inteligente y servicios TI. Pasamos del piloto a la producción con seguridad, gobierno y resultados medibles.</p>
+        <div class="hero-actions">
+          {% include "components/_boton.html" with texto="Agenda una reunión" href="#contacto" variante="primary" %}
+          {% include "components/_boton.html" with texto="Explora soluciones" href="#soluciones" variante="ghost" icono="ninguno" %}
+        </div>
+      </div>
+
+      <figure class="pipeline reveal" aria-label="Diagrama: cómo un agente con RAG transforma documentos en acciones">
+        <div class="pipeline-head">
+          <span>Arquitectura de referencia · Agente + RAG</span>
+          <b>Referencia</b>
+        </div>
+        <ol class="steps">
+          {% for paso in pipeline_pasos %}
+          <li>
+            <span class="ico"><svg aria-hidden="true"><use href="{% static 'icons/sprite.svg' %}#{{ paso.icono }}"/></svg></span>
+            <div>
+              <strong>{{ paso.titulo }}</strong>
+              <span>{{ paso.texto }}</span>
+            </div>
+          </li>
+          {% endfor %}
+        </ol>
+        <figcaption class="pipeline-foot">
+          <span>Observabilidad · Evaluación · Auditoría</span>
+          <span>Python · Agnara</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="proof" aria-label="Datos de Blandskron">
+      <ul>
+        {% for metrica in hero_metricas %}
+        <li class="reveal">
+          <strong>{{ metrica.valor }}</strong>
+          <span>{{ metrica.texto }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>

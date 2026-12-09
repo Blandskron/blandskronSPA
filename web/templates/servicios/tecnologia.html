@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="pagina-interior-cabecera" aria-labelledby="lab-title">
+  <div class="wrap">
+    <nav aria-label="Ruta de navegación">
+      <ol class="migas">
+        <li><a href="/">Inicio</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page">Tecnología propia</li>
+      </ol>
+    </nav>
+    <div class="interior-intro">
+      {% include "components/_eyebrow.html" with texto="Blandskron Lab · Plataformas propias" %}
+      <h1 id="lab-title" class="h-xl">Tecnología propia, abierta y probada.</h1>
+      <p class="lead muted">Nuestro laboratorio desarrolla frameworks y plataformas que aceleran cada proyecto: Agnara y el ecosistema Kron. El código es público: puedes revisarlo antes de trabajar con nosotros.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="lab-lista-title">
+  <div class="wrap">
+    <h2 id="lab-lista-title" class="sr-only">Catálogo de plataformas de Blandskron Lab</h2>
+    <div class="platforms">
+      {% for plataforma in plataformas %}
+      {% include "components/_plataforma_card.html" with plataforma=plataforma %}
+      {% endfor %}
+    </div>
+
+    <div class="band">
+      <div>
+        <small>Blandskron Lab</small>
+        <p>¿Quieres aplicar estas plataformas sobre los datos y sistemas de tu empresa?</p>
+      </div>
+      {% include "components/_boton.html" with texto="Agenda una reunión" href="/contacto/" variante="primary" %}
+    </div>
+  </div>
+</section>
+{% endblock %}

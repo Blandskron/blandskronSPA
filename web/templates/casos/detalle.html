@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="pagina-interior-cabecera" aria-labelledby="caso-det-title">
+  <div class="wrap">
+    <nav aria-label="Ruta de navegación">
+      <ol class="migas">
+        <li><a href="/">Inicio</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href="{% url 'casos:indice' %}">Casos</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page">{{ caso.titulo }}</li>
+      </ol>
+    </nav>
+    <div class="interior-intro">
+      {% include "components/_eyebrow.html" with texto=caso.sector %}
+      <h1 id="caso-det-title" class="h-xl">{{ caso.titulo }}</h1>
+      <p class="lead muted">{{ caso.cliente }}{% if caso.anio %} · {{ caso.anio }}{% endif %} · {{ caso.get_servicio_display }}</p>
+      {% if caso.lista_tecnologias %}
+      <ul class="etiquetas-lista" aria-label="Tecnologías empleadas">
+        {% for tech in caso.lista_tecnologias %}
+        <li>{{ tech }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="caso-detalle-bloques">
+  <div class="wrap">
+    <h2 id="caso-detalle-bloques" class="sr-only">Resumen del caso</h2>
+    <div class="detalle-grid">
+      <article class="detalle-bloque">
+        <span class="tag">Situación inicial</span>
+        <h3>Desafío</h3>
+        <p class="muted">{{ caso.desafio }}</p>
+      </article>
+      <article class="detalle-bloque">
+        <span class="tag">Implementación</span>
+        <h3>Solución</h3>
+        <p class="muted">{{ caso.solucion }}</p>
+      </article>
+      {% if caso.resultado %}
+      <article class="detalle-bloque detalle-bloque--full">
+        <span class="tag">Impacto verificado</span>
+        <h3>Resultado</h3>
+        <p>{{ caso.resultado }}</p>
+      </article>
+      {% endif %}
+    </div>
+
+    <div class="band">
+      <div>
+        <small>¿Un desafío parecido?</small>
+        <p>Conversemos 30 minutos sobre tu operación.</p>
+      </div>
+      {% include "components/_boton.html" with texto="Agenda una reunión" href="/contacto/" variante="primary" %}
+    </div>
+  </div>
+</section>
+{% endblock %}

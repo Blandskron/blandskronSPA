@@ -1,0 +1,19 @@
+<section class="sec alt" id="casos" aria-labelledby="cas-title">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        {% include "components/_eyebrow.html" with texto="Casos" %}
+        <h2 id="cas-title" class="h-l">Del problema al resultado.</h2>
+      </div>
+      <p class="lead muted">Así abordamos los desafíos más frecuentes de nuestros clientes. Cada proyecto parte con una línea base y termina con indicadores acordados.</p>
+    </div>
+    <div class="cases">
+      {% for caso in casos_portada %}
+      {% include "components/_caso_card.html" with caso=caso clase_extra="reveal" %}
+      {% endfor %}
+    </div>
+    <div class="seccion-pie">
+      {% include "components/_boton.html" with texto="Ver todos los casos" href="/casos/" variante="link" %}
+    </div>
+  </div>
+</section>

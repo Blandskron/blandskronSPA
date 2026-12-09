@@ -1,0 +1,19 @@
+<section class="sec" id="plataformas" aria-labelledby="plat-title">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        {% include "components/_eyebrow.html" with texto="Blandskron Lab · Plataformas propias" %}
+        <h2 id="plat-title" class="h-l">Tecnología propia, abierta y probada.</h2>
+      </div>
+      <p class="lead muted">Nuestro laboratorio desarrolla frameworks y plataformas que aceleran cada proyecto. El código es público: puedes revisarlo antes de trabajar con nosotros.</p>
+    </div>
+    <div class="platforms">
+      {% for plataforma in plataformas_portada %}
+      {% include "components/_plataforma_card.html" with plataforma=plataforma clase_extra="reveal" %}
+      {% endfor %}
+    </div>
+    <div class="seccion-pie">
+      {% include "components/_boton.html" with texto="Ver catálogo completo de Blandskron Lab" href="/tecnologia-propia/" variante="link" %}
+    </div>
+  </div>
+</section>

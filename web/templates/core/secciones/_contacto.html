@@ -1,0 +1,14 @@
+<section class="sec alt" id="contacto" aria-labelledby="con-title">
+  <div class="wrap">
+    <div class="contact">
+      <div class="contact-copy reveal">
+        {% include "components/_eyebrow.html" with texto="Hablemos" %}
+        <h2 id="con-title" class="h-l">Agenda una reunión con nuestro equipo.</h2>
+        <p class="lead muted">Cuéntanos tu desafío. En una primera reunión de 30 minutos revisamos tu caso, identificamos oportunidades de IA y automatización y te proponemos un siguiente paso concreto.</p>
+        {% include "contacto/_lista_contacto.html" %}
+      </div>
+
+      {% include "contacto/_formulario.html" with form=form %}
+    </div>
+  </div>
+</section>

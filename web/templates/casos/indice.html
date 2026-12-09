@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="pagina-interior-cabecera" aria-labelledby="casos-ind-title">
+  <div class="wrap">
+    <nav aria-label="Ruta de navegación">
+      <ol class="migas">
+        <li><a href="/">Inicio</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page">Casos</li>
+      </ol>
+    </nav>
+    <div class="interior-intro">
+      {% include "components/_eyebrow.html" with texto="Casos" %}
+      <h1 id="casos-ind-title" class="h-xl">Del problema al resultado.</h1>
+      <p class="lead muted">Proyectos publicados con autorización de cada cliente. Cada iniciativa parte con una línea base y termina con indicadores acordados.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="casos-lista-title">
+  <div class="wrap">
+    <h2 id="casos-lista-title" class="sr-only">Listado de casos publicados</h2>
+    <div class="cases">
+      {% for caso in casos %}
+      <a class="case-link" href="{{ caso.get_absolute_url }}">
+        {% include "components/_caso_card.html" with caso=caso %}
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

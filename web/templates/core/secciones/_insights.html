@@ -1,0 +1,27 @@
+{% load static core_links %}<section class="sec sec--no-top" id="insights" aria-labelledby="ins-title">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        {% include "components/_eyebrow.html" with texto="Insights" %}
+        <h2 id="ins-title" class="h-l">Ideas para liderar con IA.</h2>
+      </div>
+      <p class="lead muted">Análisis, guías y aprendizajes de nuestro laboratorio sobre agentes, RAG, automatización y gobierno de la inteligencia artificial.</p>
+    </div>
+    <div class="insights">
+      {% for item in insights %}
+      <a class="post reveal" href="{{ item.url }}"{% if item.url|es_externo %} rel="noopener noreferrer"{% endif %}>
+        <div class="meta">
+          <span>{{ item.tipo }}</span>
+          <span>{{ item.tema }}</span>
+        </div>
+        <h3>{{ item.titulo }}</h3>
+        <p>{{ item.texto }}</p>
+        <span class="link go">
+          {{ item.cta }}
+          <svg aria-hidden="true"><use href="{% static 'icons/sprite.svg' %}#flecha-der"/></svg>
+        </span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
