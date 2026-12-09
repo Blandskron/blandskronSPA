@@ -110,7 +110,7 @@
 
     /* §4 Espacio, contenedor, radios y movimiento */
     --max: 80rem;
-    --pad: clamp(1.25rem, 5vw, 4.5rem);
+    --pad: clamp(1rem, 5vw, 4.5rem);
     --sec: clamp(5.5rem, 11vw, 9.375rem);
     --scroll-offset: 5.625rem;
 

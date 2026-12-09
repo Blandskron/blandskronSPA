@@ -1,0 +1,18 @@
+{# Parámetros: texto (obligatorio), href (opcional; si falta renderiza <button>), variante ('primary'|'ghost'|'link', por defecto 'primary'), icono (por defecto 'flecha-der', '' para omitir), tipo_boton ('button'|'submit'), clase_extra (opcional). #}
+{% load static core_links %}{% with var_actual=variante|default:"primary" ico_actual=icono|default:"flecha-der" %}{% if href %}
+<a
+  class="{% if var_actual == 'link' %}link{% elif var_actual == 'ghost' %}btn btn-ghost{% else %}btn btn-primary{% endif %}{% if clase_extra %} {{ clase_extra }}{% endif %}"
+  href="{{ href }}"{% if href|es_externo %} rel="noopener noreferrer" target="_blank"{% endif %}
+>
+  {{ texto }}{% if href|es_externo %}<span class="sr-only"> (abre en otra pestaña)</span>{% endif %}
+  {% if ico_actual != 'ninguno' %}<svg aria-hidden="true"><use href="{% static 'icons/sprite.svg' %}#{{ ico_actual }}"/></svg>{% endif %}
+</a>
+{% else %}
+<button
+  class="{% if var_actual == 'ghost' %}btn btn-ghost{% else %}btn btn-primary{% endif %}{% if clase_extra %} {{ clase_extra }}{% endif %}"
+  type="{{ tipo_boton|default:'button' }}"
+>
+  {{ texto }}
+  {% if ico_actual != 'ninguno' %}<svg aria-hidden="true"><use href="{% static 'icons/sprite.svg' %}#{{ ico_actual }}"/></svg>{% endif %}
+</button>
+{% endif %}{% endwith %}

@@ -1,0 +1,17 @@
+{# Parámetros: solucion (objeto/dict con numero, nombre, resumen, etiquetas, url), cta_texto (opcional, por defecto 'Ver solución'), clase_extra (opcional). #}
+{% load static %}<a class="sol{% if clase_extra %} {{ clase_extra }}{% endif %}" href="{{ solucion.url }}">
+  <span class="num">{{ solucion.numero }}</span>
+  <h3>{{ solucion.nombre }}</h3>
+  <p>{{ solucion.resumen }}</p>
+  {% if solucion.etiquetas %}
+  <ul>
+    {% for tag in solucion.etiquetas %}
+    <li>{{ tag }}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  <span class="go">
+    {{ cta_texto|default:"Ver solución" }}
+    <svg aria-hidden="true"><use href="{% static 'icons/sprite.svg' %}#flecha-der"/></svg>
+  </span>
+</a>

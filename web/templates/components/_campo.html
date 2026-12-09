@@ -1,0 +1,48 @@
+{# Parámetros: field (BoundField, obligatorio), estilo ('estandar'|'chips'|'consentimiento'), full (bool para 2 columnas), disabled (bool opcional), clase_input (opcional), texto_consentimiento (opcional HTML seguro). #}
+{% load static core_forms %}{% with fid=field.auto_id|default:field.html_name tipo_estilo=estilo|default:"estandar" %}
+{% if tipo_estilo == "chips" %}
+<fieldset class="field{% if full %} full{% endif %}{% if field.errors %} invalid{% endif %}">
+  <legend>{{ field.label }}</legend>
+  {% if field.help_text %}<span class="field-help" id="{{ fid }}-help">{{ field.help_text }}</span>{% endif %}
+  <div class="chips">
+    {% for subwidget in field %}
+    <label class="chip">
+      {{ subwidget.tag }}
+      <span>{{ subwidget.choice_label }}</span>
+    </label>
+    {% endfor %}
+  </div>
+  {% if field.errors %}
+  <span class="err" id="{{ fid }}-err">
+    <svg aria-hidden="true"><use href="{% static 'icons/sprite.svg' %}#alerta"/></svg>
+    {{ field.errors|first }}
+  </span>
+  {% endif %}
+</fieldset>
+{% elif tipo_estilo == "consentimiento" %}
+<div class="consent-group{% if full %} full{% endif %}{% if field.errors %} invalid{% endif %}">
+  <label class="consent" for="{{ fid }}">
+    {% widget_accesible field disabled=disabled clase_extra=clase_input %}
+    <span>{% if texto_consentimiento %}{{ texto_consentimiento }}{% else %}{{ field.label }}{% endif %}</span>
+  </label>
+  {% if field.errors %}
+  <span class="err" id="{{ fid }}-err">
+    <svg aria-hidden="true"><use href="{% static 'icons/sprite.svg' %}#alerta"/></svg>
+    {{ field.errors|first }}
+  </span>
+  {% endif %}
+</div>
+{% else %}
+<div class="field{% if full %} full{% endif %}{% if field.errors %} invalid{% endif %}">
+  <label for="{{ fid }}">{{ field.label }}</label>
+  {% widget_accesible field disabled=disabled clase_extra=clase_input %}
+  {% if field.help_text %}<span class="field-help" id="{{ fid }}-help">{{ field.help_text }}</span>{% endif %}
+  {% if field.errors %}
+  <span class="err" id="{{ fid }}-err">
+    <svg aria-hidden="true"><use href="{% static 'icons/sprite.svg' %}#alerta"/></svg>
+    {{ field.errors|first }}
+  </span>
+  {% endif %}
+</div>
+{% endif %}
+{% endwith %}

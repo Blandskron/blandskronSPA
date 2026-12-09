@@ -325,6 +325,62 @@
     height: 1.9375rem;
   }
 
+  .guia-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.875rem;
+    align-items: center;
+  }
+
+  .guia-paleta {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+    gap: 0.875rem;
+    list-style: none;
+    padding: 0;
+  }
+
+  .guia-color {
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    overflow: hidden;
+    background-color: var(--surface);
+  }
+
+  .guia-color-muestra {
+    height: 3.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .guia-color-muestra--purple {
+    background-color: var(--brand-purple);
+  }
+
+  .guia-color-muestra--deep {
+    background-color: var(--brand-deep);
+  }
+
+  .guia-color-muestra--violet {
+    background-color: var(--violet-600);
+  }
+
+  .guia-color-muestra--accent {
+    background-color: var(--accent);
+  }
+
+  .guia-color-muestra--surface {
+    background-color: var(--surface-2);
+  }
+
+  .guia-color-info {
+    padding: 0.75rem;
+    font-family: var(--mono);
+    font-size: var(--t-xs);
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
   @media (min-width: 40rem) {
     .guia-reticula {
       grid-template-columns: repeat(6, minmax(0, 1fr));

@@ -1,0 +1,16 @@
+{# Parámetros: plataforma (objeto/dict con categoria, estado, nombre, resumen, url, cta, destacada, marca), clase_extra (opcional). #}
+{% load static core_links %}<a
+  class="plat{% if plataforma.destacada %} feature{% endif %}{% if plataforma.marca %} brand-card{% endif %}{% if clase_extra %} {{ clase_extra }}{% endif %}"
+  href="{{ plataforma.url }}"{% if plataforma.url|es_externo %} rel="noopener noreferrer"{% endif %}
+>
+  <div class="row">
+    <span>{{ plataforma.categoria }}</span>
+    <span class="status">{{ plataforma.estado }}</span>
+  </div>
+  <h3>{{ plataforma.nombre }}</h3>
+  <p>{{ plataforma.resumen }}</p>
+  <span class="go">
+    {{ plataforma.cta|default:"Ver en GitHub" }}
+    <svg aria-hidden="true"><use href="{% static 'icons/sprite.svg' %}#flecha-der"/></svg>
+  </span>
+</a>

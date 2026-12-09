@@ -1,0 +1,21 @@
+{# Parámetros: caso (objeto/dict con sector, titulo, desafio, solucion, resultado opcional), clase_extra (opcional). #}
+<article class="case{% if clase_extra %} {{ clase_extra }}{% endif %}">
+  <span class="sector">{{ caso.sector }}</span>
+  <h3>{{ caso.titulo }}</h3>
+  <dl>
+    <div>
+      <dt>Desafío</dt>
+      <dd>{{ caso.desafio }}</dd>
+    </div>
+    <div>
+      <dt>Solución</dt>
+      <dd>{{ caso.solucion }}</dd>
+    </div>
+    {% if caso.resultado %}
+    <div>
+      <dt>Resultado</dt>
+      <dd>{{ caso.resultado }}</dd>
+    </div>
+    {% endif %}
+  </dl>
+</article>
