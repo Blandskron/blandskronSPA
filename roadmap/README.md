@@ -1,8 +1,8 @@
 # Roadmap · BLANDSKRON.cl en Django
 
-Plan para reconstruir el sitio comercial de **BLANDSKRON SpA** (`blandskron.cl`) en Django siguiendo el diseño aprobado en [`propuesta-landing-comercial/blandskron-cl-landing-v2.html`](../propuesta-landing-comercial/blandskron-cl-landing-v2.html) (Manual de marca Blandskron v1.0). Cuando termine, en este repositorio solo quedará el proyecto Django comercial.
+Plan para reconstruir el sitio comercial de **BLANDSKRON SpA** (`blandskron.cl`) en Django siguiendo el diseño aprobado en [`propuesta-landing-comercial/blandskron-cl-landing-v2.html`](../propuesta-landing-comercial/blandskron-cl-landing-v2.html) (Manual de marca Blandskron v1.0). El repositorio ya contiene solo el proyecto Django comercial (`web/`) y este roadmap.
 
-> **Esta carpeta no se borra.** Las tareas de limpieza (BSK-090 y BSK-091) eliminan el sitio vanilla y los borradores antiguos, pero `roadmap/` se conserva hasta cerrar la última tarjeta.
+> **Esta carpeta no se borra.** La limpieza (BSK-090 y BSK-091) se adelantó el 2026-12-09 por instrucción del dueño: el sitio vanilla quedó en el tag `vanilla-final` (aún es lo que sirve producción hasta BSK-081) y la copia local de `blandskron-web-2026/` se eliminó. `roadmap/` se conserva hasta cerrar la última tarjeta.
 
 ## Cómo usar este roadmap (para agentes)
 
@@ -17,7 +17,7 @@ Plan para reconstruir el sitio comercial de **BLANDSKRON SpA** (`blandskron.cl`)
 
 | Archivo | Contenido | Cuándo leerlo |
 | --- | --- | --- |
-| [01-analisis.md](01-analisis.md) | Diagnóstico inicial del repositorio: sitio vanilla .cl y Django personal .com. | Contexto histórico y piezas reutilizables del .com. |
+| [01-analisis.md](01-analisis.md) | Diagnóstico inicial (2026-12-08) del sitio vanilla .cl y del Django personal .com. **Documento histórico.** | Solo como contexto; las rutas que cita ya no existen en `main`. |
 | [02-marca.md](02-marca.md) | Posicionamiento corporativo, diferencia persona/empresa, voz y convenciones. | Antes de redactar o adaptar textos de páginas interiores. |
 | [03-design-system.md](03-design-system.md) | Sistema de diseño **Blandskron Corporativo v2** (Manual v1.0): tokens, tipografía, retícula, componentes, íconos y reglas de calidad. | Antes de cualquier tarea de CSS, JS o plantillas. |
 | [04-arquitectura-django.md](04-arquitectura-django.md) | Estructura del proyecto, apps, rutas (8 soluciones), modelos, seguridad, estáticos, pruebas y despliegue. | Antes de tareas de backend, plantillas o infraestructura. |
@@ -40,7 +40,8 @@ BSK-003/004 [DUEÑO] (insumos)  ──┼─> BSK-010..017 (sistema visual v2) �
 BSK-020..025 (base Django)     ──┘                                     ├─> BSK-030..034 (plantillas) ─> BSK-040..050 (páginas)
                                                                        │                                 └─> BSK-055..058 (contacto)
                                                                        └─> BSK-060..063 (SEO/a11y/perf) ─> BSK-070..072 (QA)
-                                                                            ─> BSK-080..082 [DUEÑO] (despliegue) ─> BSK-090/091 (limpieza)
+                                                                            ─> BSK-080..082 [DUEÑO] (despliegue)
+BSK-090/091 (limpieza): adelantadas el 2026-12-09; el vanilla vive en el tag `vanilla-final`.
 ```
 
 ## Definición de «listo para tomar»

@@ -2,6 +2,8 @@
 
 Revisión del 8 de diciembre de 2026. Sin cambios en código.
 
+> **Documento histórico.** Describe el estado previo a la migración. Desde el 2026-12-09 (BSK-090/091) `main` ya no contiene el sitio vanilla (`src/`, `public/`, `scripts/`, `tests/`, `docs/`, `deploy/`, etc.: se conserva en el tag `vanilla-final`) ni la carpeta local `blandskron-web-2026/` (su código vive en `github.com/Blandskron/blandskron-web-2026`). Los problemas P4, P7 y P8 ya están resueltos.
+
 ## 1. Inventario
 
 ### 1.1 Sitio comercial actual (blandskron.cl): raíz de este repositorio
@@ -27,7 +29,7 @@ Revisión del 8 de diciembre de 2026. Sin cambios en código.
 | Apps | `landing` (portada, contacto con `ContactMessage`, credenciales, fichas de proyectos y capacidades, páginas legales y errores) y `blog` (editorial completo con API REST, MCP, agentes, programación de publicaciones y medios). |
 | Front | `static/css/core.css` (utilidades estilo Tailwind fusionadas, unas 1.600 líneas), `site.css`, `theme.css` e `intro.css`. Poppins desde Google Fonts. Violeta `#8B5CF6` sobre `#0F0F0F`. JS en `static/js/`. |
 | Piezas reutilizables para el .cl | `blandskron/security.py` (middleware CSP), `blandskron/seo.py` (`structured_data`), `blandskron/links.py` (enlaces externos), el envío de correos de `landing/views.py` (`_send_contact_emails`), las vistas `robots_txt`, `sitemap_xml`, `security_txt` y `humans_txt`, los manejadores de error, `Dockerfile`, `docker-compose.yml`, `docker-entrypoint.sh`, `passenger_wsgi.py` y los patrones de variables de entorno de `settings.py`. |
-| Separador | `templates/landing/partials/_section-separator.html`: línea, símbolo B en SVG de 17×31 y línea. Estilos en `site.css`, clases `.services-sep*`. **Es el elemento que se lleva al .cl** (ver [03-design-system.md §6.1](03-design-system.md#61-separador-b-patrón-compartido)). |
+| Separador | `templates/landing/partials/_section-separator.html`: línea, símbolo B en SVG de 17×31 y línea. Estilos en `site.css`, clases `.services-sep*`. **Es el elemento que se lleva al .cl** (ver [03-design-system.md §5](03-design-system.md#5-componentes-webtemplatescomponents-y-partials)). |
 | Documentación rota | `AGENTS.md` y `README.md` remiten a `docs/agent/*.md` y `docs/ROADMAP.md`, que no existen. No hay que copiar esos enlaces al nuevo proyecto. |
 
 ### 1.3 Sitios publicados

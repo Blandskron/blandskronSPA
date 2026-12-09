@@ -18,7 +18,7 @@ El CSS vive en `web/static/css/` bajo el orden estricto `@layer tokens, base, co
 
 ## 2. Contratos de plantillas y componentes
 
-- Layout raíz: [`web/templates/base.html`](../../../web/templates/base.html) + [`_head.html`](../../../web/templates/partials/_head.html), [`_header.html`](../../../web/templates/partials/_header.html), [`_avisos.html`](../../../web/templates/partials/_avisos.html) y [`_footer.html`](../../../web/templates/partials/_footer.html).
+- Layout raíz: [`web/templates/base.html`](../../../web/templates/base.html) + [`_head.html`](../../../web/templates/partials/_head.html), [`_header.html`](../../../web/templates/partials/_header.html), [`_avisos.html`](../../../web/templates/partials/_avisos.html), [`_footer.html`](../../../web/templates/partials/_footer.html) y [`_whatsapp.html`](../../../web/templates/partials/_whatsapp.html) (botón flotante `.wa-flotante`, solo si hay `BLANDSKRON_WHATSAPP`).
 - Componentes reutilizables (`web/templates/components/`):
   - `_logo.html` (`href`, `lazy`)
   - `_separador.html` (símbolo B `17×31`, `aria-hidden="true"`)
@@ -28,6 +28,7 @@ El CSS vive en `web/static/css/` bajo el orden estricto `@layer tokens, base, co
   - `_plataforma_card.html` (`plataforma`)
   - `_caso_card.html` (`caso`)
   - `_campo.html` (`field`, `estilo`: `estandar` | `chips` | `consentimiento`, `full`, `disabled`) y `_resumen_errores.html` (`form`).
+- Contacto (`web/templates/contacto/`): [`_formulario.html`](../../../web/templates/contacto/_formulario.html) (`form`; reutilizable en portada, con `data-contact-form`, trampa `.honeypot` y consentimiento con enlace a `/privacidad/`) y `_lista_contacto.html`. Las páginas con formulario cargan [`form.js`](../../../web/static/js/form.js) en `{% block scripts %}`.
 - Iconografía: `<svg aria-hidden="true"><use href="{% static 'icons/sprite.svg' %}#<id>"/></svg>` ([`sprite.svg`](../../../web/static/icons/sprite.svg)) y [`whatsapp-glyph.svg`](../../../web/static/brand/whatsapp-glyph.svg).
 
 ## 3. Reglas obligatorias (CSP, accesibilidad y contenido)

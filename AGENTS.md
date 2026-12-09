@@ -2,7 +2,9 @@
 
 ## Propósito
 
-Sitio comercial corporativo de **BLANDSKRON SpA** (`blandskron.cl`), construido en **Django 6.0** y **Python 3.13** dentro de [`web/`](web/README.md). Presenta las 8 líneas de solución corporativas, arquitectura Agente + RAG, industrias, modelos de prestación TI, plataformas propias de Blandskron Lab y captación comercial de reuniones con registro en base de datos y notificación por SMTP.
+Sitio comercial corporativo de **BLANDSKRON SpA** (`blandskron.cl`), construido en **Django 6.0** y **Python 3.13** dentro de [`web/`](web/README.md). Presentará las 8 líneas de solución corporativas, arquitectura Agente + RAG, industrias, modelos de prestación TI, plataformas propias de Blandskron Lab y captación comercial de reuniones con registro en base de datos y notificación por SMTP.
+
+**Estado (2026-12-09):** listos el sistema visual (E1), la base Django (E2), las plantillas (E3) y el contacto completo (E5: `Lead`, formulario anti-spam, correos SMTP y WhatsApp). Pendientes las páginas (E4), la calidad pública (E6), el QA (E7) y el despliegue (E8). Producción (`blandskron.cl`) aún sirve el sitio estático anterior, que ya no está en `main` y se conserva en el tag `vanilla-final`.
 
 No confundir con `blandskron.com` (sitio personal del fundador Bastián Landskron).
 
@@ -28,7 +30,7 @@ No confundir con `blandskron.com` (sitio personal del fundador Bastián Landskro
 - **Producción:** nunca despliegues ni modifiques cPanel, DNS o servidores productivos; las tarjetas marcadas `[DUEÑO]` las ejecuta o aprueba Bastián.
 - **CSP estricta:** cero estilos `style="..."` en línea, cero manejadores `on*="..."` en plantillas y cero CDN externos (como Google Fonts CDN).
 - **Contenido verificable:** no publicar métricas inventadas ni marcadores en borrador (`[...]`). La sección Casos permanece oculta mientras haya menos de 2 casos reales publicados y autorizados en base de datos (`D-03`).
-- **Git:** trabajo directo sobre `main` incluyendo en cada commit el tráiler `Co-authored-by: gemini-cli <218195315+gemini-cli@users.noreply.github.com>` (`D-15`). El sitio vanilla (Vite) se retiró en `BSK-090` y vive solo en el tag `vanilla-final`; no lo restaures en `main`.
+- **Git:** trabajo directo sobre `main` incluyendo en cada commit el tráiler `Co-authored-by` del agente que lo escribió (Gemini: `Co-authored-by: gemini-cli <218195315+gemini-cli@users.noreply.github.com>`; Claude: `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`) (`D-15`). El sitio vanilla (Vite) se retiró en `BSK-090` y vive solo en el tag `vanilla-final`; no lo restaures en `main`.
 
 ## Comandos reales (desde `web/`)
 

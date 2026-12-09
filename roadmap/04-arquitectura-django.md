@@ -19,7 +19,7 @@
 ```
 blandskronSPA/
 ├─ AGENTS.md                        # guía para agentes del proyecto .cl (BSK-025)
-├─ README.md                        # documentación raíz final (BSK-090)
+├─ README.md                        # documentación raíz para Django (BSK-090)
 ├─ roadmap/                         # este roadmap (se conserva)
 ├─ .agents/skills/blandskron-cl-v2/SKILL.md  # skill del sistema visual v2 (BSK-017)
 ├─ .github/workflows/django.yml     # CI Python (BSK-024)
@@ -31,23 +31,24 @@ blandskronSPA/
    ├─ config/
    │  ├─ settings.py  urls.py  wsgi.py  asgi.py
    │  ├─ security.py                # SecurityHeadersMiddleware (CSP estricta)
-   │  └─ context_processors.py      # SITIO: nombre, razon_social, url, correo, whatsapp, anio, ciudad
+   │  ├─ context_processors.py      # SITIO: nombre, razon_social, url, correo, whatsapp, whatsapp_url, anio, ciudad
+   │  └─ whatsapp.py                # validación E.164 de BLANDSKRON_WHATSAPP al arrancar (BSK-058)
    ├─ apps/
    │  ├─ core/        # inicio, empresa, legal, errores, robots, sitemap, llms, security.txt, humans.txt, /_cota/
    │  ├─ servicios/   # 8 soluciones, IA agéntica, industrias, modelos TI y plataformas Lab (sin modelos BD)
    │  ├─ casos/       # modelo Caso, admin y vistas condicionales (≥ 2 casos publicados, D-03)
-   │  └─ contacto/    # modelo Lead, formulario, anti-spam, correos SMTP, admin y comando purgar_leads
+   │  └─ contacto/    # modelo Lead, forms.py, services.py (anti-spam), emails.py, admin y comando purgar_leads
    ├─ templates/
    │  ├─ base.html
    │  ├─ partials/    _head.html _header.html _footer.html _avisos.html _whatsapp.html
-   │  ├─ components/  _separador.html _eyebrow.html _boton.html _solucion_card.html _plataforma_card.html
-   │  │               _caso_card.html _campo.html
+   │  ├─ components/  _logo.html _separador.html _eyebrow.html _boton.html _solucion_card.html
+   │  │               _plataforma_card.html _caso_card.html _campo.html _resumen_errores.html
    │  ├─ core/        inicio.html empresa.html cota.html
    │  │  └─ secciones/  _hero.html _soluciones.html _ia_agentica.html _industrias.html _modelos.html
    │  │                 _plataformas.html _casos.html _confianza.html _insights.html _talento.html _contacto.html
    │  ├─ servicios/   indice.html detalle.html tecnologia.html
    │  ├─ casos/       indice.html detalle.html
-   │  ├─ contacto/    contacto.html gracias.html _formulario.html
+   │  ├─ contacto/    contacto.html gracias.html _formulario.html _lista_contacto.html
    │  ├─ legal/       privacidad.html terminos.html accesibilidad.html
    │  ├─ errors/      403.html 404.html 500.html 503.html
    │  └─ emails/      acuse.txt acuse.html notificacion.txt
@@ -131,4 +132,7 @@ Dataclasses inmutables (`@dataclass(frozen=True)`) con las 8 soluciones (`SERVIC
 - **CSP estricta (`config/security.py`):**
   `default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; upgrade-insecure-requests`.
   Sin `unsafe-inline`: `theme.js`, `site.js` y `form.js` se cargan como archivos externos desde `/static/js/`, y todas las plantillas están libres de `style="..."` y `onclick="..."`.
-- Anti-spam en formulario: CSRF + campo trampa `sitio_web` oculto por CSS + marca temporal firmada (mínimo 3 s) + límite de 5 envíos/hora por hash de IP.
+- Anti-spam en formulario (`apps/contacto/services.py`): CSRF + campo trampa `sitio_web` oculto por CSS (éxito silencioso sin guardar) + marca temporal firmada (entre 3 s y 24 h) + límite de 5 envíos válidos/hora por HMAC-SHA256 de la IP (el 6.º responde 429) + `origen` limitado a rutas internas + campos de una línea sin caracteres de control.
+- Flujo PRG: `/contacto/` guarda el `Lead` **antes** de enviar correos y redirige a `/contacto/gracias/`, que solo responde si la sesión registra un envío (si no, redirige al formulario).
+- Correos (`apps/contacto/emails.py`): primero la notificación interna (a `CONTACT_NOTIFY_EMAIL`, con enlace `reverse` al admin) y luego el acuse (texto + HTML) al solicitante, cada uno aislado. Un fallo se registra con `logger.exception`; si falla el acuse, el usuario ve el aviso oficial de [05 §4](05-contenido.md#4-formulario-de-contacto-confirmación-y-correos). `EMAIL_BACKEND` es configurable (consola en desarrollo, `locmem` en pruebas).
+- WhatsApp: `BLANDSKRON_WHATSAPP` vacío oculta todo enlace `wa.me`; un valor que no sea E.164 detiene el arranque con `ImproperlyConfigured`.

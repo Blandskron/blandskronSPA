@@ -99,8 +99,9 @@ El tema activo se aplica en `<html data-theme="light|dark">` mediante `theme.js`
 12. **Confianza y tecnologías (`.trust`, `.certs`, `.marquee`)**: certificaciones verificables del equipo fundador con enlace a `blandskron.com/credenciales/` + banda de tecnologías (pausada con `prefers-reduced-motion: reduce`).
 13. **Insights (`.insights`, `.post`)**: 3 tarjetas enlazadas a `blandskron.com/blog/`.
 14. **Talento y banda Principio (`.talent`, `.values`, `.band`)**: bloque de cultura/postulación + banda púrpura con el Principio Blandskron y CTA.
-15. **Contacto y campos de formulario (`components/_campo.html`, `contacto/_formulario.html`, `.contact`, `.form`, `.field`, `.chips`, `.consent`)**: formulario Django real con CSRF, validación accesible (`aria-invalid`, `aria-describedby`, resumen de errores), chips de radio para «¿Qué te interesa?», campo trampa y límite de envíos.
+15. **Contacto y campos de formulario (`components/_campo.html`, `contacto/_formulario.html`, `.contact`, `.form`, `.field`, `.chips`, `.consent`)**: formulario Django real con CSRF, validación accesible (`aria-invalid`, `aria-describedby`, resumen de errores), chips de radio para «¿Qué te interesa?», campo trampa (`.honeypot`), marca temporal firmada y límite de envíos. Lista lateral de canales en `contacto/_lista_contacto.html`.
 16. **Avisos (`partials/_avisos.html`) y Pie (`partials/_footer.html`, `.footer`)**: barra de estado `role="status"` / `role="alert"` y pie de 5 columnas (Marca, Soluciones, Servicios TI, Empresa, Contacto + línea legal).
+17. **WhatsApp flotante (`partials/_whatsapp.html`, `.wa-flotante`)**: botón circular fijo abajo a la derecha (`--accent` / `--on-accent`) con el glifo `whatsapp-glyph.svg`, texto `.sr-only` y apertura en otra pestaña. Solo se renderiza si `BLANDSKRON_WHATSAPP` está configurado; se oculta al imprimir y sin transición con `prefers-reduced-motion`.
 
 ## 6. Iconografía (`web/static/icons/sprite.svg`)
 
@@ -122,7 +123,7 @@ web/static/
   js/
     theme.js         # <head> síncrono (sin inline script para cumplir CSP): aplica data-theme antes de pintar
     site.js          # defer: cabecera scrolled, menú móvil, frase rotativa, aparición reveal y tabs de industrias
-    form.js          # defer: foco en resumen de errores y bloqueo de doble envío
+    form.js          # defer (solo en /contacto/): foco en resumen de errores, bloqueo de doble envío y reactivación al volver (bfcache)
   fonts/  icons/  brand/  img/
 ```
 
