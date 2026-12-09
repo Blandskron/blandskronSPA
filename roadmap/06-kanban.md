@@ -8,7 +8,7 @@ Tamaños: **S** ≤ 2 h · **M** ≤ 1 día · **L** ≤ 3 días. **[DUEÑO]** =
 
 | Backlog | Listo para tomar | En curso | En revisión | Hecho |
 | --- | --- | --- | --- | --- |
-| BSK-016 · BSK-017 · BSK-031 · BSK-032 · BSK-034 · BSK-041 … BSK-050 · BSK-056 … BSK-060 · BSK-062 … BSK-091 | BSK-001 [DUEÑO] · BSK-002 [DUEÑO] · BSK-003 [DUEÑO] · BSK-004 [DUEÑO] · BSK-030 · BSK-033 · BSK-040 · BSK-055 · BSK-061 | | BSK-022 · BSK-023 · BSK-024 · BSK-025 | BSK-020 · BSK-010 · BSK-011 · BSK-012 · BSK-013 · BSK-014 · BSK-015 · BSK-021 |
+| BSK-041 … BSK-046 · BSK-056 · BSK-057 · BSK-060 · BSK-062 … BSK-091 | BSK-001 [DUEÑO] · BSK-002 [DUEÑO] · BSK-003 [DUEÑO] · BSK-004 [DUEÑO] · BSK-040 · BSK-048 · BSK-049 · BSK-050 · BSK-055 · BSK-058 · BSK-061 | | BSK-030 · BSK-031 · BSK-032 · BSK-033 · BSK-034 · BSK-016 · BSK-017 | BSK-020 · BSK-010 · BSK-011 · BSK-012 · BSK-013 · BSK-014 · BSK-015 · BSK-021 · BSK-022 · BSK-023 · BSK-024 · BSK-025 |
 
 > Para mover una tarjeta, edita esta tabla y agrega una línea al **Registro** al final del archivo.
 >
@@ -62,30 +62,6 @@ Tamaños: **S** ≤ 2 h · **M** ≤ 1 día · **L** ≤ 3 días. **[DUEÑO]** =
 - **Tamaño:** S · **Depende de:** 016
 - **Pasos:** crear `.agents/skills/blandskron-cl-v2/SKILL.md` (< 120 líneas) resumiendo `03-design-system.md` (tokens, componentes, CSP sin inline y verificación responsive/temas).
 - **Aceptación:** menos de 120 líneas y todos los enlaces Markdown resuelven.
-
----
-
-## E2 · Base Django
-
-### BSK-022 · Estáticos con WhiteNoise
-- **Tamaño:** S · **Depende de:** 020
-- **Pasos:** `WhiteNoiseMiddleware` tras `SecurityMiddleware`, `CompressedManifestStaticFilesStorage` (con `StaticFilesStorage` en tests) y `WHITENOISE_MAX_AGE = 31536000`.
-- **Aceptación:** `collectstatic` genera archivos con hash y sirve `Cache-Control: max-age=31536000, immutable`.
-
-### BSK-023 · Docker y Passenger
-- **Tamaño:** S · **Depende de:** 020
-- **Pasos:** `Dockerfile`, `docker-compose.yml`, `docker-entrypoint.sh`, `.dockerignore` y `web/passenger_wsgi.py` adaptados a `web/` y `config.wsgi`.
-- **Aceptación:** `passenger_wsgi` importa sin errores y configuración Docker lista para `127.0.0.1:8000`.
-
-### BSK-024 · CI en GitHub Actions
-- **Tamaño:** S · **Depende de:** 020
-- **Pasos:** `.github/workflows/django.yml` (Python 3.13): `ruff check`, `ruff format --check`, `check --deploy`, `makemigrations --check --dry-run`, `pytest` y job E2E.
-- **Aceptación:** workflow válido y en verde en `main`.
-
-### BSK-025 · AGENTS.md y documentación del proyecto
-- **Tamaño:** S · **Depende de:** 020
-- **Pasos:** `web/README.md` y `AGENTS.md` en la raíz con comandos reales (incluida nota de `python.exe -m` en Windows 11), arquitectura y definición de hecho.
-- **Aceptación:** todos los enlaces Markdown resuelven.
 
 ---
 
@@ -277,3 +253,7 @@ Tamaños: **S** ≤ 2 h · **M** ≤ 1 día · **L** ≤ 3 días. **[DUEÑO]** =
 | 2026-12-09 | BSK-023 | Listo para tomar → En revisión | Gemini | Crea `Dockerfile`, `docker-compose.yml` (`blandskron/blandskron-cl`), `docker-entrypoint.sh` (LF vía `.gitattributes`), `.dockerignore`, `web/passenger_wsgi.py` y pruebas en `test_deploy_files.py`. |
 | 2026-12-09 | BSK-024 | Listo para tomar → En revisión | Gemini | Crea `.github/workflows/django.yml` (Python 3.13: Ruff, `check --deploy`, `makemigrations --check`, `collectstatic`, `pytest` y job E2E con Playwright Chromium). |
 | 2026-12-09 | BSK-025 | Listo para tomar → En revisión | Gemini | Crea `AGENTS.md` raíz y `web/README.md` y verifica resolución de todos los enlaces Markdown en `test_docs_links.py` (31 pruebas OK). |
+| 2026-12-09 | BSK-022..025 | En revisión → Hecho | Bastián | Aprobado lote E2; retiradas del detalle del tablero. |
+| 2026-12-09 | BSK-030..032 | Listo para tomar → En revisión | Gemini | Crea `context_processors.py` (`SITIO`), `base.html`, `partials/_head.html`, `_header.html`, `_footer.html`, `theme.js`, `site.js` y `pages.css`. |
+| 2026-12-09 | BSK-033..034 | Listo para tomar → En revisión | Gemini | Completa `components.css` (diseño v2 sin hex fuera de `tokens.css`), parciales reutilizables (`_eyebrow`, `_boton`, `_solucion_card`, `_plataforma_card`, `_caso_card`, `_avisos`), `core_forms.py`, `_campo.html` (estándar, chips y consentimiento) y `_resumen_errores.html`. |
+| 2026-12-09 | BSK-016..017 | Backlog → En revisión | Gemini | Completa guía `/_cota/` sobre `base.html` (verificada en navegador a 320, 390 y 1440 px en claro/oscuro sin desborde) y crea `.agents/skills/blandskron-cl-v2/SKILL.md` (< 120 líneas, 35 pruebas OK). |

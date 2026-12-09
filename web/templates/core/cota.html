@@ -1,97 +1,140 @@
-{% load static %}<!doctype html>
-<html lang="es-CL"{% if tema %} data-theme="{{ tema }}"{% endif %}>
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex, nofollow">
-  <title>Guía visual Blandskron v2 · BLANDSKRON SpA</title>
-  <link rel="icon" type="image/svg+xml" href="{% static 'brand/favicon.svg' %}">
-  <link rel="icon" type="image/png" sizes="48x48" href="{% static 'brand/favicon.png' %}">
-  <link rel="apple-touch-icon" sizes="180x180" href="{% static 'brand/apple-touch-icon.png' %}">
-  <link rel="preload" href="{% static 'fonts/manrope-var.woff2' %}" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="{% static 'fonts/inter-var.woff2' %}" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="{% static 'css/tokens.css' %}">
-  <link rel="stylesheet" href="{% static 'css/base.css' %}">
-  <link rel="stylesheet" href="{% static 'css/components.css' %}">
-</head>
-<body class="no-js">
-  <a class="skip" href="#contenido">Saltar al contenido</a>
+{% extends "base.html" %}
+{% load static %}
 
-  <header class="wrap">
+{% block content %}
+<section class="sec sec--compact" aria-labelledby="guia-tipografia">
+  <div class="wrap guia-stack">
     <div class="guia-barra">
-      {% url 'core:cota' as cota_url %}
-      {% include "components/_logo.html" with href=cota_url %}
-      <span class="eyebrow">Sistema visual v2</span>
-      <nav class="guia-temas" aria-label="Vista previa de tema">
+      {% include "components/_eyebrow.html" with texto="Guía de estilo · Blandskron Corporativo v2" %}
+      <nav class="guia-temas" aria-label="Forzar tema por URL">
         <a href="{% url 'core:cota' %}">Sistema</a>
         <a href="{% url 'core:cota' %}?tema=light">Modo claro</a>
         <a href="{% url 'core:cota' %}?tema=dark">Modo oscuro</a>
       </nav>
     </div>
-  </header>
 
-  <main id="contenido" tabindex="-1">
-    <section class="sec sec--compact" aria-labelledby="guia-tipografia">
-      <div class="wrap guia-stack">
-        <span class="eyebrow">Tecnología · Formación · Innovación</span>
-        <h1 id="guia-tipografia" class="h-xl">Inteligencia artificial que <span class="accent">funciona en el mundo real.</span></h1>
-        <p class="lead muted">
-          Diseñamos, construimos y operamos agentes de IA, soluciones RAG sobre el conocimiento de tu empresa, automatización inteligente y servicios TI.
-        </p>
-        <h2 class="h-l">De la estrategia a la operación, en un solo equipo.</h2>
-        <h3>01 · IA generativa y agentes</h3>
-        <p>
-          Párrafo de interfaz en Inter autohospedada con <a href="#guia-iconos">enlace interno con foco accesible</a>, respetando el Manual de marca Blandskron v1.0.
-        </p>
+    {% include "components/_eyebrow.html" with texto="Tecnología · Formación · Innovación" %}
+    <h1 id="guia-tipografia" class="h-xl">Inteligencia artificial que <span class="accent">funciona en el mundo real.</span></h1>
+    <p class="lead muted">
+      Diseñamos, construimos y operamos agentes de IA, soluciones RAG sobre el conocimiento de tu empresa, automatización inteligente y servicios TI.
+    </p>
+
+    <div class="guia-acciones">
+      {% include "components/_boton.html" with texto="Agenda una reunión" href="#guia-formularios" variante="primary" %}
+      {% include "components/_boton.html" with texto="Primario hover" href="#guia-formularios" variante="primary" clase_extra="es-hover" %}
+      {% include "components/_boton.html" with texto="Primario foco" href="#guia-formularios" variante="primary" clase_extra="es-foco" %}
+      {% include "components/_boton.html" with texto="Explora soluciones" href="#guia-componentes" variante="ghost" icono="ninguno" %}
+      {% include "components/_boton.html" with texto="Credenciales verificables" href="https://blandskron.com/credenciales/" variante="link" %}
+    </div>
+  </div>
+</section>
+
+{% include "components/_separador.html" %}
+
+<section class="sec sec--compact alt" id="guia-paleta" aria-labelledby="guia-paleta-titulo">
+  <div class="wrap guia-stack">
+    <div class="sec-head">
+      <div>
+        {% include "components/_eyebrow.html" with texto="Paleta y retícula" %}
+        <h2 id="guia-paleta-titulo" class="h-l">Tokens del Manual de marca v1.0.</h2>
       </div>
-    </section>
+      <p class="lead muted">Contenedor máximo de 1280 px adaptable de 4 a 12 columnas desde 320 px.</p>
+    </div>
 
-    {% include "components/_separador.html" %}
+    <ul class="guia-paleta">
+      <li class="guia-color"><div class="guia-color-muestra guia-color-muestra--purple"></div><div class="guia-color-info"><strong>--brand-purple</strong><span class="muted">#4A148C</span></div></li>
+      <li class="guia-color"><div class="guia-color-muestra guia-color-muestra--deep"></div><div class="guia-color-info"><strong>--brand-deep</strong><span class="muted">#2E0B59</span></div></li>
+      <li class="guia-color"><div class="guia-color-muestra guia-color-muestra--violet"></div><div class="guia-color-info"><strong>--violet-600</strong><span class="muted">#7C3AED</span></div></li>
+      <li class="guia-color"><div class="guia-color-muestra guia-color-muestra--accent"></div><div class="guia-color-info"><strong>--accent</strong><span class="muted">Semántico activo</span></div></li>
+      <li class="guia-color"><div class="guia-color-muestra guia-color-muestra--surface"></div><div class="guia-color-info"><strong>--surface-2</strong><span class="muted">Superficie alterna</span></div></li>
+    </ul>
 
-    <section class="sec sec--compact alt" id="guia-reticula" aria-labelledby="guia-reticula-titulo">
-      <div class="wrap guia-stack">
-        <div class="sec-head">
-          <div>
-            <span class="eyebrow">Retícula</span>
-            <h2 id="guia-reticula-titulo" class="h-l">Contenedor de 1280 px adaptable.</h2>
-          </div>
-          <p class="lead muted">Cuatro columnas en móvil, seis en tableta y doce en escritorio sin desborde horizontal desde 320 px.</p>
-        </div>
-        <div class="guia-reticula" aria-label="Demostración de 12 columnas">
-          {% for col in columnas %}
-          <div class="guia-celda">{{ col|stringformat:"02d" }}</div>
-          {% endfor %}
-        </div>
+    <div class="guia-reticula" aria-label="Demostración de 12 columnas">
+      {% for col in columnas %}
+      <div class="guia-celda">{{ col|stringformat:"02d" }}</div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--compact" id="guia-componentes" aria-labelledby="guia-componentes-titulo">
+  <div class="wrap guia-stack">
+    <div class="sec-head">
+      <div>
+        {% include "components/_eyebrow.html" with texto="Componentes · BSK-033" %}
+        <h2 id="guia-componentes-titulo" class="h-l">Tarjetas de soluciones, plataformas y casos.</h2>
       </div>
-    </section>
+      <p class="lead muted">Parciales reutilizables sin estilos en línea ni colores fuera de tokens.css.</p>
+    </div>
 
-    <section class="sec sec--compact" id="guia-iconos" aria-labelledby="guia-iconos-titulo">
-      <div class="wrap guia-stack">
-        <div class="sec-head">
-          <div>
-            <span class="eyebrow">Iconografía · BSK-013</span>
-            <h2 id="guia-iconos-titulo" class="h-l">Sprite SVG propio con currentColor.</h2>
-          </div>
-          <p class="lead muted">Todos los símbolos de la portada v2 y de interfaz servidos localmente sin colores fijos.</p>
-        </div>
-        <ul class="guia-iconos">
-          {% for icono in iconos %}
-          <li class="guia-icono-card">
-            <svg class="{% if icono == 'simbolo-b' %}guia-icono-marca{% else %}icono{% endif %}" aria-hidden="true">
-              <use href="{% static 'icons/sprite.svg' %}#{{ icono }}"/>
-            </svg>
-            <span>{{ icono }}</span>
-          </li>
-          {% endfor %}
-          <li class="guia-icono-card">
-            <svg class="icono" aria-hidden="true">
-              <use href="{% static 'brand/whatsapp-glyph.svg' %}#whatsapp"/>
-            </svg>
-            <span>whatsapp</span>
-          </li>
-        </ul>
+    <div class="solutions">
+      {% for sol in soluciones_demo %}
+      {% include "components/_solucion_card.html" with solucion=sol %}
+      {% endfor %}
+    </div>
+
+    <div class="platforms">
+      {% for plat in plataformas_demo %}
+      {% include "components/_plataforma_card.html" with plataforma=plat %}
+      {% endfor %}
+    </div>
+
+    <div class="cases">
+      {% include "components/_caso_card.html" with caso=caso_demo %}
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--compact alt" id="guia-formularios" aria-labelledby="guia-formularios-titulo">
+  <div class="wrap guia-stack">
+    <div class="sec-head">
+      <div>
+        {% include "components/_eyebrow.html" with texto="Formularios · BSK-034" %}
+        <h2 id="guia-formularios-titulo" class="h-l">Estados normal, foco, error, chips y deshabilitado.</h2>
       </div>
-    </section>
-  </main>
-</body>
-</html>
+      <p class="lead muted">Campos con aria-invalid, aria-describedby y resumen accesible de errores.</p>
+    </div>
+
+    <form class="form" action="#guia-formularios" method="get" novalidate>
+      {% include "components/_resumen_errores.html" with form=form_demo %}
+      {% include "components/_campo.html" with field=form_demo.nombre %}
+      {% include "components/_campo.html" with field=form_demo.correo %}
+      {% include "components/_campo.html" with field=form_demo.empresa disabled=True %}
+      {% include "components/_campo.html" with field=form_demo.foco_demo clase_input="es-foco" %}
+      {% include "components/_campo.html" with field=form_demo.interes estilo="chips" full=True %}
+      {% include "components/_campo.html" with field=form_demo.consentimiento estilo="consentimiento" full=True %}
+      <div class="full form-actions">
+        {% include "components/_boton.html" with texto="Solicitar reunión" tipo_boton="submit" variante="primary" %}
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="sec sec--compact" id="guia-iconos" aria-labelledby="guia-iconos-titulo">
+  <div class="wrap guia-stack">
+    <div class="sec-head">
+      <div>
+        {% include "components/_eyebrow.html" with texto="Iconografía · BSK-013" %}
+        <h2 id="guia-iconos-titulo" class="h-l">Sprite SVG propio con currentColor.</h2>
+      </div>
+      <p class="lead muted">23 símbolos en sprite.svg más glifo oficial de WhatsApp.</p>
+    </div>
+    <ul class="guia-iconos">
+      {% for icono in iconos %}
+      <li class="guia-icono-card">
+        <svg class="{% if icono == 'simbolo-b' %}guia-icono-marca{% else %}icono{% endif %}" aria-hidden="true">
+          <use href="{% static 'icons/sprite.svg' %}#{{ icono }}"/>
+        </svg>
+        <span>{{ icono }}</span>
+      </li>
+      {% endfor %}
+      <li class="guia-icono-card">
+        <svg class="icono" aria-hidden="true">
+          <use href="{% static 'brand/whatsapp-glyph.svg' %}#whatsapp"/>
+        </svg>
+        <span>whatsapp</span>
+      </li>
+    </ul>
+  </div>
+</section>
+{% endblock %}

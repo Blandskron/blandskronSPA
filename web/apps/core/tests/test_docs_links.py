@@ -28,3 +28,10 @@ class DocumentacionYEnlacesMarkdownTests(SimpleTestCase):
         repo_root = settings.BASE_DIR.parent
         self._assert_markdown_links_resolve(repo_root / "AGENTS.md")
         self._assert_markdown_links_resolve(settings.BASE_DIR / "README.md")
+
+    def test_skill_sistema_visual_v2_bajo_120_lineas_y_enlaces_validos(self):
+        repo_root = settings.BASE_DIR.parent
+        skill_path = repo_root / ".agents" / "skills" / "blandskron-cl-v2" / "SKILL.md"
+        self._assert_markdown_links_resolve(skill_path)
+        lines = skill_path.read_text(encoding="utf-8").splitlines()
+        self.assertLess(len(lines), 120)
