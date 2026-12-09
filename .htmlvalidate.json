@@ -1,8 +1,0 @@
-{
-  "extends": ["html-validate:recommended"],
-  "rules": {
-    "doctype-style": ["error", { "style": "lowercase" }],
-    "void-style": "off",
-    "no-inline-style": "error"
-  }
-}

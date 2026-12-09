@@ -1,20 +1,12 @@
-# Dependencias y compilación
-/node_modules/
-/dist/
-/release/
-
 # Pruebas e informes generados
 /playwright-report/
 /test-results/
-/docs/lighthouse/*.report.json
-/docs/lighthouse/*.report.html
 
 # Variables locales y registros
 .env
 .env.*
 !.env.example
 *.local
-npm-debug.log*
 
 # Archivos del sistema
 .DS_Store
@@ -29,6 +21,6 @@ __pycache__/
 *.sqlite3
 web/staticfiles/
 
-# Carpetas locales de referencia (nunca versionar: contienen secretos o borradores privados)
-/blandskron-web-2026/
+# Carpetas locales de referencia (nunca versionar: borradores privados)
 /propuesta-landing-comercial/
+/blandskron-web-2026/

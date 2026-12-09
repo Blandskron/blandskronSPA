@@ -28,7 +28,7 @@ No confundir con `blandskron.com` (sitio personal del fundador Bastián Landskro
 - **Producción:** nunca despliegues ni modifiques cPanel, DNS o servidores productivos; las tarjetas marcadas `[DUEÑO]` las ejecuta o aprueba Bastián.
 - **CSP estricta:** cero estilos `style="..."` en línea, cero manejadores `on*="..."` en plantillas y cero CDN externos (como Google Fonts CDN).
 - **Contenido verificable:** no publicar métricas inventadas ni marcadores en borrador (`[...]`). La sección Casos permanece oculta mientras haya menos de 2 casos reales publicados y autorizados en base de datos (`D-03`).
-- **Git:** trabajo directo sobre `main` incluyendo en cada commit el tráiler `Co-authored-by: gemini-cli <218195315+gemini-cli@users.noreply.github.com>` (`D-15`). No borrar el sitio vanilla ni carpetas antiguas fuera de las tarjetas `BSK-090` y `BSK-091` con confirmación expresa del dueño.
+- **Git:** trabajo directo sobre `main` incluyendo en cada commit el tráiler `Co-authored-by: gemini-cli <218195315+gemini-cli@users.noreply.github.com>` (`D-15`). El sitio vanilla (Vite) se retiró en `BSK-090` y vive solo en el tag `vanilla-final`; no lo restaures en `main`.
 
 ## Comandos reales (desde `web/`)
 

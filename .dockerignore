@@ -10,9 +10,6 @@
 **/.env.*
 !web/example.env
 web/staticfiles/
-node_modules/
-dist/
-release/
 playwright-report/
 test-results/
 blandskron-web-2026/

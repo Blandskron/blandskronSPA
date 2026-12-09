@@ -8,7 +8,7 @@ Tamaños: **S** ≤ 2 h · **M** ≤ 1 día · **L** ≤ 3 días. **[DUEÑO]** =
 
 | Backlog | Listo para tomar | En curso | En revisión | Hecho |
 | --- | --- | --- | --- | --- |
-| BSK-041 … BSK-046 · BSK-060 · BSK-062 … BSK-091 | BSK-001 [DUEÑO] · BSK-002 [DUEÑO] · BSK-003 [DUEÑO] · BSK-004 [DUEÑO] · BSK-040 · BSK-048 · BSK-049 · BSK-050 · BSK-061 | | BSK-030 · BSK-031 · BSK-032 · BSK-033 · BSK-034 · BSK-016 · BSK-017 · BSK-055 · BSK-056 · BSK-057 · BSK-058 | BSK-020 · BSK-010 · BSK-011 · BSK-012 · BSK-013 · BSK-014 · BSK-015 · BSK-021 · BSK-022 · BSK-023 · BSK-024 · BSK-025 |
+| BSK-041 … BSK-046 · BSK-060 · BSK-062 … BSK-082 | BSK-001 [DUEÑO] · BSK-003 [DUEÑO] · BSK-004 [DUEÑO] · BSK-040 · BSK-048 · BSK-049 · BSK-050 · BSK-061 | | BSK-030 · BSK-031 · BSK-032 · BSK-033 · BSK-034 · BSK-016 · BSK-017 · BSK-055 · BSK-056 · BSK-057 · BSK-058 · BSK-002 · BSK-090 · BSK-091 | BSK-020 · BSK-010 · BSK-011 · BSK-012 · BSK-013 · BSK-014 · BSK-015 · BSK-021 · BSK-022 · BSK-023 · BSK-024 · BSK-025 |
 
 > Para mover una tarjeta, edita esta tabla y agrega una línea al **Registro** al final del archivo.
 >
@@ -261,3 +261,6 @@ Tamaños: **S** ≤ 2 h · **M** ≤ 1 día · **L** ≤ 3 días. **[DUEÑO]** =
 | 2026-12-09 | BSK-056 | Backlog → En revisión | Claude | `ContactoForm` (8 chips, trampa `sitio_web`, marca firmada ≥ 3 s y ≤ 24 h, campos de una línea sin caracteres de control), vistas PRG `/contacto/` y `/contacto/gracias/` (redirige si no hubo envío), `?necesidad=` por clave o slug, 5 envíos/hora por HMAC de IP (429 al 6.º), `origen` interno y `form.js` (doble envío, foco en resumen, bfcache). |
 | 2026-12-09 | BSK-057 | Backlog → En revisión | Claude | `emails.py`: notificación interna primero y acuse después, cada uno aislado; un fallo se registra con `logger.exception`, conserva el `Lead` y muestra el aviso oficial. Plantillas `emails/acuse.{txt,html}` y `notificacion.txt` con enlace `reverse` al admin. |
 | 2026-12-09 | BSK-058 | Listo para tomar → En revisión | Claude | `config/whatsapp.py` (E.164, falla al arrancar), `whatsapp_url` en `SITIO`, `partials/_whatsapp.html` flotante (`.wa-flotante`, oculto si la variable está vacía) y lista lateral de contacto. 68 pruebas OK (`manage.py test` y `pytest`); revisión visual en 390 px claro y 1440 px oscuro. |
+| 2026-12-09 | BSK-002 | Listo para tomar → En revisión | Claude | Tag anotado `vanilla-final` creado y publicado en `origin` como respaldo del sitio estático, con aprobación de Bastián. |
+| 2026-12-09 | BSK-090 | Backlog → En revisión | Claude | Por instrucción de Bastián (antes de 081): retirados `src/`, `public/`, `scripts/`, `tests/`, `config/`, `deploy/`, `docs/`, `index.html`, `404.html`, `privacidad/`, `terminos/`, `package*.json`, configs JS/TS, `.htmlvalidate.json`, `.prettierignore` y `quality.yml`; `README.md`, `.gitignore` y `.dockerignore` reescritos para Django. Producción sigue sirviendo el vanilla hasta BSK-081. |
+| 2026-12-09 | BSK-091 | Backlog → En revisión | Claude | Carpeta local `blandskron-web-2026/` eliminada con confirmación de Bastián; también `release/`, `dist/`, `node_modules/` y cachés locales. |
