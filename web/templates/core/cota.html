@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>Guía visual Blandskron v2 · BLANDSKRON SpA</title>
+  <link rel="icon" type="image/svg+xml" href="{% static 'brand/favicon.svg' %}">
+  <link rel="icon" type="image/png" sizes="48x48" href="{% static 'brand/favicon.png' %}">
+  <link rel="apple-touch-icon" sizes="180x180" href="{% static 'brand/apple-touch-icon.png' %}">
   <link rel="preload" href="{% static 'fonts/manrope-var.woff2' %}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{% static 'fonts/inter-var.woff2' %}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{% static 'css/tokens.css' %}">
@@ -16,7 +19,9 @@
 
   <header class="wrap">
     <div class="guia-barra">
-      <span class="eyebrow">BLANDSKRON SpA · Sistema visual v2</span>
+      {% url 'core:cota' as cota_url %}
+      {% include "components/_logo.html" with href=cota_url %}
+      <span class="eyebrow">Sistema visual v2</span>
       <nav class="guia-temas" aria-label="Vista previa de tema">
         <a href="{% url 'core:cota' %}">Sistema</a>
         <a href="{% url 'core:cota' %}?tema=light">Modo claro</a>

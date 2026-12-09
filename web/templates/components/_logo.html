@@ -1,0 +1,14 @@
+{# Parámetros: href (opcional, por defecto "/"), lazy (opcional, bool para carga diferida en el pie). #}
+{% load static %}<a class="brand" href="{{ href|default:'/' }}" aria-label="Blandskron, ir al inicio">
+  <img
+    class="logo"
+    src="{% static 'brand/blandskron-360.webp' %}"
+    srcset="{% static 'brand/blandskron-360.webp' %} 360w, {% static 'brand/blandskron-720.webp' %} 720w"
+    sizes="180px"
+    width="360"
+    height="75"
+    alt="Blandskron"{% if lazy %}
+    loading="lazy"
+    decoding="async"{% endif %}
+  >
+</a>

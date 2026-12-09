@@ -26,4 +26,22 @@
     color: var(--accent-text);
     flex: none;
   }
+
+  /* §5.4 Marca y logotipo responsive (modo claro/oscuro vía --logo-filter) */
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    flex: none;
+  }
+
+  .brand img {
+    width: 11.25rem;
+  }
+
+  @media (max-width: 26.25rem) {
+    .brand img {
+      width: 9.375rem;
+    }
+  }
 }

@@ -8,7 +8,7 @@ Tamaños: **S** ≤ 2 h · **M** ≤ 1 día · **L** ≤ 3 días. **[DUEÑO]** =
 
 | Backlog | Listo para tomar | En curso | En revisión | Hecho |
 | --- | --- | --- | --- | --- |
-| BSK-016 · BSK-017 · BSK-030 … BSK-034 · BSK-041 … BSK-050 · BSK-056 … BSK-060 · BSK-062 … BSK-091 | BSK-001 [DUEÑO] · BSK-002 [DUEÑO] · BSK-003 [DUEÑO] · BSK-004 [DUEÑO] · BSK-015 · BSK-021 · BSK-022 · BSK-023 · BSK-024 · BSK-025 · BSK-040 · BSK-055 · BSK-061 | | BSK-014 | BSK-020 · BSK-010 · BSK-011 · BSK-012 · BSK-013 |
+| BSK-016 · BSK-017 · BSK-030 … BSK-034 · BSK-041 … BSK-050 · BSK-056 … BSK-060 · BSK-062 … BSK-091 | BSK-001 [DUEÑO] · BSK-002 [DUEÑO] · BSK-003 [DUEÑO] · BSK-004 [DUEÑO] · BSK-021 · BSK-022 · BSK-023 · BSK-024 · BSK-025 · BSK-040 · BSK-055 · BSK-061 | | BSK-015 | BSK-020 · BSK-010 · BSK-011 · BSK-012 · BSK-013 · BSK-014 |
 
 > Para mover una tarjeta, edita esta tabla y agrega una línea al **Registro** al final del archivo.
 >
@@ -52,11 +52,6 @@ Tamaños: **S** ≤ 2 h · **M** ≤ 1 día · **L** ≤ 3 días. **[DUEÑO]** =
 ---
 
 ## E1 · Sistema visual Blandskron v2 (`D-15`)
-
-### BSK-014 · Separador B
-- **Tamaño:** S · **Depende de:** 011 · **Leer:** [03 §5.1](03-design-system.md) y `blandskron-cl-landing-v2.html`
-- **Pasos:** crear `web/templates/components/_separador.html` con el trazado exacto `17×31` del símbolo B y sus reglas `.sep`, `.sep-line`, `.sep-mark` en `web/static/css/components.css`.
-- **Aceptación:** proporción `17×31` exacta, `aria-hidden="true"`, usa tokens `--sep-line` y `--accent-text` en ambos temas.
 
 ### BSK-015 · Logotipo y favicons
 - **Tamaño:** S · **Depende de:** 020 (usa plan B mientras BSK-004 no entregue SVG nuevo)
@@ -281,3 +276,6 @@ Tamaños: **S** ≤ 2 h · **M** ≤ 1 día · **L** ≤ 3 días. **[DUEÑO]** =
 | 2026-12-08 | BSK-013 | En revisión → Hecho | Bastián | Aprobada; retirada del detalle del tablero. |
 | 2026-12-08 | BSK-014 | Listo para tomar → En curso | Gemini | Inicia componente `_separador.html` y estilos `.sep` en `components.css`. |
 | 2026-12-08 | BSK-014 | En curso → En revisión | Gemini | Crea `templates/components/_separador.html` (símbolo B 17×31 exacto, `aria-hidden="true"`), `static/css/components.css` (`.sep`, `.sep-line`, `.sep-mark`), vista previa en `/_cota/` y pruebas en `test_separador.py`. |
+| 2026-12-09 | BSK-014 | En revisión → Hecho | Bastián | Aprobada; retirada del detalle del tablero. |
+| 2026-12-09 | BSK-015 | Listo para tomar → En curso | Gemini | Inicia copia de logotipo WebP responsive y generación de `favicon.svg` y `apple-touch-icon.png` (180×180). |
+| 2026-12-09 | BSK-015 | En curso → En revisión | Gemini | Agrega `blandskron-360.webp`, `blandskron-720.webp`, `favicon.svg`, `favicon.png` (48×48), `apple-touch-icon.png` (180×180) y `logo-square.png`, componente `components/_logo.html`, estilos `.brand` y pruebas en `test_brand.py` (21 pruebas OK). |
