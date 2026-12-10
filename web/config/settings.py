@@ -103,6 +103,7 @@ MIDDLEWARE = [
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "config.security.AdminLoginRateLimitMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
@@ -140,12 +141,29 @@ DATABASES = {
     }
 }
 
+_cache_dir_raw = os.getenv("DJANGO_CACHE_DIR", "").strip()
+_cache_dir = Path(_cache_dir_raw) if _cache_dir_raw else (BASE_DIR / ".cache")
+if not _cache_dir.is_absolute():
+    _cache_dir = BASE_DIR / _cache_dir
+
 CACHES = {
-    "default": {
-        "BACKEND": "django.core.cache.backends.locmem.LocMemCache",
-        "LOCATION": "blandskron-cl",
-    }
+    "default": (
+        {
+            "BACKEND": "django.core.cache.backends.locmem.LocMemCache",
+            "LOCATION": "blandskron-cl",
+        }
+        if IS_TESTING
+        else {
+            "BACKEND": "django.core.cache.backends.filebased.FileBasedCache",
+            "LOCATION": str(_cache_dir),
+            "OPTIONS": {"MAX_ENTRIES": 1000},
+        }
+    )
 }
+
+TRUST_PROXY_IP_HEADERS = _env_bool("DJANGO_TRUST_PROXY_IP_HEADERS", default=False)
+ADMIN_LOGIN_MAX_ATTEMPTS = int(os.getenv("DJANGO_ADMIN_LOGIN_MAX_ATTEMPTS", "5"))
+ADMIN_LOGIN_WINDOW_SECONDS = int(os.getenv("DJANGO_ADMIN_LOGIN_WINDOW_SECONDS", "900"))
 
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},

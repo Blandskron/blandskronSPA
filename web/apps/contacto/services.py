@@ -1,16 +1,14 @@
 """Servicios de seguridad, anti-spam y normalización para el formulario de contacto."""
 
-import hashlib
-import hmac
 import time
 
-from django.conf import settings
 from django.core import signing
 from django.core.cache import cache
 from django.http import HttpRequest
 from django.utils.http import url_has_allowed_host_and_scheme
 
 from apps.contacto.models import Lead
+from config.security import hash_ip_cliente
 
 TIMESTAMP_SALT = "bsk-cl-contacto-ts"
 MIN_FORM_SECONDS = 3.0
@@ -64,13 +62,6 @@ def validar_marca_tiempo(
         return False
     transcurrido = time.time() - emitido_en
     return min_segundos <= transcurrido <= max_edad_segundos
-
-
-def hash_ip_cliente(request: HttpRequest) -> str:
-    """Calcula un HMAC-SHA256 de la IP remota sin almacenarla en texto claro."""
-    ip = (request.META.get("REMOTE_ADDR") or "0.0.0.0").strip()
-    clave = settings.SECRET_KEY.encode("utf-8")
-    return hmac.new(clave, ip.encode("utf-8"), hashlib.sha256).hexdigest()
 
 
 def consumir_cuota_envio_ip(

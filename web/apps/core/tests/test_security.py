@@ -3,11 +3,14 @@ import subprocess
 import sys
 
 from django.conf import settings
+from django.contrib.auth import get_user_model
+from django.core.cache import cache
 from django.template import Context, Template
-from django.test import RequestFactory, SimpleTestCase, override_settings
+from django.test import RequestFactory, SimpleTestCase, TestCase, override_settings
 from django.urls import reverse
 
 from apps.core.links import es_url_externa
+from config.security import obtener_ip_cliente
 
 EXPECTED_CSP = (
     "default-src 'self'; "
@@ -126,3 +129,70 @@ class SeguridadYEnlacesTests(SimpleTestCase):
         combined = f"{proc.stdout}\n{proc.stderr}"
         self.assertIn("security.W021", combined)
         self.assertIn("1 issue", combined)
+
+
+class IpClienteYAdminRateLimitTests(TestCase):
+    def setUp(self):
+        cache.clear()
+
+    def tearDown(self):
+        cache.clear()
+
+    def test_obtener_ip_cliente_respeta_flag_trust_proxy(self):
+        factory = RequestFactory()
+        req = factory.get(
+            "/",
+            REMOTE_ADDR="127.0.0.1",
+            HTTP_X_FORWARDED_FOR="203.0.113.10, 10.0.0.1",
+            HTTP_CF_CONNECTING_IP="198.51.100.5",
+        )
+        with override_settings(TRUST_PROXY_IP_HEADERS=False):
+            self.assertEqual(obtener_ip_cliente(req), "127.0.0.1")
+
+        with override_settings(TRUST_PROXY_IP_HEADERS=True):
+            self.assertEqual(obtener_ip_cliente(req), "198.51.100.5")
+
+        req_xff = factory.get(
+            "/",
+            REMOTE_ADDR="127.0.0.1",
+            HTTP_X_FORWARDED_FOR="203.0.113.10, 10.0.0.1",
+        )
+        with override_settings(TRUST_PROXY_IP_HEADERS=True):
+            self.assertEqual(obtener_ip_cliente(req_xff), "203.0.113.10")
+
+    @override_settings(ADMIN_LOGIN_MAX_ATTEMPTS=3, ADMIN_LOGIN_WINDOW_SECONDS=600)
+    def test_admin_login_bloquea_tras_intentos_fallidos_y_reinicia_al_autenticar(self):
+        User = get_user_model()
+        User.objects.create_superuser(
+            username="admin_test", email="admin@example.com", password="ClaveSegura!2026"
+        )
+        login_url = reverse("admin:login")
+
+        for _ in range(3):
+            resp = self.client.post(
+                login_url,
+                {"username": "admin_test", "password": "incorrecta"},
+                REMOTE_ADDR="198.51.100.20",
+            )
+            self.assertEqual(resp.status_code, 200)
+
+        bloqueado = self.client.post(
+            login_url,
+            {"username": "admin_test", "password": "ClaveSegura!2026"},
+            REMOTE_ADDR="198.51.100.20",
+        )
+        self.assertEqual(bloqueado.status_code, 429)
+        self.assertEqual(bloqueado["Retry-After"], "600")
+
+        # Otra IP distinta puede autenticarse normalmente y limpia su contador.
+        self.client.post(
+            login_url,
+            {"username": "admin_test", "password": "incorrecta"},
+            REMOTE_ADDR="198.51.100.21",
+        )
+        ok = self.client.post(
+            login_url,
+            {"username": "admin_test", "password": "ClaveSegura!2026"},
+            REMOTE_ADDR="198.51.100.21",
+        )
+        self.assertEqual(ok.status_code, 302)

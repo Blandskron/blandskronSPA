@@ -1,9 +1,12 @@
-"""Middleware de cabeceras de seguridad, CSP estricta y host canónico sin www."""
+"""Middleware de cabeceras de seguridad, CSP estricta, IP cliente y protección de login."""
 
+import hashlib
+import hmac
 from collections.abc import Callable
 from urllib.parse import urlsplit
 
 from django.conf import settings
+from django.core.cache import cache
 from django.http import HttpRequest, HttpResponse, HttpResponsePermanentRedirect
 
 CSP_DIRECTIVES_BASE = (
@@ -20,6 +23,71 @@ CSP_DIRECTIVES_BASE = (
 )
 
 PERMISSIONS_POLICY = "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+
+ADMIN_LOGIN_MAX_ATTEMPTS_DEFAULT = 5
+ADMIN_LOGIN_WINDOW_SECONDS_DEFAULT = 900
+
+
+def obtener_ip_cliente(request: HttpRequest) -> str:
+    """Extrae la IP cliente respetando cabeceras de proxy solo si está habilitado."""
+    if getattr(settings, "TRUST_PROXY_IP_HEADERS", False):
+        cf_ip = (request.META.get("HTTP_CF_CONNECTING_IP") or "").strip()
+        if cf_ip:
+            return cf_ip
+        xff = (request.META.get("HTTP_X_FORWARDED_FOR") or "").strip()
+        if xff:
+            primer_salto = xff.split(",")[0].strip()
+            if primer_salto:
+                return primer_salto
+    return (request.META.get("REMOTE_ADDR") or "0.0.0.0").strip()
+
+
+def hash_ip_cliente(request: HttpRequest) -> str:
+    """Calcula un HMAC-SHA256 de la IP cliente sin almacenarla en texto claro."""
+    ip = obtener_ip_cliente(request)
+    clave = settings.SECRET_KEY.encode("utf-8")
+    return hmac.new(clave, ip.encode("utf-8"), hashlib.sha256).hexdigest()
+
+
+class AdminLoginRateLimitMiddleware:
+    """Limita intentos fallidos de inicio de sesión en el panel de administración por IP."""
+
+    def __init__(self, get_response: Callable[[HttpRequest], HttpResponse]) -> None:
+        self.get_response = get_response
+
+    def __call__(self, request: HttpRequest) -> HttpResponse:
+        login_path = f"/{settings.DJANGO_ADMIN_PATH}/login/"
+        if request.method != "POST" or request.path != login_path:
+            return self.get_response(request)
+
+        max_intentos = int(getattr(settings, "ADMIN_LOGIN_MAX_ATTEMPTS", ADMIN_LOGIN_MAX_ATTEMPTS_DEFAULT))
+        ventana = int(getattr(settings, "ADMIN_LOGIN_WINDOW_SECONDS", ADMIN_LOGIN_WINDOW_SECONDS_DEFAULT))
+        cache_key = f"admin:login:fail:{hash_ip_cliente(request)}"
+
+        fallos = int(cache.get(cache_key, 0))
+        if fallos >= max_intentos:
+            resp = HttpResponse(
+                "Demasiados intentos fallidos de inicio de sesión. Intenta nuevamente en unos minutos.",
+                status=429,
+                content_type="text/plain; charset=utf-8",
+            )
+            resp["Retry-After"] = str(ventana)
+            return resp
+
+        response = self.get_response(request)
+        user = getattr(request, "user", None)
+        autenticado = bool(user and getattr(user, "is_authenticated", False))
+        if response.status_code == 302 and autenticado:
+            cache.delete(cache_key)
+        else:
+            if fallos == 0:
+                cache.set(cache_key, 1, timeout=ventana)
+            else:
+                try:
+                    cache.incr(cache_key)
+                except ValueError:
+                    cache.set(cache_key, fallos + 1, timeout=ventana)
+        return response
 
 
 class CanonicalHostMiddleware:
