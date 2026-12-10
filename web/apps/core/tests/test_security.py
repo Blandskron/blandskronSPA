@@ -47,6 +47,19 @@ class SeguridadYEnlacesTests(SimpleTestCase):
         https_resp = self.client.get(reverse("core:cota"), secure=True)
         self.assertEqual(https_resp["Content-Security-Policy"], EXPECTED_CSP)
 
+    @override_settings(
+        DEBUG=False,
+        SECURE_SSL_REDIRECT=True,
+        SECURE_PROXY_SSL_HEADER=("HTTP_X_FORWARDED_PROTO", "https"),
+    )
+    def test_proxy_ssl_header_evita_bucle_de_redirecciones_https(self):
+        http_resp = self.client.get("/robots.txt")
+        self.assertEqual(http_resp.status_code, 301)
+        self.assertTrue(http_resp["Location"].startswith("https://"))
+
+        proxied_https = self.client.get("/robots.txt", HTTP_X_FORWARDED_PROTO="https")
+        self.assertEqual(proxied_https.status_code, 200)
+
     def test_clasificacion_de_enlaces_internos_y_externos(self):
         self.assertFalse(es_url_externa("/servicios/ia-generativa-y-agentes/"))
         self.assertFalse(es_url_externa("#contacto"))
