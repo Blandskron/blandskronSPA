@@ -11,11 +11,11 @@
       <div>
         <h4>Soluciones</h4>
         <ul>
-          <li><a href="{% if es_portada %}#soluciones{% else %}/#soluciones{% endif %}">IA generativa y agentes</a></li>
-          <li><a href="{% if es_portada %}#soluciones{% else %}/#soluciones{% endif %}">RAG</a></li>
-          <li><a href="{% if es_portada %}#soluciones{% else %}/#soluciones{% endif %}">Automatización</a></li>
-          <li><a href="{% if es_portada %}#soluciones{% else %}/#soluciones{% endif %}">Ingeniería de software</a></li>
-          <li><a href="{% if es_portada %}#soluciones{% else %}/#soluciones{% endif %}">Ciberseguridad</a></li>
+          <li><a href="/servicios/ia-generativa-y-agentes/">IA generativa y agentes</a></li>
+          <li><a href="/servicios/rag-y-conocimiento-corporativo/">RAG y conocimiento</a></li>
+          <li><a href="/servicios/automatizacion-inteligente/">Automatización inteligente</a></li>
+          <li><a href="/servicios/ingenieria-de-software/">Ingeniería de software</a></li>
+          <li><a href="/servicios/ciberseguridad-y-gobierno-de-ia/">Ciberseguridad y gobierno</a></li>
         </ul>
       </div>
 
@@ -25,14 +25,15 @@
           <li><a href="{% if es_portada %}#modelos{% else %}/#modelos{% endif %}">Proyecto llave en mano</a></li>
           <li><a href="{% if es_portada %}#modelos{% else %}/#modelos{% endif %}">Equipo dedicado</a></li>
           <li><a href="{% if es_portada %}#modelos{% else %}/#modelos{% endif %}">Servicios gestionados</a></li>
-          <li><a href="{% if es_portada %}#modelos{% else %}/#modelos{% endif %}">Consultoría</a></li>
+          <li><a href="/servicios/consultoria-y-formacion/">Consultoría y formación</a></li>
         </ul>
       </div>
 
       <div>
         <h4>Empresa</h4>
         <ul>
-          <li><a href="{% if es_portada %}#plataformas{% else %}/#plataformas{% endif %}">Blandskron Lab</a></li>
+          <li><a href="/empresa/">Sobre Blandskron</a></li>
+          <li><a href="/tecnologia-propia/">Blandskron Lab</a></li>
           <li><a href="{% if es_portada %}#insights{% else %}/#insights{% endif %}">Insights</a></li>
           <li><a href="{% if es_portada %}#talento{% else %}/#talento{% endif %}">Talento</a></li>
           <li><a href="{{ SITIO.fundador_url }}" rel="noopener noreferrer">Fundador</a></li>
@@ -42,6 +43,7 @@
       <div>
         <h4>Contacto</h4>
         <ul>
+          <li><a href="/contacto/">Agenda una reunión</a></li>
           <li><a href="mailto:{{ SITIO.correo }}">{{ SITIO.correo }}</a></li>
           {% if SITIO.whatsapp_url %}
           <li><a href="{{ SITIO.whatsapp_url }}" rel="noopener noreferrer">WhatsApp</a></li>

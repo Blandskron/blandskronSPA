@@ -4,7 +4,7 @@
 
 Sitio comercial corporativo de **BLANDSKRON SpA** (`blandskron.cl`), construido en **Django 6.0** y **Python 3.13** dentro de [`web/`](web/README.md). Presentará las 8 líneas de solución corporativas, arquitectura Agente + RAG, industrias, modelos de prestación TI, plataformas propias de Blandskron Lab y captación comercial de reuniones con registro en base de datos y notificación por SMTP.
 
-**Estado (2026-12-09):** listos el sistema visual (E1), la base Django (E2), las plantillas (E3) y el contacto completo (E5: `Lead`, formulario anti-spam, correos SMTP y WhatsApp). Pendientes las páginas (E4), la calidad pública (E6), el QA (E7) y el despliegue (E8). Producción (`blandskron.cl`) aún sirve el sitio estático anterior, que ya no está en `main` y se conserva en el tag `vanilla-final`.
+**Estado (2026-12-10):** todas las épicas de implementación (E1 sistema visual v2, E2 base Django, E3 plantillas/componentes, E4 portada y páginas interiores, E5 contacto/SMTP/WhatsApp, E6 SEO/redirecciones/WCAG/rendimiento, E7 QA/E2E+axe y E9 limpieza) están completas en `main`. Solo restan las tarjetas `[DUEÑO]` de despliegue (`BSK-080..082`) y cierres administrativos (`BSK-001/003/004`). El sitio estático anterior se conserva en el tag `vanilla-final`.
 
 No confundir con `blandskron.com` (sitio personal del fundador Bastián Landskron).
 
@@ -47,6 +47,7 @@ $py = ".\.venv\Scripts\python.exe"
 & $py manage.py collectstatic --noinput
 & $py manage.py test
 & $py -m pytest
+& $py -m pytest tests/e2e
 ```
 
 Con Docker desde la raíz del repositorio:

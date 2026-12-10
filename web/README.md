@@ -4,13 +4,12 @@ Aplicación web comercial de **BLANDSKRON SpA** (`blandskron.cl`), construida co
 
 ## Estructura
 
-- [`config/`](config/settings.py): configuración por entorno, rutas raíz, middleware CSP estricta ([`config/security.py`](config/security.py)) y WSGI/ASGI.
-- `apps/core/`: filtros de enlaces ([`apps/core/links.py`](apps/core/links.py)), etiquetas de formulario accesible y guía visual `/_cota/` (solo con `DEBUG=True`). *Pendiente (E4/E6):* portada, empresa, páginas legales, errores y SEO técnico.
-- `apps/servicios/`: *pendiente (E4)*; catálogo de las 8 soluciones, arquitectura Agente + RAG, industrias, modelos TI y plataformas de Blandskron Lab.
-- `apps/casos/`: *pendiente (BSK-048)*; modelo `Caso`, admin y vistas condicionales (`≥ 2` casos publicados y autorizados).
+- [`config/`](config/settings.py): configuración por entorno, rutas raíz, middleware CSP estricta y redirección `www` → canónico ([`config/security.py`](config/security.py)), WhatsApp ([`config/whatsapp.py`](config/whatsapp.py)), context processor `SITIO` ([`config/context_processors.py`](config/context_processors.py)) y WSGI/ASGI.
+- `apps/core/` (**operativa**): portada (`/`), `/empresa/`, páginas legales (`/privacidad/`, `/terminos/`, `/accesibilidad/`), manejadores `403`/`404`/`500` y `503`, SEO JSON-LD ([`apps/core/seo.py`](apps/core/seo.py)), archivos técnicos (`/sitemap.xml`, `/robots.txt`, `/llms.txt`, `/humans.txt`, `/.well-known/security.txt`), redirecciones `301` de rutas `.html` legadas y guía visual `/_cota/` (solo con `DEBUG=True`).
+- `apps/servicios/` (**operativa**): contenido estructurado ([`apps/servicios/content.py`](apps/servicios/content.py)) con las 8 soluciones, arquitectura Agente + RAG, 6 industrias, 4 modelos TI y 7 plataformas de Blandskron Lab; vistas `/servicios/`, `/servicios/<slug>/` y `/tecnologia-propia/`.
+- `apps/casos/` (**operativa**): modelo `Caso` con restricción `publicado ⇒ autorizado_por_cliente`, admin y vistas `/casos/` y `/casos/<slug>/` (404 y sección oculta mientras haya `< 2` casos publicados, `D-03`).
 - `apps/contacto/` (**operativa**): modelo `Lead` con admin y exportación CSV, `ContactoForm` con anti-spam ([`services.py`](apps/contacto/services.py)), vistas PRG `/contacto/` y `/contacto/gracias/`, correos SMTP tolerantes a fallos ([`emails.py`](apps/contacto/emails.py)) y comando `purgar_leads`.
-- [`config/whatsapp.py`](config/whatsapp.py) y [`config/context_processors.py`](config/context_processors.py): validación E.164 y datos globales `SITIO` (incluye `whatsapp_url` para el botón flotante).
-- `templates/` y `static/`: plantillas HTML semánticas, CSS por capas ([`static/css/tokens.css`](static/css/tokens.css), [`static/css/base.css`](static/css/base.css), [`static/css/components.css`](static/css/components.css)), fuentes WOFF2 autohospedadas ([`static/fonts/README.md`](static/fonts/README.md)), sprite SVG ([`static/icons/sprite.svg`](static/icons/sprite.svg)) y activos de marca.
+- `templates/`, `static/` y `docs/`: plantillas HTML semánticas, CSS por capas ([`static/css/tokens.css`](static/css/tokens.css), [`static/css/base.css`](static/css/base.css), [`static/css/components.css`](static/css/components.css), [`static/css/pages.css`](static/css/pages.css)), fuentes WOFF2 autohospedadas ([`static/fonts/README.md`](static/fonts/README.md)), sprite SVG ([`static/icons/sprite.svg`](static/icons/sprite.svg)), activos de marca (incluida `static/brand/social.png`), auditoría [`docs/accesibilidad.md`](docs/accesibilidad.md) y guía [`docs/despliegue.md`](docs/despliegue.md).
 
 ## Requisitos y entorno local (Windows 11 / Linux / macOS)
 
@@ -77,6 +76,7 @@ $py = ".\.venv\Scripts\python.exe"
 & $py manage.py collectstatic --noinput
 & $py manage.py test
 & $py -m pytest
+& $py -m pytest tests/e2e
 ```
 
 ## Despliegue
