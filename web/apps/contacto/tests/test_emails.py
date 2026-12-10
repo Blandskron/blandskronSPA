@@ -107,3 +107,26 @@ class CorreosContactoTests(TestCase):
         self.assertTrue(resultado.completo)
         self.assertNotIn("\n", mail.outbox[0].subject)
         self.assertNotIn("\r", mail.outbox[0].subject)
+
+    def test_reutiliza_una_sola_conexion_smtp_y_tolera_fallo_al_abrir(self):
+        lead = Lead.objects.create(
+            nombre="Ana",
+            correo="ana@empresa.cl",
+            mensaje="Mensaje de prueba suficiente.",
+            consentimiento_en="2026-12-09T10:00:00-03:00",
+            version_politica="2026-12",
+        )
+        with mock.patch("apps.contacto.emails.get_connection", wraps=mail.get_connection) as mock_conn:
+            resultado = enviar_correos_contacto(lead)
+        self.assertTrue(resultado.completo)
+        self.assertEqual(mock_conn.call_count, 1)
+
+        conn_fallida = mock.MagicMock()
+        conn_fallida.open.side_effect = OSError("timeout SMTP")
+        with (
+            mock.patch("apps.contacto.emails.get_connection", return_value=conn_fallida),
+            self.assertLogs("apps.contacto.emails", level="ERROR"),
+        ):
+            resultado_err = enviar_correos_contacto(lead)
+        self.assertFalse(resultado_err.acuse_enviado)
+        self.assertFalse(resultado_err.notificacion_enviada)

@@ -17,3 +17,13 @@ class ConfiguracionProyectoTests(SimpleTestCase):
         self.assertNotEqual(settings.DJANGO_ADMIN_PATH, "admin")
         self.assertFalse(settings.SITE_URL.startswith("https://www."))
         self.assertIsNotNone(ImproperlyConfigured)
+
+    def test_logging_y_sqlite_wal_configurados(self):
+        self.assertIn("apps", settings.LOGGING["loggers"])
+        self.assertIn("django.request", settings.LOGGING["loggers"])
+
+        db_opts = settings.DATABASES["default"]["OPTIONS"]
+        self.assertEqual(db_opts["timeout"], 20)
+        self.assertEqual(db_opts["transaction_mode"], "IMMEDIATE")
+        self.assertIn("PRAGMA journal_mode=WAL;", db_opts["init_command"])
+        self.assertIn("PRAGMA busy_timeout=5000;", db_opts["init_command"])

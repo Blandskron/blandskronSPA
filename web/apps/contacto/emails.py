@@ -8,7 +8,8 @@ import logging
 from dataclasses import dataclass
 
 from django.conf import settings
-from django.core.mail import EmailMultiAlternatives
+from django.core.mail import EmailMultiAlternatives, get_connection
+from django.core.mail.backends.base import BaseEmailBackend
 from django.template.loader import render_to_string
 from django.urls import reverse
 from django.utils import timezone
@@ -52,7 +53,11 @@ def _contexto(lead: Lead) -> dict[str, object]:
     }
 
 
-def construir_acuse(lead: Lead) -> EmailMultiAlternatives:
+def construir_acuse(
+    lead: Lead,
+    *,
+    connection: BaseEmailBackend | None = None,
+) -> EmailMultiAlternatives:
     contexto = _contexto(lead)
     correo = EmailMultiAlternatives(
         subject=f"{settings.EMAIL_SUBJECT_PREFIX}Recibimos tu solicitud",
@@ -60,12 +65,17 @@ def construir_acuse(lead: Lead) -> EmailMultiAlternatives:
         from_email=settings.DEFAULT_FROM_EMAIL,
         to=[lead.correo],
         reply_to=[settings.CONTACT_NOTIFY_EMAIL],
+        connection=connection,
     )
     correo.attach_alternative(render_to_string("emails/acuse.html", contexto), "text/html")
     return correo
 
 
-def construir_notificacion(lead: Lead) -> EmailMultiAlternatives:
+def construir_notificacion(
+    lead: Lead,
+    *,
+    connection: BaseEmailBackend | None = None,
+) -> EmailMultiAlternatives:
     contexto = _contexto(lead)
     empresa = f" ({lead.empresa})" if lead.empresa else ""
     asunto = _linea_segura(f"Nueva solicitud comercial: {lead.nombre}{empresa}")
@@ -75,6 +85,7 @@ def construir_notificacion(lead: Lead) -> EmailMultiAlternatives:
         from_email=settings.DEFAULT_FROM_EMAIL,
         to=[settings.CONTACT_NOTIFY_EMAIL],
         reply_to=[lead.correo],
+        connection=connection,
     )
 
 
@@ -89,7 +100,28 @@ def _enviar(correo: EmailMultiAlternatives, *, tipo: str, lead: Lead) -> bool:
 
 
 def enviar_correos_contacto(lead: Lead) -> ResultadoEnvio:
-    """Envía primero la notificación interna (prioritaria) y luego el acuse al solicitante."""
-    notificacion_ok = _enviar(construir_notificacion(lead), tipo="notificación interna", lead=lead)
-    acuse_ok = _enviar(construir_acuse(lead), tipo="acuse", lead=lead)
+    """Envía primero la notificación interna y luego el acuse reutilizando una sola conexión SMTP."""
+    connection = get_connection(fail_silently=False)
+    try:
+        connection.open()
+    except Exception:
+        logger.exception("Fallo al abrir conexión SMTP para el lead id=%s", lead.pk)
+        return ResultadoEnvio(acuse_enviado=False, notificacion_enviada=False)
+
+    try:
+        notificacion_ok = _enviar(
+            construir_notificacion(lead, connection=connection),
+            tipo="notificación interna",
+            lead=lead,
+        )
+        acuse_ok = _enviar(
+            construir_acuse(lead, connection=connection),
+            tipo="acuse",
+            lead=lead,
+        )
+    finally:
+        try:
+            connection.close()
+        except Exception:
+            logger.exception("Fallo al cerrar conexión SMTP para el lead id=%s", lead.pk)
     return ResultadoEnvio(acuse_enviado=acuse_ok, notificacion_enviada=notificacion_ok)
