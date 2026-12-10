@@ -17,14 +17,14 @@ Partir desde [`web/example.env`](../example.env) y confirmar:
 
 ## 2. Prueba local en Docker (antes de cPanel)
 
-En `web/.env`, descomentar temporalmente `DJANGO_DEBUG=true` y `DJANGO_SECURE_SSL_REDIRECT=false`, luego ejecutar desde la raíz del repo:
+Para pruebas locales parte desde [`web/example.local.env`](../example.local.env) (nunca subas ese archivo a cPanel; en producción usa exclusivamente [`web/example.env`](../example.env)), luego ejecuta desde la raíz del repo:
 
 ```powershell
 docker compose up -d --build
 docker compose logs -f
 ```
 
-Probar en `http://127.0.0.1:8000/`: portada, `/servicios/`, `/tecnologia-propia/`, `/empresa/`, `/contacto/` y `/panel-bsk/`. Volver a comentar `DJANGO_DEBUG=true` y `DJANGO_SECURE_SSL_REDIRECT=false` antes de subir a cPanel.
+Probar en `http://127.0.0.1:8000/`: portada, `/servicios/`, `/tecnologia-propia/`, `/empresa/`, `/contacto/` y `/panel-bsk/`. En producción (cPanel), usa siempre [`web/example.env`](../example.env) con `DJANGO_DEBUG=false`.
 
 ## 3. Despliegue en cPanel / Phusion Passenger
 

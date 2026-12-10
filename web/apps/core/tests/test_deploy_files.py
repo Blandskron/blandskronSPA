@@ -20,7 +20,15 @@ class DespliegueDockerYPassengerTests(SimpleTestCase):
 
         self.assertIn("FROM python:3.13-slim", dockerfile)
         self.assertIn("WORKDIR /app/web", dockerfile)
+        self.assertIn("USER appuser", dockerfile)
+        self.assertIn("HEALTHCHECK", dockerfile)
         self.assertNotIn("libpq-dev", dockerfile)
+
+        example_prod = (self.repo_root / "web" / "example.env").read_text(encoding="utf-8")
+        self.assertIn("DJANGO_DEBUG=false", example_prod)
+        self.assertNotIn("\nDJANGO_DEBUG=true", example_prod)
+        self.assertNotIn("\n#DJANGO_DEBUG=true", example_prod)
+        self.assertTrue((self.repo_root / "web" / "example.local.env").is_file())
 
         self.assertIn("blandskron/blandskron-cl", compose)
         self.assertIn("127.0.0.1:8000:8000", compose)
