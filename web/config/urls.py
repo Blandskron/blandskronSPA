@@ -2,6 +2,10 @@ from django.conf import settings
 from django.contrib import admin
 from django.urls import include, path
 
+admin.site.site_header = "BLANDSKRON SpA"
+admin.site.site_title = "BLANDSKRON SpA · Panel"
+admin.site.index_title = "Administración del sitio"
+
 urlpatterns = [
     path(f"{settings.DJANGO_ADMIN_PATH}/", admin.site.urls),
     path("", include("apps.core.urls")),

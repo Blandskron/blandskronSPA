@@ -3,7 +3,7 @@ import xml.etree.ElementTree as ET
 
 from django.conf import settings
 from django.template.loader import render_to_string
-from django.test import SimpleTestCase, override_settings
+from django.test import SimpleTestCase, TestCase, override_settings
 from django.urls import reverse
 
 EXPECTED_B_PATH_PREFIX = "M1.93614 11.418L11.377 16.1554"
@@ -53,3 +53,15 @@ class MarcaYFaviconsTests(SimpleTestCase):
         self.assertIn("brand/favicon.png", html)
         self.assertIn("brand/apple-touch-icon.png", html)
         self.assertIn("brand/blandskron-360.webp", html)
+
+
+class AdminBrandingTests(TestCase):
+    def test_admin_login_muestra_logo_y_estilos_corporativos(self):
+        response = self.client.get(reverse("admin:login"))
+        self.assertEqual(response.status_code, 200)
+        html = response.content.decode("utf-8")
+        self.assertIn("BLANDSKRON SpA", html)
+        self.assertIn("brand/blandskron-360.webp", html)
+        self.assertIn("css/tokens.css", html)
+        self.assertIn("css/admin.css", html)
+        self.assertNotIn("style=", html)

@@ -1,0 +1,200 @@
+/* Personalización corporativa del panel Django Admin · BLANDSKRON SpA */
+/* Consume exclusivamente tokens de tokens.css (sin colores hexadecimales literales). */
+
+:root,
+html[data-theme="light"] {
+  --primary: var(--brand-purple);
+  --secondary: var(--brand-deep);
+  --accent: var(--violet-300);
+  --primary-fg: var(--brand-white);
+
+  --body-fg: var(--brand-black);
+  --body-bg: var(--brand-white);
+  --body-quiet-color: var(--neutral-600);
+  --body-medium-color: var(--neutral-600);
+  --body-loud-color: var(--brand-black);
+
+  --header-bg: var(--brand-purple);
+  --header-color: var(--brand-white);
+  --header-branding-color: var(--brand-white);
+  --header-link-color: var(--brand-white);
+
+  --breadcrumbs-bg: var(--brand-deep);
+  --breadcrumbs-fg: var(--violet-300);
+  --breadcrumbs-link-fg: var(--brand-white);
+
+  --link-fg: var(--brand-purple);
+  --link-hover-color: var(--brand-deep);
+  --link-selected-fg: var(--violet-700);
+
+  --hairline-color: var(--neutral-200);
+  --border-color: var(--neutral-300);
+  --darkened-bg: var(--neutral-50);
+  --selected-bg: var(--purple-tint-light);
+  --selected-row: var(--purple-tint-light);
+
+  --button-fg: var(--brand-white);
+  --button-bg: var(--brand-purple);
+  --button-hover-bg: var(--brand-deep);
+  --default-button-bg: var(--brand-purple);
+  --default-button-hover-bg: var(--brand-deep);
+
+  --error-fg: var(--signal-err-light);
+  --delete-button-bg: var(--signal-err-light);
+
+  --font-family-primary: var(--body);
+  --font-family-monospace: var(--mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --primary: var(--brand-deep);
+    --secondary: var(--brand-purple);
+    --accent: var(--violet-300);
+    --primary-fg: var(--brand-white);
+
+    --body-fg: var(--dark-text);
+    --body-bg: var(--brand-black);
+    --body-quiet-color: var(--dark-muted);
+    --body-medium-color: var(--dark-muted);
+    --body-loud-color: var(--brand-white);
+
+    --header-bg: var(--brand-deep);
+    --header-color: var(--brand-white);
+    --header-branding-color: var(--brand-white);
+    --header-link-color: var(--brand-white);
+
+    --breadcrumbs-bg: var(--dark-surface-2);
+    --breadcrumbs-fg: var(--dark-muted);
+    --breadcrumbs-link-fg: var(--violet-300);
+
+    --link-fg: var(--violet-400);
+    --link-hover-color: var(--violet-300);
+    --link-selected-fg: var(--violet-300);
+
+    --hairline-color: var(--dark-line);
+    --border-color: var(--dark-line-strong);
+    --darkened-bg: var(--dark-surface);
+    --selected-bg: var(--dark-surface-2);
+    --selected-row: var(--brand-deep);
+
+    --button-fg: var(--brand-white);
+    --button-bg: var(--violet-700);
+    --button-hover-bg: var(--violet-600);
+    --default-button-bg: var(--violet-700);
+    --default-button-hover-bg: var(--violet-600);
+
+    --error-fg: var(--signal-err-dark);
+  }
+}
+
+html[data-theme="dark"] {
+  --primary: var(--brand-deep);
+  --secondary: var(--brand-purple);
+  --accent: var(--violet-300);
+  --primary-fg: var(--brand-white);
+
+  --body-fg: var(--dark-text);
+  --body-bg: var(--brand-black);
+  --body-quiet-color: var(--dark-muted);
+  --body-medium-color: var(--dark-muted);
+  --body-loud-color: var(--brand-white);
+
+  --header-bg: var(--brand-deep);
+  --header-color: var(--brand-white);
+  --header-branding-color: var(--brand-white);
+  --header-link-color: var(--brand-white);
+
+  --breadcrumbs-bg: var(--dark-surface-2);
+  --breadcrumbs-fg: var(--dark-muted);
+  --breadcrumbs-link-fg: var(--violet-300);
+
+  --link-fg: var(--violet-400);
+  --link-hover-color: var(--violet-300);
+  --link-selected-fg: var(--violet-300);
+
+  --hairline-color: var(--dark-line);
+  --border-color: var(--dark-line-strong);
+  --darkened-bg: var(--dark-surface);
+  --selected-bg: var(--dark-surface-2);
+  --selected-row: var(--brand-deep);
+
+  --button-fg: var(--brand-white);
+  --button-bg: var(--violet-700);
+  --button-hover-bg: var(--violet-600);
+  --default-button-bg: var(--violet-700);
+  --default-button-hover-bg: var(--violet-600);
+
+  --error-fg: var(--signal-err-dark);
+}
+
+/* Marca corporativa en cabecera */
+.bsk-admin-brand {
+  display: flex;
+  align-items: center;
+}
+
+.bsk-admin-brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-3);
+  text-decoration: none;
+}
+
+.bsk-admin-logo {
+  display: block;
+  height: 1.75rem;
+  width: auto;
+  filter: none;
+}
+
+.bsk-admin-brand-sub {
+  font-family: var(--mono);
+  font-size: var(--t-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--violet-300);
+  border-left: 1px solid var(--violet-400);
+  padding-left: var(--e-3);
+}
+
+/* Pantalla de inicio de sesión (/panel-bsk/login/) */
+.login #container {
+  border-radius: var(--r-md);
+  box-shadow: 0 12px 32px var(--shadow);
+}
+
+.login #header {
+  padding: var(--e-5) var(--e-5);
+}
+
+.login #branding {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: var(--e-3);
+}
+
+.login .bsk-admin-brand-link {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--e-2);
+}
+
+.login .bsk-admin-logo {
+  height: 2rem;
+}
+
+.login .bsk-admin-brand-sub {
+  border-left: 0;
+  padding-left: 0;
+}
+
+.login .submit-row input[type="submit"] {
+  width: 100%;
+  padding: 0.65rem 1rem;
+  border-radius: var(--r-sm);
+  font-weight: 600;
+  cursor: pointer;
+}

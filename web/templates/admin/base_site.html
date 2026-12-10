@@ -1,0 +1,38 @@
+{% extends "admin/base.html" %}
+{% load i18n static %}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ site_title|default:_('Django site admin') }}{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'css/tokens.css' %}">
+{% endblock %}
+
+{% block extrahead %}
+{{ block.super }}
+<link rel="icon" href="{% static 'brand/favicon.svg' %}" type="image/svg+xml">
+<link rel="icon" href="{% static 'brand/favicon.png' %}" sizes="48x48" type="image/png">
+<link rel="stylesheet" href="{% static 'css/admin.css' %}">
+{% endblock %}
+
+{% block branding %}
+<div id="site-name" class="bsk-admin-brand">
+  <a href="{% url 'admin:index' %}" class="bsk-admin-brand-link" aria-label="{{ site_header|default:'BLANDSKRON SpA' }}">
+    <img
+      class="bsk-admin-logo"
+      src="{% static 'brand/blandskron-360.webp' %}"
+      srcset="{% static 'brand/blandskron-360.webp' %} 360w, {% static 'brand/blandskron-720.webp' %} 720w"
+      sizes="160px"
+      width="360"
+      height="75"
+      alt="BLANDSKRON SpA"
+    >
+    <span class="bsk-admin-brand-sub">Panel</span>
+  </a>
+</div>
+{% if user.is_anonymous %}
+  {% include "admin/color_theme_toggle.html" %}
+{% endif %}
+{% endblock %}
+
+{% block nav-global %}{% endblock %}
