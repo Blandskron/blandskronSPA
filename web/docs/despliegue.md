@@ -1,6 +1,6 @@
-# Checklist de despliegue (`BSK-080` · `BSK-081` · `BSK-082`)
+# Guía y checklist de despliegue (`blandskron.cl`)
 
-Guía operativa para el dueño al pasar `blandskron.cl` a staging y producción.
+Guía operativa para publicar el sitio comercial de **BLANDSKRON SpA** en Docker local, staging y producción (cPanel / Phusion Passenger).
 
 ## 1. Preparación de variables (`web/.env`)
 
@@ -10,7 +10,7 @@ Partir desde [`web/example.env`](../example.env) y confirmar:
 - `DJANGO_DEBUG=false` y `DJANGO_SECURE_SSL_REDIRECT=true` (en staging/producción con HTTPS).
 - `DJANGO_ALLOWED_HOSTS=127.0.0.1,localhost,blandskron.cl,www.blandskron.cl` (en staging incluir el subdominio de staging).
 - `DJANGO_CSRF_TRUSTED_ORIGINS=https://blandskron.cl,https://www.blandskron.cl`.
-- `SITE_NOINDEX=true` en staging (`BSK-080`); `SITE_NOINDEX=false` en producción (`BSK-081`).
+- `SITE_NOINDEX=true` en staging; `SITE_NOINDEX=false` en producción.
 - `DJANGO_ADMIN_PATH=panel-bsk` (nunca `admin`).
 - `EMAIL_HOST=mail.blandskron.com`, `EMAIL_PORT=465`, `EMAIL_USE_SSL=true`, `EMAIL_USE_TLS=false`, `EMAIL_HOST_USER=noreply@blandskron.com` y `EMAIL_HOST_PASSWORD` real.
 - `BLANDSKRON_WHATSAPP`: número en formato E.164 (`+569XXXXXXXX`) o vacío para ocultar WhatsApp.
@@ -40,13 +40,13 @@ python manage.py createsuperuser
 ```
 
 4. Reiniciar la aplicación desde cPanel (`touch tmp/restart.txt` o botón **Restart**).
-5. Programar cron mensual de retención (`D-09`):
+5. Programar cron mensual de retención de datos (anonimiza leads descartados con > 24 meses):
 
 ```bash
 python /ruta/al/repo/web/manage.py purgar_leads
 ```
 
-## 4. Verificación postlanzamiento (`BSK-082`)
+## 4. Verificación postlanzamiento
 
 - [ ] `https://blandskron.cl/` responde `200` con CSP estricta y sin errores de consola.
 - [ ] `https://www.blandskron.cl/` redirige `301` → `https://blandskron.cl/`.

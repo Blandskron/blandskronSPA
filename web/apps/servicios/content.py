@@ -1,7 +1,7 @@
-"""Contenido estructurado de blandskron.cl (BSK-040).
+"""Contenido estructurado de blandskron.cl (BLANDSKRON SpA).
 
-Textos oficiales de `propuesta-landing-comercial/blandskron-cl-landing-v2.html` y
-`roadmap/05-contenido.md` (`D-15`). Nunca se publican marcadores entre corchetes.
+Catálogo oficial de las 8 líneas de solución, arquitectura Agente + RAG, industrias,
+modelos de prestación TI, plataformas de Blandskron Lab, certificaciones e insights.
 """
 
 from dataclasses import dataclass

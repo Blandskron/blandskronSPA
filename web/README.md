@@ -1,15 +1,15 @@
 # BLANDSKRON.cl · Aplicación Django (`web/`)
 
-Aplicación web comercial de **BLANDSKRON SpA** (`blandskron.cl`), construida con **Python 3.13** y **Django 6.0.11**.
+Aplicación web comercial de **BLANDSKRON SpA** (`https://blandskron.cl`), construida con **Python 3.13** y **Django 6.0.11**.
 
 ## Estructura
 
-- [`config/`](config/settings.py): configuración por entorno, rutas raíz, middleware CSP estricta y redirección `www` → canónico ([`config/security.py`](config/security.py)), WhatsApp ([`config/whatsapp.py`](config/whatsapp.py)), context processor `SITIO` ([`config/context_processors.py`](config/context_processors.py)) y WSGI/ASGI.
-- `apps/core/` (**operativa**): portada (`/`), `/empresa/`, páginas legales (`/privacidad/`, `/terminos/`, `/accesibilidad/`), manejadores `403`/`404`/`500` y `503`, SEO JSON-LD ([`apps/core/seo.py`](apps/core/seo.py)), archivos técnicos (`/sitemap.xml`, `/robots.txt`, `/llms.txt`, `/humans.txt`, `/.well-known/security.txt`), redirecciones `301` de rutas `.html` legadas y guía visual `/_cota/` (solo con `DEBUG=True`).
-- `apps/servicios/` (**operativa**): contenido estructurado ([`apps/servicios/content.py`](apps/servicios/content.py)) con las 8 soluciones, arquitectura Agente + RAG, 6 industrias, 4 modelos TI y 7 plataformas de Blandskron Lab; vistas `/servicios/`, `/servicios/<slug>/` y `/tecnologia-propia/`.
-- `apps/casos/` (**operativa**): modelo `Caso` con restricción `publicado ⇒ autorizado_por_cliente`, admin y vistas `/casos/` y `/casos/<slug>/` (404 y sección oculta mientras haya `< 2` casos publicados, `D-03`).
-- `apps/contacto/` (**operativa**): modelo `Lead` con admin y exportación CSV, `ContactoForm` con anti-spam ([`services.py`](apps/contacto/services.py)), vistas PRG `/contacto/` y `/contacto/gracias/`, correos SMTP tolerantes a fallos ([`emails.py`](apps/contacto/emails.py)) y comando `purgar_leads`.
-- `templates/`, `static/` y `docs/`: plantillas HTML semánticas, CSS por capas ([`static/css/tokens.css`](static/css/tokens.css), [`static/css/base.css`](static/css/base.css), [`static/css/components.css`](static/css/components.css), [`static/css/pages.css`](static/css/pages.css)), fuentes WOFF2 autohospedadas ([`static/fonts/README.md`](static/fonts/README.md)), sprite SVG ([`static/icons/sprite.svg`](static/icons/sprite.svg)), activos de marca (incluida `static/brand/social.png`), auditoría [`docs/accesibilidad.md`](docs/accesibilidad.md) y guía [`docs/despliegue.md`](docs/despliegue.md).
+- [`config/`](config/settings.py): configuración por entorno, rutas raíz, middleware CSP estricta y redirección `www` → canónico ([`config/security.py`](config/security.py)), validación E.164 de WhatsApp ([`config/whatsapp.py`](config/whatsapp.py)), context processor `SITIO` ([`config/context_processors.py`](config/context_processors.py)) y WSGI/ASGI.
+- `apps/core/`: portada (`/`), `/empresa/`, páginas legales (`/privacidad/`, `/terminos/`, `/accesibilidad/`), manejadores `403`/`404`/`500` (autónoma sin BD) y `503`, SEO JSON-LD ([`apps/core/seo.py`](apps/core/seo.py)), archivos técnicos (`/sitemap.xml`, `/robots.txt`, `/llms.txt`, `/humans.txt`, `/.well-known/security.txt`), redirecciones `301` de rutas `.html` legadas y guía visual `/_cota/` (solo con `DEBUG=True`).
+- `apps/servicios/`: contenido estructurado ([`apps/servicios/content.py`](apps/servicios/content.py)) con las 8 soluciones, arquitectura Agente + RAG, 6 industrias, 4 modelos TI y 7 plataformas de Blandskron Lab; vistas `/servicios/`, `/servicios/<slug>/` y `/tecnologia-propia/`.
+- `apps/casos/`: modelo `Caso` con restricción `publicado ⇒ autorizado_por_cliente`, admin y vistas `/casos/` y `/casos/<slug>/` (`404` y sección oculta en portada mientras haya `< 2` casos publicados).
+- `apps/contacto/`: modelo `Lead` con admin y exportación CSV UTF-8 con BOM sanitizada, `ContactoForm` con anti-spam ([`services.py`](apps/contacto/services.py)), vistas PRG `/contacto/` y `/contacto/gracias/`, correos SMTP tolerantes a fallos ([`emails.py`](apps/contacto/emails.py)) y comando `purgar_leads` (retención 24 meses).
+- `templates/`, `static/`, `tests/e2e/` y `docs/`: plantillas HTML semánticas, CSS por capas ([`static/css/tokens.css`](static/css/tokens.css), [`static/css/base.css`](static/css/base.css), [`static/css/components.css`](static/css/components.css), [`static/css/pages.css`](static/css/pages.css)), fuentes WOFF2 autohospedadas ([`static/fonts/README.md`](static/fonts/README.md)), sprite SVG ([`static/icons/sprite.svg`](static/icons/sprite.svg)), activos de marca (incluida `static/brand/social.png`), suite Playwright + axe-core, auditoría [`docs/accesibilidad.md`](docs/accesibilidad.md) y checklist [`docs/despliegue.md`](docs/despliegue.md).
 
 ## Requisitos y entorno local (Windows 11 / Linux / macOS)
 
@@ -24,7 +24,7 @@ Aplicación web comercial de **BLANDSKRON SpA** (`blandskron.cl`), construida co
 
    *(En Windows 11 usa siempre `.\.venv\Scripts\python.exe -m <módulo>` en lugar de `pip.exe`, `pytest.exe` o `ruff.exe` directos para evitar bloqueos de Control inteligente de aplicaciones).*
 
-2. Copiar [`example.env`](example.env) a `.env` y ajustar valores locales (para desarrollo local activa `DJANGO_DEBUG=true`):
+2. Copiar [`example.env`](example.env) a `.env` y activar el bloque de desarrollo local (`DJANGO_DEBUG=true` y `DJANGO_SECURE_SSL_REDIRECT=false`):
 
    ```powershell
    Copy-Item example.env .env
@@ -37,7 +37,7 @@ Aplicación web comercial de **BLANDSKRON SpA** (`blandskron.cl`), construida co
    .\.venv\Scripts\python.exe manage.py runserver
    ```
 
-   Con `DJANGO_DEBUG=true`, la guía visual de referencia está disponible en `http://127.0.0.1:8000/_cota/` y el formulario en `http://127.0.0.1:8000/contacto/`. Para ver los correos en la terminal sin SMTP real, define `EMAIL_BACKEND=django.core.mail.backends.console.EmailBackend` en `.env`.
+   Con `DJANGO_DEBUG=true`, la guía visual está en `http://127.0.0.1:8000/_cota/`. Para ver los correos en la terminal sin SMTP real, descomenta `EMAIL_BACKEND=django.core.mail.backends.console.EmailBackend` en `.env`.
 
 ## Variables de entorno principales
 
@@ -65,8 +65,6 @@ Definidas en [`example.env`](example.env) y validadas en [`config/settings.py`](
 
 Ejecutar desde `web/`:
 
-Sin `.env`, los comandos de gestión exigen `DJANGO_SECRET_KEY` y `DJANGO_ALLOWED_HOSTS`; para `makemigrations`, `collectstatic` o `runserver` locales basta `DJANGO_DEBUG=true`. `check --deploy` debe correr con valores de producción de ejemplo (única advertencia permitida: `security.W021`).
-
 ```powershell
 $py = ".\.venv\Scripts\python.exe"
 & $py -m ruff check .
@@ -74,13 +72,10 @@ $py = ".\.venv\Scripts\python.exe"
 & $py manage.py check --deploy
 & $py manage.py makemigrations --check --dry-run
 & $py manage.py collectstatic --noinput
-& $py manage.py test
-& $py -m pytest
+& $py -m pytest apps
 & $py -m pytest tests/e2e
 ```
 
 ## Despliegue
 
-- **cPanel / Phusion Passenger:** usar [`passenger_wsgi.py`](passenger_wsgi.py) apuntando a `config.wsgi:application`, configurar variables de entorno fuera del `document root`, y ejecutar `migrate` y `collectstatic --noinput`.
-- **Retención de datos (`D-09`):** programar `python manage.py purgar_leads` (por ejemplo, un cron mensual en cPanel); anonimiza los leads `descartado` sin cambios en 24 meses (`--meses` para otro plazo).
-- **Docker:** desde la raíz del repositorio ([`../Dockerfile`](../Dockerfile) y [`../docker-compose.yml`](../docker-compose.yml)), crear `web/.env` y ejecutar `docker compose up --build` (expone `127.0.0.1:8000`).
+Consulta la guía completa paso a paso para **Docker** y **cPanel / Phusion Passenger** (incluyendo `passenger_wsgi.py`, `migrate`, `collectstatic`, `createsuperuser`, cron mensual de `purgar_leads` y verificación postlanzamiento) en [`docs/despliegue.md`](docs/despliegue.md).

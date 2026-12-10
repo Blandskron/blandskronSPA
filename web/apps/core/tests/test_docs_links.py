@@ -24,12 +24,19 @@ class DocumentacionYEnlacesMarkdownTests(SimpleTestCase):
                 f"Enlace Markdown roto en {md_path.name}: '{raw_target}' -> {resolved}",
             )
 
-    def test_enlaces_de_agents_md_y_web_readme_resuelven(self):
+    def test_enlaces_de_toda_la_documentacion_resuelven(self) -> None:
         repo_root = settings.BASE_DIR.parent
-        self._assert_markdown_links_resolve(repo_root / "AGENTS.md")
-        self._assert_markdown_links_resolve(settings.BASE_DIR / "README.md")
+        docs = (
+            repo_root / "README.md",
+            repo_root / "AGENTS.md",
+            settings.BASE_DIR / "README.md",
+            settings.BASE_DIR / "docs" / "accesibilidad.md",
+            settings.BASE_DIR / "docs" / "despliegue.md",
+        )
+        for doc in docs:
+            self._assert_markdown_links_resolve(doc)
 
-    def test_skill_sistema_visual_v2_bajo_120_lineas_y_enlaces_validos(self):
+    def test_skill_sistema_visual_v2_bajo_120_lineas_y_enlaces_validos(self) -> None:
         repo_root = settings.BASE_DIR.parent
         skill_path = repo_root / ".agents" / "skills" / "blandskron-cl-v2" / "SKILL.md"
         self._assert_markdown_links_resolve(skill_path)
