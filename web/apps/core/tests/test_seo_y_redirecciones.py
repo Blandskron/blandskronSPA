@@ -90,8 +90,13 @@ class SeoYArchivosTecnicosTests(TestCase):
         self.assertEqual(resp.status_code, 200)
         texto = resp.content.decode("utf-8")
         self.assertIn("Sitemap:", texto)
-        self.assertIn(f"Disallow: /{settings.DJANGO_ADMIN_PATH}/", texto)
+        self.assertNotIn(settings.DJANGO_ADMIN_PATH, texto)
         self.assertIn("Disallow: /contacto/gracias/", texto)
+
+        admin_resp = self.client.get(reverse("admin:login"))
+        self.assertEqual(admin_resp.get("X-Robots-Tag"), "noindex, nofollow")
+        inicio_resp = self.client.get(reverse("core:inicio"))
+        self.assertIsNone(inicio_resp.get("X-Robots-Tag"))
 
         with override_settings(SITE_NOINDEX=True):
             resp_ni = self.client.get(reverse("core:robots"))

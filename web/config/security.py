@@ -52,4 +52,7 @@ class SecurityHeadersMiddleware:
         response.setdefault("Content-Security-Policy", policy)
         response.setdefault("Permissions-Policy", PERMISSIONS_POLICY)
         response.setdefault("Cross-Origin-Opener-Policy", "same-origin")
+        admin_prefix = f"/{settings.DJANGO_ADMIN_PATH}"
+        if request.path == admin_prefix or request.path.startswith(f"{admin_prefix}/"):
+            response.setdefault("X-Robots-Tag", "noindex, nofollow")
         return response

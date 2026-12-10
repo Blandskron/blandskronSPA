@@ -363,11 +363,7 @@ def robots_txt(request: HttpRequest) -> HttpResponse:
         cuerpo = "User-agent: *\nDisallow: /\n"
     else:
         cuerpo = (
-            "User-agent: *\n"
-            f"Disallow: /{settings.DJANGO_ADMIN_PATH}/\n"
-            "Disallow: /contacto/gracias/\n"
-            "Disallow: /_cota/\n"
-            f"Sitemap: {base}/sitemap.xml\n"
+            f"User-agent: *\nDisallow: /contacto/gracias/\nDisallow: /_cota/\nSitemap: {base}/sitemap.xml\n"
         )
     return HttpResponse(cuerpo, content_type="text/plain; charset=utf-8")
 
