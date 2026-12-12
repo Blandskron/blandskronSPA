@@ -132,3 +132,21 @@ def test_flujo_formulario_contacto_invalido_y_valido(live_server, page: Page) ->
     page.wait_for_url("**/contacto/gracias/")
     expect(page.locator("h1")).to_contain_text("Recibimos tu solicitud.")
     assert Lead.objects.filter(correo="camila.rojas@empresa.cl").count() == 1
+
+
+@pytest.mark.django_db(transaction=True)
+def test_contrato_corporativo(live_server, page: Page) -> None:
+    page.goto(live_server.url)
+    expect(page.locator(".footer h2")).to_have_count(4)
+    page.keyboard.press("Tab")
+    expect(page.locator(".skip")).to_be_focused()
+    for tema in TEMAS:
+        _aplicar_tema(page, tema)
+        boton = page.locator(".hero .btn").first
+        expect(boton).to_have_css("border-radius", "8px")
+        expect(boton).to_have_css("min-height", "52px")
+        for marca in page.locator(".sep-mark").all():
+            expect(marca).to_have_attribute("aria-hidden", "true")
+            expect(marca).to_have_css("width", "17px")
+            expect(marca).to_have_css("height", "31px")
+        expect(page.locator(".sep-mark").first).to_be_attached()

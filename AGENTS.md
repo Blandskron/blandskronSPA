@@ -29,7 +29,7 @@ Guía operativa **Agent-First** para trabajar en el sitio comercial de **BLANDSK
 ## Reglas firmes
 
 1. **Secretos:** nunca leas, imprimas ni commitees `.env`, `*.sqlite3` ni credenciales. Usa [`web/example.env`](web/example.env) solo como inventario con placeholders.
-2. **Producción:** nunca despliegues ni modifiques cPanel, DNS o servidores productivos sin autorización explícita.
+2. **Producción:** espera una solicitud explícita del usuario para desplegar o modificar cPanel, DNS o servidores productivos. Después, describe el cambio y pide confirmación. Actúa solo cuando el usuario la confirme. Una autorización de push a main no autoriza cambios en producción.
 3. **CSP estricta (`'self'`):** cero `style="..."` en línea, cero manejadores `on*="..."` en plantillas y cero CDN externos (fuentes, scripts o analítica).
 4. **Tokens puros:** ningún color hexadecimal `#...` fuera de [`web/static/css/tokens.css`](web/static/css/tokens.css). Capas obligatorias: `@layer tokens, base, components, pages;`.
 5. **Contenido verificable:** nunca publicar métricas inventadas ni marcadores `[...]`/`PENDIENTE`. La sección Casos se muestra solo con `≥ 2` casos reales publicados y autorizados.
@@ -65,3 +65,9 @@ Todo cambio de código o interfaz debe pasar antes de commitear:
 3. `manage.py makemigrations --check --dry-run` sin migraciones pendientes.
 4. `pytest apps` (rutas, modelos, seguridad, CSP, tokens, consistencia y enlaces Markdown) y `pytest tests/e2e` (Playwright + axe-core en 5 anchos × 2 temas, 0 violaciones *serious*/*critical*) en verde.
 5. `manage.py collectstatic --noinput` exitoso si se modificaron archivos estáticos (`web/staticfiles/` fuera de git).
+
+## KronDesignSystem · contrato de integración
+
+La referencia oficial para fundamentos compartidos es [KronDesignSystem](https://github.com/Blandskron/KronDesignSystem). Consulta el [roadmap y procedimiento](web/docs/kron.md) antes de actualizar el paquete. Desde la raíz ejecuta `npm ci --ignore-scripts`, `npm run build` y `npm test`. Versiona el lock y el bloque generado de tokens.css juntos. Producción consume los estáticos ya preparados.
+
+Prima el Manual v1.0. Conserva morado corporativo y profundo, Manrope, Inter, IBM Plex Mono, temas, logo y separador B. Protege _separador.html, su SVG 17×31, gradientes, posición y semántica decorativa. No actives la raíz global de la alfa ni sustituyas controles sin demostrar equivalencia visual, de teclado y de estados. Compara ambas matrices antes de aceptar una actualización.

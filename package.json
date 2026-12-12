@@ -1,0 +1,11 @@
+{
+  "name": "blandskron-cl",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/kron.mjs",
+    "test": "node scripts/kron.mjs --check"
+  },
+  "devDependencies": {
+    "@blandskron/design-system": "0.1.0-alpha.1"
+  }
+}

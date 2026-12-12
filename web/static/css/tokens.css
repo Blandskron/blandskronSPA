@@ -54,6 +54,26 @@
   }
 
   :root {
+    /* KDS inicio · generado con npm run build */
+    --kron-space-1: 0.25rem;
+    --kron-space-2: 0.5rem;
+    --kron-space-3: 0.75rem;
+    --kron-space-4: 1rem;
+    --kron-space-6: 1.5rem;
+    --kron-space-8: 2rem;
+    --kron-default: 2.75rem;
+    --kron-comfortable: 3.25rem;
+    --kron-radius: 8px;
+    --kron-button-radius: 8px;
+    --kron-border: 1px;
+    --kron-body: 1rem;
+    /* KDS fin */
+
+    --control: var(--kron-default);
+    --control-lg: var(--kron-comfortable);
+    --stroke: var(--kron-border);
+    --button-radius: var(--kron-button-radius);
+
     /* §2.1 Primitivos de color · Manual de marca Blandskron v1.0 */
     --brand-purple: #4A148C;
     --brand-deep: #2E0B59;
@@ -100,7 +120,7 @@
     --t-meta: 0.90625rem;
     --t-ui: 0.9375rem;
     --t-card: 0.96875rem;
-    --t-btn: 1rem;
+    --t-btn: var(--kron-body);
     --t-base: 1.0625rem;
     --t-lead: clamp(1.125rem, 1.4vw, 1.3125rem);
     --t-h4: 1.1875rem;
@@ -110,23 +130,23 @@
 
     /* §4 Espacio, contenedor, radios y movimiento */
     --max: 80rem;
-    --pad: clamp(1rem, 5vw, 4.5rem);
+    --pad: clamp(var(--e-4), 5vw, 4.5rem);
     --sec: clamp(5.5rem, 11vw, 9.375rem);
     --scroll-offset: 5.625rem;
 
     --e-0: 0;
-    --e-1: 0.25rem;
-    --e-2: 0.5rem;
-    --e-3: 0.75rem;
-    --e-4: 1rem;
-    --e-5: 1.5rem;
-    --e-6: 2rem;
+    --e-1: var(--kron-space-1);
+    --e-2: var(--kron-space-2);
+    --e-3: var(--kron-space-3);
+    --e-4: var(--kron-space-4);
+    --e-5: var(--kron-space-6);
+    --e-6: var(--kron-space-8);
     --e-7: 3rem;
     --e-8: 4rem;
     --e-9: 6rem;
 
     --r-xs: 2px;
-    --r-sm: 8px;
+    --r-sm: var(--kron-radius);
     --r: 10px;
     --r-md: 12px;
     --r-lg: 16px;

@@ -17,6 +17,8 @@ Partir desde [`web/example.env`](../example.env) y confirmar:
 
 ## 2. Prueba local en Docker (antes de cPanel)
 
+Antes de construir, verifica desde la raíz los [tokens de KronDesignSystem](kron.md) con `npm ci --ignore-scripts` y `npm test`. Si actualizaste el paquete, ejecuta primero `npm run build` tras instalarlo y revisa el cambio en tokens.css. Docker y Passenger usan el CSS generado y versionado. No necesitan Node en ejecución.
+
 Para pruebas locales parte desde [`web/example.local.env`](../example.local.env) (nunca subas ese archivo a cPanel; en producción usa exclusivamente [`web/example.env`](../example.env)), luego ejecuta desde la raíz del repo:
 
 ```powershell

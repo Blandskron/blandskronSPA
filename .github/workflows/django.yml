@@ -27,6 +27,10 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Verificar adaptación de KronDesignSystem
+        working-directory: .
+        run: npm ci --ignore-scripts && npm test
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"

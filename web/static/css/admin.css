@@ -154,7 +154,7 @@ html[data-theme="dark"] {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--violet-300);
-  border-left: 1px solid var(--violet-400);
+  border-left: var(--stroke) solid var(--violet-400);
   padding-left: var(--e-3);
 }
 
@@ -193,7 +193,7 @@ html[data-theme="dark"] {
 
 .login .submit-row input[type="submit"] {
   width: 100%;
-  padding: 0.65rem 1rem;
+  padding: 0.65rem var(--e-4);
   border-radius: var(--r-sm);
   font-weight: 600;
   cursor: pointer;

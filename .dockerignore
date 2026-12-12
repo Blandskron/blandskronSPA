@@ -12,3 +12,6 @@
 web/staticfiles/
 playwright-report/
 test-results/
+
+node_modules/
+web/.cache/
