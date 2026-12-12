@@ -3,6 +3,7 @@
 import smtplib
 from unittest import mock
 
+from django.conf import settings
 from django.core import mail
 from django.core.cache import cache
 from django.test import TestCase, override_settings
@@ -34,16 +35,24 @@ class CorreosContactoTests(TestCase):
         self.assertEqual(len(mail.outbox), 2)
         notificacion, acuse = mail.outbox
 
-        self.assertEqual(acuse.subject, "[BLANDSKRON] Recibimos tu solicitud")
+        self.assertEqual(acuse.subject, "[BLANDSKRON] Recibimos tu solicitud | Coordinemos una reunión")
         self.assertEqual(acuse.to, ["ana@empresa.cl"])
         self.assertEqual(acuse.reply_to, ["equipo@blandskron.test"])
         self.assertIn("Hola Ana Pérez", acuse.body)
         self.assertIn("RAG", acuse.body)
-        self.assertIn("asistente RAG sobre nuestros manuales", acuse.body)
+        self.assertIn(lead.mensaje, notificacion.body)
         html, mime = acuse.alternatives[0]
         self.assertEqual(mime, "text/html")
         self.assertIn("<strong>RAG</strong>", html)
         self.assertNotIn("style=", html)
+        for parte in (acuse.body, html):
+            self.assertNotIn("Copia de tu mensaje", parte)
+            self.assertNotIn(lead.mensaje, parte)
+            self.assertIn("+56 9 5646 0650", parte)
+            self.assertIn("https://www.linkedin.com/company/blandskron/", parte)
+            self.assertIn(settings.CONTACT_EMAIL_PUBLIC, parte)
+        self.assertIn('href="tel:+56956460650"', html)
+        self.assertIn('href="https://blandskron.cl/privacidad/"', html)
 
         self.assertEqual(notificacion.to, ["equipo@blandskron.test"])
         self.assertEqual(notificacion.reply_to, ["ana@empresa.cl"])
@@ -53,12 +62,38 @@ class CorreosContactoTests(TestCase):
         ruta_admin = reverse("admin:contacto_lead_change", args=[lead.pk])
         self.assertIn(f"https://blandskron.cl{ruta_admin}", notificacion.body)
 
-    def test_html_del_acuse_escapa_contenido_del_usuario(self):
-        self._enviar_formulario(mensaje="<script>alert('x')</script> necesitamos ayuda")
+    @override_settings(
+        CONTACT_NOTIFY_EMAIL="noreply@blandskron.test",
+        CONTACT_EMAIL_PUBLIC="comercial@blandskron.test",
+    )
+    def test_respuesta_al_correo_publico_si_el_destino_interno_es_el_remitente(self):
+        self._enviar_formulario()
+        notificacion, acuse = mail.outbox
+        self.assertEqual(notificacion.to, ["noreply@blandskron.test"])
+        self.assertEqual(acuse.reply_to, ["comercial@blandskron.test"])
+
+    def test_imagenes_del_acuse_estan_integradas_en_la_alternativa_html(self):
+        self._enviar_formulario()
+        mensaje = mail.outbox[1].message()
+        self.assertEqual(mensaje.get_content_type(), "multipart/alternative")
+        texto, relacionado = mensaje.iter_parts()
+        self.assertEqual(texto.get_content_type(), "text/plain")
+        self.assertEqual(relacionado.get_content_type(), "multipart/related")
+        html, logo, separador = relacionado.iter_parts()
+        self.assertEqual(html.get_content_type(), "text/html")
+        for imagen in (logo, separador):
+            self.assertEqual(imagen.get_content_type(), "image/png")
+            self.assertEqual(imagen.get_content_disposition(), "inline")
+            self.assertTrue(imagen.get_payload(decode=True).startswith(b"\x89PNG"))
+            self.assertIn("cid:" + imagen["Content-ID"].strip("<>"), html.get_content())
+
+    def test_html_del_acuse_escapa_nombre_y_excluye_el_mensaje(self):
+        self._enviar_formulario(nombre="Ana & Juan", mensaje="<script>alert('x')</script> necesitamos ayuda")
         acuse = mail.outbox[1]
         html = acuse.alternatives[0][0]
         self.assertNotIn("<script>", html)
-        self.assertIn("&lt;script&gt;", html)
+        self.assertNotIn("&lt;script&gt;", html)
+        self.assertIn("Ana &amp; Juan", html)
 
     def test_fallo_smtp_conserva_lead_registra_excepcion_y_avisa(self):
         with (

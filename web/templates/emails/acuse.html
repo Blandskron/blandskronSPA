@@ -1,12 +1,75 @@
 <!doctype html>
 <html lang="es-CL">
-<head><meta charset="utf-8"><title>Recibimos tu solicitud</title></head>
-<body>
-  <p>Hola {{ lead.nombre }}:</p>
-  <p>Gracias por escribir a {{ razon_social }}. Recibimos tu solicitud sobre <strong>{{ interes_legible }}</strong> y nuestro equipo te contactará para coordinar una primera reunión de 30 minutos.</p>
-  <p><strong>Copia de tu mensaje:</strong></p>
-  <blockquote>{{ lead.mensaje|linebreaksbr }}</blockquote>
-  <p>Si necesitas agregar información, responde este correo o escríbenos a <a href="mailto:{{ correo_publico }}">{{ correo_publico }}</a>.</p>
-  <p>— {{ razon_social }}<br><a href="{{ sitio_url }}">{{ sitio_url }}</a></p>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recibimos tu solicitud | {{ razon_social }}</title>
+  <style>
+    body { margin: 0; padding: 0; }
+    body, td { font-family: Inter, Arial, sans-serif; color: {{ color.brand_black }}; }
+    table { border-spacing: 0; }
+    img { display: block; border: 0; }
+    a { color: {{ color.brand_purple }}; }
+    .outer { padding: 32px 12px; }
+    .card { width: 100%; max-width: 608px; border-radius: 16px; overflow: hidden; }
+    .head { padding: 27px 8%; }
+    .content { padding: 38px 8% 30px; font-size: 16px; line-height: 1.6; overflow-wrap: anywhere; }
+    .label { font: bold 12px/18px 'IBM Plex Mono', monospace; letter-spacing: 1.4px; color: {{ color.brand_purple }}; }
+    h1 { margin: 10px 0 24px; color: {{ color.brand_deep }}; font: bold 32px/1.15 Manrope, Arial, sans-serif; letter-spacing: -0.8px; }
+    p { margin: 0 0 16px; }
+    .next { padding: 20px 22px; border-radius: 10px; font-size: 15px; line-height: 1.55; }
+    .next strong { color: {{ color.brand_purple }}; }
+    .sep { width: 100%; height: auto; margin: 24px auto; }
+    .action { border-radius: 8px; }
+    .action a { display: block; padding: 14px 22px; color: white; font-weight: bold; text-decoration: none; }
+    .signature { margin: 24px 0 0; }
+    .foot { padding: 24px 8%; border-top: 1px solid {{ color.neutral_200 }}; font-size: 14px; line-height: 1.8; color: {{ color.neutral_600 }}; overflow-wrap: anywhere; }
+    .foot strong { color: {{ color.brand_deep }}; }
+    .links { margin: 10px 0 0; }
+    @media screen and (max-width: 480px) {
+      .outer { padding: 0; }
+      .card { border-radius: 0; }
+      .head, .content, .foot { padding: 24px 6%; }
+      h1 { font-size: 27px; }
+      .next { padding: 16px; }
+    }
+  </style>
+</head>
+<body bgcolor="{{ color.neutral_50 }}">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr><td class="outer" align="center">
+      <table role="presentation" class="card" width="608" cellpadding="0" cellspacing="0" border="0" bgcolor="{{ color.brand_white }}">
+        <tr><td class="head" align="left" bgcolor="{{ color.brand_purple }}">
+          <a href="{{ sitio_url }}"><img src="cid:{{ cid.logo }}" width="180" alt="BLANDSKRON"></a>
+        </td></tr>
+        <tr><td class="content" align="left">
+          <div class="label">SOLICITUD RECIBIDA</div>
+          <h1>Gracias por contactarnos</h1>
+          <p>Hola {{ nombre }},</p>
+          <p>Recibimos tu consulta sobre <strong>{{ interes_legible }}</strong>. Nuestro equipo revisará tu solicitud y te escribirá para coordinar una primera reunión de 30 minutos.</p>
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+            <tr><td class="next" bgcolor="{{ color.purple_tint_light }}">
+              <strong>¿Qué te gustaría lograr?</strong><br>
+              En la reunión conversaremos sobre el desafío de tu equipo, el resultado que buscas y los próximos pasos para tu proyecto.
+            </td></tr>
+          </table>
+          <img class="sep" src="cid:{{ cid.separador }}" alt="" width="512">
+          <p>Si ya tienes un horario en mente, responde a este correo con tu disponibilidad. También puedes llamarnos al <a href="tel:{{ telefono }}">{{ telefono_legible }}</a>.</p>
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+            <tr><td class="action" align="center" bgcolor="{{ color.brand_purple }}">
+              <a href="mailto:{{ correo_publico }}?subject=Disponibilidad%20para%20una%20reuni%C3%B3n">Proponer un horario</a>
+            </td></tr>
+          </table>
+          <p class="signature">Hasta pronto,<br><strong>Equipo de BLANDSKRON</strong></p>
+        </td></tr>
+        <tr><td class="foot" align="left" bgcolor="{{ color.neutral_100 }}">
+          <strong>{{ razon_social }}</strong> · Santiago, Chile<br>
+          <a href="mailto:{{ correo_publico }}">{{ correo_publico }}</a><br>
+          <a href="tel:{{ telefono }}">{{ telefono_legible }}</a>
+          <p class="links"><a href="{{ sitio_url }}">blandskron.cl</a> &nbsp;·&nbsp; <a href="{{ linkedin }}">LinkedIn</a> &nbsp;·&nbsp; <a href="{{ sitio_url }}/privacidad/">Privacidad</a></p>
+        </td></tr>
+      </table>
+    </td></tr>
+  </table>
 </body>
 </html>

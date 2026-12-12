@@ -5,7 +5,12 @@ y nunca se propaga a la vista, porque el `Lead` ya quedó guardado antes del env
 """
 
 import logging
+import re
 from dataclasses import dataclass
+from email import policy
+from email.utils import make_msgid, parseaddr
+from functools import cache
+from pathlib import Path
 
 from django.conf import settings
 from django.core.mail import EmailMultiAlternatives, get_connection
@@ -15,10 +20,45 @@ from django.urls import reverse
 from django.utils import timezone
 
 from apps.contacto.models import Lead
+from config.context_processors import formatear_whatsapp_legible
 
 logger = logging.getLogger(__name__)
 
 RAZON_SOCIAL = "BLANDSKRON SpA"
+TELEFONO_COMERCIAL = "+56956460650"
+LINKEDIN_EMPRESA = "https://www.linkedin.com/company/blandskron/"
+
+
+@cache
+def _colores_correo() -> dict[str, str]:
+    """Resolver los primitivos de marca sin depender de CSS externo en el buzón."""
+    try:
+        css = (settings.BASE_DIR / "static/css/tokens.css").read_text(encoding="utf-8")
+    except OSError:
+        logger.exception("No se pudo cargar la paleta del acuse comercial")
+        return {}
+    return {
+        nombre.replace("-", "_"): valor
+        for nombre, valor in re.findall(r"--([a-z0-9-]+):\s*(#[a-fA-F0-9]{6});", css)
+    }
+
+
+class AcuseComercial(EmailMultiAlternatives):
+    """Agrupa las imágenes con el HTML y mantiene el texto plano independiente."""
+
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        self.imagenes = {nombre: make_msgid(domain="blandskron.cl")[1:-1] for nombre in ("logo", "separador")}
+
+    def message(self, *, policy=policy.default):
+        mensaje = super().message(policy=policy)
+        html = mensaje.get_body(preferencelist=("html",))
+        for nombre, cid in self.imagenes.items():
+            png = Path(__file__).parent / "assets" / f"{nombre}.png"
+            html.add_related(
+                png.read_bytes(), maintype="image", subtype="png", cid=f"<{cid}>", disposition="inline"
+            )
+        return mensaje
 
 
 @dataclass(frozen=True)
@@ -58,16 +98,31 @@ def construir_acuse(
     *,
     connection: BaseEmailBackend | None = None,
 ) -> EmailMultiAlternatives:
-    contexto = _contexto(lead)
-    correo = EmailMultiAlternatives(
-        subject=f"{settings.EMAIL_SUBJECT_PREFIX}Recibimos tu solicitud",
+    respuesta = settings.CONTACT_NOTIFY_EMAIL
+    if parseaddr(respuesta)[1].casefold() == parseaddr(settings.DEFAULT_FROM_EMAIL)[1].casefold():
+        respuesta = settings.CONTACT_EMAIL_PUBLIC
+    contexto = {
+        "nombre": lead.nombre,
+        "interes_legible": lead.get_necesidad_display(),
+        "razon_social": RAZON_SOCIAL,
+        "sitio_url": settings.SITE_URL,
+        "correo_publico": settings.CONTACT_EMAIL_PUBLIC,
+        "telefono": TELEFONO_COMERCIAL,
+        "telefono_legible": formatear_whatsapp_legible(TELEFONO_COMERCIAL),
+        "linkedin": LINKEDIN_EMPRESA,
+        "color": _colores_correo(),
+    }
+    correo = AcuseComercial(
+        subject=f"{settings.EMAIL_SUBJECT_PREFIX}Recibimos tu solicitud | Coordinemos una reunión",
         body=render_to_string("emails/acuse.txt", contexto),
         from_email=settings.DEFAULT_FROM_EMAIL,
         to=[lead.correo],
-        reply_to=[settings.CONTACT_NOTIFY_EMAIL],
+        reply_to=[respuesta],
         connection=connection,
     )
-    correo.attach_alternative(render_to_string("emails/acuse.html", contexto), "text/html")
+    correo.attach_alternative(
+        render_to_string("emails/acuse.html", contexto | {"cid": correo.imagenes}), "text/html"
+    )
     return correo
 
 
