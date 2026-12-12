@@ -61,7 +61,7 @@ $py = ".\.venv\Scripts\python.exe"
 Todo cambio de código o interfaz debe pasar antes de commitear:
 
 1. `ruff check .` y `ruff format --check .` sin errores.
-2. `manage.py check --deploy` sin errores (única advertencia aceptada: `security.W021` por `SECURE_HSTS_PRELOAD=False`).
+2. `manage.py check --deploy` sin errores, con variables de producción como las de [CI](.github/workflows/django.yml) (única advertencia aceptada: `security.W021` por `SECURE_HSTS_PRELOAD=False`). Con un `.env` de desarrollo aparecen además avisos de HTTPS, cookies y `DEBUG`.
 3. `manage.py makemigrations --check --dry-run` sin migraciones pendientes.
 4. `pytest apps` (rutas, modelos, seguridad, CSP, tokens, consistencia y enlaces Markdown) y `pytest tests/e2e` (Playwright + axe-core en 5 anchos × 2 temas, 0 violaciones *serious*/*critical*) en verde.
 5. `manage.py collectstatic --noinput` exitoso si se modificaron archivos estáticos (`web/staticfiles/` fuera de git).

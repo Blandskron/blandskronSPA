@@ -50,10 +50,15 @@ python /ruta/al/repo/web/manage.py purgar_leads
 
 ## 4. Verificación postlanzamiento
 
-- [ ] `https://blandskron.cl/` responde `200` con CSP estricta y sin errores de consola.
-- [ ] `https://www.blandskron.cl/` redirige `301` → `https://blandskron.cl/`.
-- [ ] `/index.html`, `/privacidad/index.html` y `/terminos/index.html` redirigen `301`.
-- [ ] `/sitemap.xml`, `/robots.txt`, `/llms.txt`, `/humans.txt` y `/.well-known/security.txt` responden `200`.
-- [ ] `/_cota/` responde `404` con `DJANGO_DEBUG=false`.
-- [ ] Envío de prueba en `/contacto/` crea `Lead` en `/panel-bsk/` y entrega acuse + notificación por SMTP.
+Estado comprobado con peticiones HTTP el 12 de diciembre de 2026. Repite la lista completa en cada despliegue.
+
+- [x] `https://blandskron.cl/` responde `200` con CSP estricta.
+- [x] La portada no muestra errores en la consola del navegador.
+- [ ] `http://blandskron.cl/` redirige a HTTPS y las respuestas HTTPS incluyen `Strict-Transport-Security`. El 12 de diciembre HTTP respondía `200` y faltaba la cabecera. Revisa `DJANGO_SECURE_SSL_REDIRECT=true` en cPanel. HSTS también abarca los subdominios, así que confirma antes que todos funcionen con HTTPS.
+- [x] `https://www.blandskron.cl/` redirige `301` → `https://blandskron.cl/`.
+- [x] `/index.html`, `/privacidad/index.html` y `/terminos/index.html` redirigen `301`.
+- [x] `/sitemap.xml`, `/robots.txt`, `/llms.txt`, `/humans.txt` y `/.well-known/security.txt` responden `200`.
+- [x] `/_cota/` responde `404` con `DJANGO_DEBUG=false`.
+- [ ] Envío de prueba en `/contacto/` crea `Lead` en `/panel-bsk/` y entrega acuse + notificación por SMTP. Revisa el acuse en Gmail y Outlook.
+- [ ] El cron mensual de `purgar_leads` está programado. La política de privacidad compromete esta anonimización.
 - [ ] Enviar `https://blandskron.cl/sitemap.xml` en Google Search Console.
