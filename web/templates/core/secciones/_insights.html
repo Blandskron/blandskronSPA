@@ -1,4 +1,4 @@
-{% load static core_links %}<section class="sec sec--no-top" id="insights" aria-labelledby="ins-title">
+{% load static %}<section class="sec sec--no-top" id="insights" aria-labelledby="ins-title">
   <div class="wrap">
     <div class="sec-head reveal">
       <div>
@@ -9,7 +9,7 @@
     </div>
     <div class="insights">
       {% for item in insights %}
-      <a class="post reveal" href="{{ item.url }}"{% if item.url|es_externo %} rel="noopener noreferrer"{% endif %}>
+      <a class="post reveal" href="{% static item.ruta_estatica %}" download="{{ item.archivo }}">
         <div class="meta">
           <span>{{ item.tipo }}</span>
           <span>{{ item.tema }}</span>
@@ -18,7 +18,7 @@
         <p>{{ item.texto }}</p>
         <span class="link go">
           {{ item.cta }}
-          <svg aria-hidden="true"><use href="{% static 'icons/sprite.svg' %}#flecha-der"/></svg>
+          <svg aria-hidden="true"><use href="{% static 'icons/sprite.svg' %}#descargar"/></svg>
         </span>
       </a>
       {% endfor %}

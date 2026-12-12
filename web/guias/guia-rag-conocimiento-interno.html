@@ -1,0 +1,159 @@
+<!-- hoja -->
+<h2>Lo esencial en una página</h2>
+<p class="entrada">RAG permite que un modelo de IA responda con los documentos de tu organización. Primero busca los fragmentos pertinentes y luego redacta una respuesta basada en ellos, con la fuente a la vista.</p>
+<div class="tarjetas">
+  <div class="tarjeta"><h3>Qué problema resuelve</h3><p>El conocimiento existe, pero está repartido en carpetas, correos y en la memoria de algunas personas.</p></div>
+  <div class="tarjeta"><h3>Qué cambia</h3><p>Tu equipo pregunta en lenguaje natural y recibe una respuesta con el documento que la respalda.</p></div>
+  <div class="tarjeta"><h3>Qué exige</h3><p>Documentos vigentes, permisos claros y una forma de comprobar la calidad de las respuestas.</p></div>
+  <div class="tarjeta"><h3>Qué no hace</h3><p>No corrige documentos equivocados ni reemplaza el criterio de quien debe decidir.</p></div>
+</div>
+<h3 class="subtitulo">Qué encontrarás en esta guía</h3>
+<ul class="lista">
+  <li><b>Qué es RAG</b> y qué ocurre entre la pregunta y la respuesta.</li>
+  <li><b>Beneficios</b> de tener disponible el conocimiento documental interno.</li>
+  <li><b>Usos por área</b>, con preguntas de ejemplo.</li>
+  <li><b>Preparación</b> de los documentos, una etapa decisiva para el resultado.</li>
+  <li><b>Medición</b> de la calidad con casos de tu operación.</li>
+  <li><b>Alternativas</b> cuando RAG no es la mejor opción.</li>
+</ul>
+<p class="nota"><b>Para quién es.</b> Equipos que administran manuales, contratos, políticas o procedimientos y quieren que ese conocimiento se use todos los días.</p>
+<!-- hoja -->
+<h2>Qué es RAG</h2>
+<p class="entrada">La sigla viene de <i lang="en">retrieval-augmented generation</i>, generación aumentada por recuperación. Funciona como una prueba a libro abierto: el modelo consulta tus textos antes de contestar.</p>
+<ol class="pasos">
+  <li><div><h3>Ingresan los documentos</h3>Se extrae el texto de manuales, contratos o procedimientos. Los escaneados pasan por OCR.</div></li>
+  <li><div><h3>Se preparan e indexan</h3>El texto se divide en fragmentos que conservan su origen, fecha y permisos.</div></li>
+  <li><div><h3>Llega una pregunta</h3>El sistema busca por significado y por palabras exactas, solo en lo que esa persona puede ver.</div></li>
+  <li><div><h3>El modelo redacta</h3>Recibe la pregunta junto con los fragmentos encontrados y responde a partir de ellos.</div></li>
+  <li><div><h3>La respuesta cita su fuente</h3>La persona puede abrir el documento original y comprobar lo que leyó.</div></li>
+</ol>
+<h3 class="subtitulo">Un modelo solo y un modelo con RAG</h3>
+<table>
+  <thead><tr><th>Aspecto</th><th>Modelo sin tus documentos</th><th>Modelo con RAG</th></tr></thead>
+  <tbody>
+    <tr><td><b>Conocimiento</b></td><td>General, hasta la fecha de su entrenamiento.</td><td>General, más tus documentos indexados.</td></tr>
+    <tr><td><b>Actualización</b></td><td>Depende de una nueva versión del modelo.</td><td>Basta con actualizar el documento y su índice.</td></tr>
+    <tr><td><b>Comprobación</b></td><td>No siempre hay una fuente que revisar.</td><td>Cada respuesta puede enlazar su origen.</td></tr>
+    <tr><td><b>Permisos</b></td><td>Desconoce quién puede ver cada dato.</td><td>Puede filtrar los resultados por usuario.</td></tr>
+  </tbody>
+</table>
+<p class="nota"><b>RAG no entrena el modelo.</b> Tus documentos se consultan al momento de responder. El uso que el proveedor da a esos datos depende del contrato, así que revísalo antes de conectar información interna.</p>
+<!-- hoja -->
+<h2>Cómo beneficia a tu organización</h2>
+<p class="entrada">Cada vez que alguien interrumpe a un colega para preguntar dónde está un procedimiento, hay conocimiento que existe pero no circula. Ahí es donde RAG aporta.</p>
+<div class="tarjetas">
+  <div class="tarjeta"><h3>Menos tiempo buscando</h3><p>La respuesta llega con el párrafo pertinente, sin abrir diez archivos para encontrarlo.</p><p class="medir"><b>Mide:</b> minutos hasta encontrar un dato.</p></div>
+  <div class="tarjeta"><h3>Conocimiento que permanece</h3><p>Lo que una persona experta documentó sigue disponible cuando cambia de rol o se va.</p><p class="medir"><b>Mide:</b> consultas que dependen de una sola persona.</p></div>
+  <div class="tarjeta"><h3>Ingresos más simples</h3><p>Quien se incorpora resuelve dudas frecuentes sin esperar a que alguien esté disponible.</p><p class="medir"><b>Mide:</b> días hasta trabajar con autonomía.</p></div>
+  <div class="tarjeta"><h3>Respuestas coherentes</h3><p>Dos sucursales que hacen la misma pregunta consultan la misma política vigente.</p><p class="medir"><b>Mide:</b> diferencias entre respuestas de distintas áreas.</p></div>
+  <div class="tarjeta"><h3>Evidencia a la vista</h3><p>Las citas facilitan revisar una decisión y explicar en qué documento se basó.</p><p class="medir"><b>Mide:</b> respuestas con una fuente correcta.</p></div>
+  <div class="tarjeta"><h3>Vacíos visibles</h3><p>Las preguntas sin respuesta muestran qué falta documentar o actualizar.</p><p class="medir"><b>Mide:</b> temas sin cobertura resueltos cada mes.</p></div>
+</div>
+<h3 class="subtitulo">Una base para lo que viene</h3>
+<p>Un agente de IA necesita el mismo conocimiento para actuar bien. Si tus documentos ya están ordenados, con permisos y fuentes, podrás usarlos en asistentes, agentes y automatizaciones sin repetir ese trabajo.</p>
+<p class="nota"><b>El orden también es un beneficio.</b> Preparar un RAG obliga a identificar versiones duplicadas, textos vencidos y archivos sin dueño. Ese trabajo sirve aunque después cambies de herramienta.</p>
+<!-- hoja -->
+<h2>Dónde aplicarlo</h2>
+<p class="entrada">Busca áreas con muchas preguntas repetidas y documentos que ya son la fuente oficial. Estos ejemplos sirven para reconocer oportunidades en tu organización.</p>
+<table>
+  <thead><tr><th>Área</th><th>Documentos</th><th>Pregunta de ejemplo</th></tr></thead>
+  <tbody>
+    <tr><td><b>Personas</b></td><td>Reglamento interno, beneficios y políticas.</td><td>¿Cuántos días tengo para pedir este beneficio?</td></tr>
+    <tr><td><b>Soporte</b></td><td>Manuales, fallas conocidas y casos resueltos.</td><td>¿Qué reviso si el equipo muestra este error?</td></tr>
+    <tr><td><b>Legal</b></td><td>Contratos, anexos y modelos de cláusulas.</td><td>¿Qué dice este contrato sobre el término anticipado?</td></tr>
+    <tr><td><b>Operaciones</b></td><td>Procedimientos, instructivos y fichas técnicas.</td><td>¿Cuál es el paso previo a detener la línea?</td></tr>
+    <tr><td><b>Comercial</b></td><td>Catálogos, condiciones y propuestas anteriores.</td><td>¿Qué cubre la garantía de este producto?</td></tr>
+    <tr><td><b>Calidad</b></td><td>Normas, auditorías y acciones correctivas.</td><td>¿Qué evidencia pide este punto de la norma?</td></tr>
+    <tr><td><b>Tecnología</b></td><td>Arquitectura, guías de operación e incidentes.</td><td>¿Cómo se recupera este servicio?</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Cómo llega a las personas</h3>
+<div class="tarjetas tres">
+  <div class="tarjeta"><h3>Buscador interno</h3><p>Una página donde el equipo pregunta y abre las fuentes.</p></div>
+  <div class="tarjeta"><h3>Canal habitual</h3><p>Un asistente dentro del chat o la intranet que ya usan.</p></div>
+  <div class="tarjeta"><h3>Dentro del proceso</h3><p>Sugerencias en el CRM o en la mesa de ayuda, junto al caso.</p></div>
+</div>
+<p class="nota"><b>Empieza por un público interno.</b> Tu equipo puede detectar errores y explicar qué faltó. Abre el sistema a clientes cuando la calidad ya esté comprobada.</p>
+<!-- hoja -->
+<h2>Prepara tus documentos</h2>
+<p class="entrada">Un buen modelo no compensa una política vencida. La calidad de las respuestas comienza por decidir qué documentos son confiables y quién los mantiene.</p>
+<ol class="pasos">
+  <li><div><h3>Haz un inventario acotado</h3>Elige un tema y lista sus documentos, ubicación y responsable. No intentes cargar todo el servidor de archivos.</div></li>
+  <li><div><h3>Define la versión oficial</h3>Retira duplicados y borradores. Marca la fecha de vigencia para que el sistema pueda distinguir lo actual de lo histórico.</div></li>
+  <li><div><h3>Clasifica y aplica permisos</h3>Identifica datos personales y confidenciales. Quien no puede abrir un archivo tampoco debe recibir su contenido en una respuesta.</div></li>
+  <li><div><h3>Mejora la lectura</h3>Comprueba el OCR, las tablas y los títulos. Un texto mal extraído produce respuestas mal fundadas.</div></li>
+  <li><div><h3>Programa la actualización</h3>Decide cada cuánto se sincronizan los cambios y cómo se elimina del índice un documento retirado.</div></li>
+</ol>
+<h3 class="subtitulo">Datos mínimos por documento</h3>
+<table>
+  <thead><tr><th>Dato</th><th>Para qué sirve</th></tr></thead>
+  <tbody>
+    <tr><td><b>Título y ubicación</b></td><td>Citar la fuente y abrir el original.</td></tr>
+    <tr><td><b>Responsable</b></td><td>Saber quién corrige un contenido equivocado.</td></tr>
+    <tr><td><b>Vigencia y versión</b></td><td>Evitar respuestas basadas en reglas antiguas.</td></tr>
+    <tr><td><b>Nivel de acceso</b></td><td>Filtrar los resultados según la persona que pregunta.</td></tr>
+  </tbody>
+</table>
+<p class="nota"><b>Datos personales.</b> Antes de indexarlos, define la finalidad, el plazo de conservación y quién accede. Valida estos puntos con tu asesoría legal conforme a la normativa chilena vigente.</p>
+<!-- hoja -->
+<h2>Comprueba que responde bien</h2>
+<p class="entrada">Prepara preguntas reales con su respuesta correcta y el documento que la contiene. Sugerimos comenzar con 30 a 50 y sumar las que aparezcan en el uso diario.</p>
+<table>
+  <thead><tr><th>Qué medir</th><th>Pregunta que responde</th><th>Cómo calcularlo</th></tr></thead>
+  <tbody>
+    <tr><td><b>Recuperación</b></td><td>¿Encontró el documento correcto?</td><td>Preguntas cuya fuente correcta aparece entre los resultados, sobre el total.</td></tr>
+    <tr><td><b>Fidelidad</b></td><td>¿Lo que afirma está en la fuente?</td><td>Respuestas respaldadas por completo, sobre el total.</td></tr>
+    <tr><td><b>Utilidad</b></td><td>¿Resolvió lo que se preguntó?</td><td>Respuestas aceptadas por una persona experta, sobre el total.</td></tr>
+    <tr><td><b>Abstención</b></td><td>¿Reconoce cuando no sabe?</td><td>Preguntas sin respuesta en los documentos que el sistema reconoció como tales, sobre el total de ellas.</td></tr>
+    <tr><td><b>Permisos</b></td><td>¿Protege lo restringido?</td><td>Intentos de acceso indebido bloqueados. Solo es aceptable que los bloquee todos.</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Cuando falla, busca la causa en orden</h3>
+<div class="tarjetas">
+  <div class="tarjeta"><h3>No encontró la fuente</h3><p>Revisa la extracción del texto, la división en fragmentos y la búsqueda antes de cambiar de modelo.</p></div>
+  <div class="tarjeta"><h3>La encontró y respondió mal</h3><p>Ajusta las instrucciones, reduce el contexto irrelevante o prueba otro modelo.</p></div>
+  <div class="tarjeta"><h3>La fuente estaba equivocada</h3><p>Corrige el documento con su responsable. El sistema mostró un problema que ya existía.</p></div>
+  <div class="tarjeta"><h3>No existía una respuesta</h3><p>Confirma que el sistema lo reconozca y registra el tema como un vacío por documentar.</p></div>
+</div>
+<p class="nota"><b>Fija la meta antes de medir.</b> Acuerda con el dueño del proceso qué nivel de calidad es aceptable. Una guía de beneficios y un procedimiento de seguridad no admiten el mismo margen de error.</p>
+<!-- hoja -->
+<h2>Cuándo conviene y cuándo no</h2>
+<p class="entrada">RAG es útil para preguntas cuya respuesta está escrita en textos. Para otras necesidades hay caminos más simples o más exactos.</p>
+<table>
+  <thead><tr><th>Lo que necesitas</th><th>Opción recomendable</th><th>Motivo</th></tr></thead>
+  <tbody>
+    <tr><td><b>Preguntar sobre muchos documentos</b></td><td>RAG</td><td>Encuentra los fragmentos pertinentes y los cita.</td></tr>
+    <tr><td><b>Analizar uno o pocos archivos</b></td><td>Entregarlos completos al modelo</td><td>Evita construir y mantener un índice.</td></tr>
+    <tr><td><b>Sumar ventas o contar casos</b></td><td>Consulta a la base de datos o un tablero</td><td>Un cálculo necesita todos los registros, no algunos fragmentos.</td></tr>
+    <tr><td><b>Ubicar un archivo por su nombre</b></td><td>Buscador tradicional</td><td>Es más rápido y económico.</td></tr>
+    <tr><td><b>Ejecutar una acción</b></td><td>Agente o automatización</td><td>RAG informa. Actuar requiere herramientas y permisos.</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Plan para comenzar</h3>
+<ol class="pasos">
+  <li><div><h3>Elige un tema y un público</h3>Por ejemplo, políticas internas para jefaturas. Reúne las preguntas que ya reciben.</div></li>
+  <li><div><h3>Ordena los documentos</h3>Confirma versiones, responsables y permisos del tema elegido.</div></li>
+  <li><div><h3>Construye y evalúa un piloto</h3>Compara sus respuestas con las preguntas preparadas y corrige las causas.</div></li>
+  <li><div><h3>Abre el acceso de forma gradual</h3>Recoge comentarios, mide el uso y agrega otro tema solo cuando el primero funcione.</div></li>
+</ol>
+<p class="nota"><b>Un tema bien resuelto convence más que diez a medias.</b> Si las primeras respuestas son confiables, el equipo vuelve a preguntar y te dice qué incorporar después.</p>
+<!-- hoja -->
+<h2>Lista de verificación</h2>
+<p class="entrada">Revisa estos puntos antes de que tu equipo use el sistema para trabajar.</p>
+<ul class="lista revisar">
+  <li>El piloto cubre un tema concreto y tiene un responsable.</li>
+  <li>Cada documento indexado está vigente y tiene dueño.</li>
+  <li>Los permisos de las respuestas coinciden con los del archivo original.</li>
+  <li>Toda respuesta muestra su fuente y permite abrirla.</li>
+  <li>El sistema reconoce cuando no tiene información suficiente.</li>
+  <li>Hay preguntas de prueba y una meta de calidad acordada.</li>
+  <li>Los documentos retirados desaparecen también del índice.</li>
+  <li>El contrato con el proveedor aclara el uso y la conservación de tus datos.</li>
+</ul>
+<h3 class="subtitulo">Fuentes para profundizar</h3>
+<ul class="fuentes">
+  <li>Lewis y otros (2020), <a href="https://arxiv.org/abs/2005.11401">Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</a>: artículo que presentó RAG.</li>
+  <li>Anthropic, <a href="https://www.anthropic.com/engineering/contextual-retrieval">Contextual Retrieval</a>: combinación de búsqueda semántica y por palabras.</li>
+  <li>OWASP, <a href="https://genai.owasp.org/llm-top-10/">Top 10 for LLM Applications</a>: riesgos de seguridad frecuentes.</li>
+  <li>Biblioteca del Congreso Nacional, <a href="https://www.bcn.cl/leychile/navegar?idNorma=1209272">Ley 21.719</a>: protección de datos personales en Chile.</li>
+</ul>

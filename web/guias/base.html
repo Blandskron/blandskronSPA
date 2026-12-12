@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es-CL" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <title>{{ guia.titulo }} | BLANDSKRON SpA</title>
+  <link rel="stylesheet" href="../static/css/tokens.css">
+  <link rel="stylesheet" href="guia.css">
+</head>
+<body>
+  <section class="hoja portada">
+    <div class="cuerpo">
+      <img class="logo" src="../static/brand/blandskron-720.webp" alt="Blandskron">
+      <div class="portada-centro">
+        <p class="eyebrow">Guía {{ guia.numero }} · Descarga gratuita</p>
+        <h1>{{ guia.titulo }}</h1>
+        <p class="bajada">{{ guia.bajada }}</p>
+      </div>
+      {% include "components/_separador.html" %}
+      <p class="portada-pie"><span>BLANDSKRON SpA · Santiago, Chile</span><span>Edición diciembre 2026</span></p>
+    </div>
+  </section>
+  {% for hoja in hojas %}
+  <section class="hoja">
+    <p class="cabecera"><span>{{ guia.corto }}</span><span>Guía {{ guia.numero }}</span></p>
+    <div class="cuerpo">
+      {{ hoja|safe }}
+      {% if forloop.last %}
+      <div class="banda">
+        <div>
+          <h2>{{ guia.cierre }}</h2>
+          <p>La primera reunión dura 30 minutos. Revisamos tu caso y te proponemos un paso concreto.</p>
+        </div>
+        <a class="boton" href="https://blandskron.cl/contacto/?necesidad={{ guia.necesidad }}">Agendar una reunión</a>
+      </div>
+      {% endif %}
+    </div>
+    <p class="pie"><a href="https://blandskron.cl/">blandskron.cl</a><span class="folio"></span></p>
+  </section>
+  {% endfor %}
+</body>
+</html>
