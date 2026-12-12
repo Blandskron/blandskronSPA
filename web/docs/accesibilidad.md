@@ -32,6 +32,10 @@
 | 3.3.1 / 3.3.2 / 3.3.3 Errores y etiquetas | A/AA | Cumple | `core_forms.widget_accesible` inyecta `aria-invalid="true"` y `aria-describedby`; `#form-error-summary` con `role="alert"` y foco automático en `form.js`; validación funcional sin JS. |
 | 2.3.3 Animación por interacciones | AAA (buena práctica) | Cumple | `prefers-reduced-motion: reduce` pausa el rotador del hero, el marquee de tecnologías, las transiciones y la aparición `.reveal`. |
 
+## Límites de la evaluación
+
+Esta matriz resume una evaluación propia y no equivale a una certificación WCAG. Faltan pruebas con lectores de pantalla y en Firefox y WebKit. El detalle está en [kron.md](kron.md#resultados-y-límites).
+
 ## Verificación automatizada continua
 
 La suite [`web/tests/e2e/test_e2e_sitio.py`](../tests/e2e/test_e2e_sitio.py) ejecuta **Playwright Chromium** junto a `axe-playwright-python` sobre los 5 anchos (`320`, `390`, `768`, `1024`, `1440` px) × 2 temas (`light`, `dark`), tanto localmente (`python -m pytest tests/e2e`) como en CI ([`.github/workflows/django.yml`](../../.github/workflows/django.yml)).

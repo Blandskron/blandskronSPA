@@ -27,7 +27,7 @@ Capturas del sitio en Docker a 1440 px, en los temas claro y oscuro. Abre cada i
 - **Blandskron Lab (`/tecnologia-propia/`):** catálogo de los 7 proyectos propios y abiertos (**Agnara**, **KronDocs**, **KronFlow**, **KronShield**, **KronForge**, **KronLearn** y **KronPlan**).
 - **Casos de clientes (`/casos/`):** gestionados en el admin de Django con restricción de integridad (`publicado ⇒ autorizado_por_cliente`); la sección y sus rutas permanecen ocultas mientras haya menos de 2 casos publicados y autorizados.
 - **Empresa y páginas legales:** `/empresa/`, `/privacidad/`, `/terminos/`, `/accesibilidad/` y páginas de error `403`, `404`, `500` (autónoma sin BD) y `503`.
-- **Captación comercial (`/contacto/`):** modelo `Lead` con exportación CSV segura en admin, flujo PRG (`/contacto/gracias/`), protecciones anti-spam (CSRF, honeypot, marca temporal firmada ≥ 3 s, límite 5/hora por hash HMAC de IP), correos SMTP tolerantes a fallos, botón de WhatsApp configurable por entorno y comando de retención `purgar_leads` (24 meses).
+- **Captación comercial (`/contacto/`):** modelo `Lead` con exportación CSV segura en admin, flujo PRG (`/contacto/gracias/`), protecciones anti-spam (CSRF, honeypot, marca temporal firmada ≥ 3 s, límite 5/hora por hash HMAC de IP), correos SMTP tolerantes a fallos (acuse con identidad de marca y notificación interna), botón de WhatsApp configurable por entorno y comando de retención `purgar_leads` (24 meses).
 - **Calidad pública y SEO:** datos estructurados JSON-LD (`Organization`, `WebSite`, `Service`, `FAQPage`, `BreadcrumbList`), `/sitemap.xml`, `/robots.txt`, `/llms.txt`, `/humans.txt`, `/.well-known/security.txt`, imagen OG `1200×630` y redirecciones `301` (`www` → canónico y rutas `.html` legadas).
 - **Sistema visual y accesibilidad.** El [adaptador de KronDesignSystem](web/docs/kron.md) conecta 12 tokens con la identidad corporativa en claro y oscuro. Las fuentes Manrope, Inter e IBM Plex Mono se sirven localmente. Playwright y axe-core verifican la portada en cinco anchos y dos temas como parte de la evaluación WCAG 2.2 AA.
 
@@ -46,8 +46,11 @@ Usa `develop` como base para el trabajo diario. Integra los cambios en `main` me
 | [`.agents/skills/blandskron-cl-v2/SKILL.md`](.agents/skills/blandskron-cl-v2/SKILL.md) | Skill compacto del sistema de diseño, tokens CSS, componentes y reglas CSP. |
 | [`web/docs/despliegue.md`](web/docs/despliegue.md) | Checklist paso a paso para Docker, cPanel / Phusion Passenger y verificación postlanzamiento. |
 | [`web/docs/accesibilidad.md`](web/docs/accesibilidad.md) | Matriz de verificación WCAG 2.2 nivel AA. |
+| [`web/docs/kron.md`](web/docs/kron.md) | Integración de KronDesignSystem: decisiones, evidencia, límites y reversión. |
+| [`scripts/`](scripts/kron.mjs) · [`package.json`](package.json) | Adaptador de tokens KronDesignSystem y comparador de capturas. Node solo se usa en desarrollo y CI. |
+| [`docs/capturas/`](docs/capturas/inicio.png) | Imágenes del recorrido visual de este README. |
 | [`Dockerfile`](Dockerfile) · [`docker-compose.yml`](docker-compose.yml) | Empaquetado y ejecución local/servidor con Gunicorn y WhiteNoise. |
-| [`.github/workflows/django.yml`](.github/workflows/django.yml) | CI en GitHub Actions: Ruff, `check --deploy`, migraciones, `collectstatic`, `pytest` y E2E Playwright. |
+| [`.github/workflows/django.yml`](.github/workflows/django.yml) | CI en GitHub Actions: tokens de KronDesignSystem, Ruff, `check --deploy`, migraciones, `collectstatic`, `pytest` y E2E Playwright. |
 
 ---
 
@@ -55,9 +58,8 @@ Usa `develop` como base para el trabajo diario. Integra los cambios en `main` me
 
 ### Con Docker (desde la raíz)
 
-1. Copia [`web/example.env`](web/example.env) a `web/.env` (ignorado por git).
-2. Para probar en HTTP local (`http://127.0.0.1:8000`), descomenta `DJANGO_DEBUG=true` y `DJANGO_SECURE_SSL_REDIRECT=false` en `web/.env`.
-3. Levanta el servicio:
+1. Copia [`web/example.local.env`](web/example.local.env) a `web/.env` (ignorado por git). Ya trae los valores para HTTP local y muestra los correos en la consola.
+2. Levanta el servicio y abre `http://127.0.0.1:8000`:
 
 ```sh
 docker compose up -d --build
@@ -70,6 +72,13 @@ Consulta la guía completa de entorno virtual, variables de entorno, pruebas y c
 ---
 
 ## Calidad y pruebas
+
+Desde la raíz, verifica los tokens de KronDesignSystem:
+
+```sh
+npm ci --ignore-scripts
+npm test
+```
 
 Desde `web/` (en Windows 11 invoca siempre a través de `.\.venv\Scripts\python.exe -m <módulo>`):
 
