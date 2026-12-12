@@ -2,7 +2,7 @@ name: Validar Django (blandskron.cl)
 
 on:
   push:
-    branches: [main]
+    branches: [main, develop]
   pull_request:
 
 permissions:

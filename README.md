@@ -6,6 +6,20 @@ Construido con **Django 6.0** y **Python 3.13**, diseñado bajo una arquitectura
 
 ---
 
+## Recorrido visual
+
+![Portada de BLANDSKRON con el diagrama de un agente conectado a conocimiento corporativo y el separador de marca](docs/capturas/inicio.png)
+
+Capturas del sitio en Docker a 1440 px, en los temas claro y oscuro. Abre cada imagen para verla a tamaño completo.
+
+| Soluciones | IA agéntica |
+| --- | --- |
+| ![Catálogo de las ocho soluciones de ingeniería e IA](docs/capturas/soluciones.png) | ![Pilares y etapas de implementación de agentes de IA](docs/capturas/ia-agentica.png) |
+| **Industrias** | **Modelos de servicio** |
+| ![Pestañas por industria con ejemplos para retail y consumo](docs/capturas/industrias.png) | ![Cuatro modalidades de trabajo con el equipo de ingeniería](docs/capturas/modelos.png) |
+| **Tecnología propia** | **Contacto** |
+| ![Plataformas de Blandskron Lab en modo oscuro](docs/capturas/plataformas.png) | ![Formulario para solicitar una reunión y seleccionar necesidades](docs/capturas/contacto.png) |
+
 ## Qué incluye el sitio
 
 - **Portada corporativa (`/`):** hero con diagrama de arquitectura *Agente + RAG*, 8 líneas de solución, pilares y ciclo de vida de IA agéntica, 6 industrias con pestañas accesibles WAI-ARIA, 4 modelos de prestación TI, plataformas de Blandskron Lab, certificaciones verificables, insights, talento y formulario de contacto real.
@@ -15,7 +29,11 @@ Construido con **Django 6.0** y **Python 3.13**, diseñado bajo una arquitectura
 - **Empresa y páginas legales:** `/empresa/`, `/privacidad/`, `/terminos/`, `/accesibilidad/` y páginas de error `403`, `404`, `500` (autónoma sin BD) y `503`.
 - **Captación comercial (`/contacto/`):** modelo `Lead` con exportación CSV segura en admin, flujo PRG (`/contacto/gracias/`), protecciones anti-spam (CSRF, honeypot, marca temporal firmada ≥ 3 s, límite 5/hora por hash HMAC de IP), correos SMTP tolerantes a fallos, botón de WhatsApp configurable por entorno y comando de retención `purgar_leads` (24 meses).
 - **Calidad pública y SEO:** datos estructurados JSON-LD (`Organization`, `WebSite`, `Service`, `FAQPage`, `BreadcrumbList`), `/sitemap.xml`, `/robots.txt`, `/llms.txt`, `/humans.txt`, `/.well-known/security.txt`, imagen OG `1200×630` y redirecciones `301` (`www` → canónico y rutas `.html` legadas).
-- **Sistema visual y accesibilidad:** Manual de marca Blandskron v1.0 en modo claro y oscuro, fuentes WOFF2 autohospedadas (`Manrope`, `Inter`, `IBM Plex Mono`), CSP estricta sin `unsafe-inline` ni CDN externos, y conformidad **WCAG 2.2 nivel AA** verificada con Playwright + axe-core en 5 anchos × 2 temas.
+- **Sistema visual y accesibilidad.** El [adaptador de KronDesignSystem](web/docs/kron.md) conecta 12 tokens con la identidad corporativa en claro y oscuro. Las fuentes Manrope, Inter e IBM Plex Mono se sirven localmente. Playwright y axe-core verifican la portada en cinco anchos y dos temas como parte de la evaluación WCAG 2.2 AA.
+
+## Ramas y entregas
+
+Usa `develop` como base para el trabajo diario. Integra los cambios en `main` mediante pull request con las pruebas de Django y de navegador aprobadas. Las [entregas de GitHub](https://github.com/Blandskron/blandskronSPA/releases) identifican una revisión concreta mediante una etiqueta de versión. El despliegue a producción requiere solicitud y confirmación explícitas por separado.
 
 ---
 
