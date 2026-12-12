@@ -1,13 +1,19 @@
-{% autoescape off %}Hola {{ lead.nombre }}:
+{% autoescape off %}Hola {{ nombre }},
 
-Gracias por escribir a {{ razon_social }}. Recibimos tu solicitud sobre «{{ interes_legible }}» y nuestro equipo te contactará para coordinar una primera reunión de 30 minutos.
+Gracias por contactarnos. Recibimos tu consulta sobre {{ interes_legible }}. Nuestro equipo revisará tu solicitud y te escribirá para coordinar una primera reunión de 30 minutos.
 
-Copia de tu mensaje:
-{{ lead.mensaje }}
+¿Qué te gustaría lograr?
+En la reunión conversaremos sobre el desafío de tu equipo, el resultado que buscas y los próximos pasos para tu proyecto.
 
-Si necesitas agregar información, responde este correo o escríbenos a {{ correo_publico }}.
+Si ya tienes un horario en mente, responde a este correo con tu disponibilidad. También puedes llamarnos al {{ telefono_legible }}.
 
-—
-{{ razon_social }}
+Hasta pronto,
+Equipo de BLANDSKRON
+
+{{ razon_social }} · Santiago, Chile
+{{ correo_publico }}
+{{ telefono_legible }}
 {{ sitio_url }}
+LinkedIn: {{ linkedin }}
+Privacidad: {{ sitio_url }}/privacidad/
 {% endautoescape %}
