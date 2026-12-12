@@ -1,0 +1,157 @@
+<!-- hoja -->
+<h2>Lo esencial en una página</h2>
+<p class="entrada">Un agente de IA recibe un objetivo, consulta la información que necesita, usa herramientas autorizadas y entrega un resultado. A diferencia de un chat, puede hacer parte del trabajo y no solo describirlo.</p>
+<div class="tarjetas">
+  <div class="tarjeta"><h3>Qué ganas</h3><p>Menos trabajo repetitivo, tiempos de respuesta más cortos y procesos que dejan registro de cada paso.</p></div>
+  <div class="tarjeta"><h3>Dónde empezar</h3><p>En una tarea frecuente, con reglas conocidas, datos disponibles y errores fáciles de corregir.</p></div>
+  <div class="tarjeta"><h3>Qué exige</h3><p>Permisos acotados, casos de prueba reales y una persona responsable de aprobar lo sensible.</p></div>
+  <div class="tarjeta"><h3>Qué evitar</h3><p>Dar acceso amplio desde el primer día o automatizar un proceso que nadie en tu equipo puede explicar.</p></div>
+</div>
+<h3 class="subtitulo">Qué encontrarás en esta guía</h3>
+<ul class="lista">
+  <li><b>Qué es un agente</b> y en qué se distingue de un chat y de una automatización tradicional.</li>
+  <li><b>Beneficios</b> que puedes medir con datos de tu propia operación.</li>
+  <li><b>Usos por área</b>, con la parte que conserva una persona.</li>
+  <li><b>Criterios</b> para elegir el primer caso y descartar los que no convienen.</li>
+  <li><b>Cinco decisiones</b> que debes tomar antes de pasar a producción.</li>
+  <li><b>Plan de trabajo</b> y lista de verificación para comenzar.</li>
+</ul>
+<p class="nota"><b>Para quién es.</b> Gerencias, jefaturas de área y equipos de tecnología que deben decidir dónde usar agentes. No necesitas saber programar para leerla.</p>
+<!-- hoja -->
+<h2>Qué es un agente de IA</h2>
+<p class="entrada">Es un sistema en el que un modelo de lenguaje decide qué pasos seguir y qué herramientas usar para cumplir un objetivo, dentro de los límites que tú defines.</p>
+<table>
+  <thead><tr><th>Sistema</th><th>Cómo funciona</th><th>Ejemplo con una factura</th></tr></thead>
+  <tbody>
+    <tr><td><b>Automatización</b></td><td>Sigue siempre los mismos pasos, definidos de antemano.</td><td>Guarda el archivo adjunto en una carpeta.</td></tr>
+    <tr><td><b>Asistente de chat</b></td><td>Responde cuando una persona pregunta.</td><td>Explica qué significa un cobro.</td></tr>
+    <tr><td><b>Agente</b></td><td>Elige los pasos según lo que encuentra y usa herramientas.</td><td>Compara la factura con la orden de compra, detecta una diferencia y prepara la consulta al proveedor.</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Cómo trabaja, paso a paso</h3>
+<ol class="pasos">
+  <li><div><h3>Recibe un objetivo</h3>Una persona, un formulario o un evento del sistema inicia la tarea.</div></li>
+  <li><div><h3>Reúne contexto</h3>Consulta documentos, registros o bases de datos a los que tiene acceso.</div></li>
+  <li><div><h3>Decide el siguiente paso</h3>El modelo evalúa la información y elige una acción entre las permitidas.</div></li>
+  <li><div><h3>Usa una herramienta</h3>Actúa sobre un sistema mediante una API o MCP, un protocolo abierto que conecta modelos con herramientas y datos.</div></li>
+  <li><div><h3>Entrega o pide aprobación</h3>Cierra la tarea y deja registro, o espera a una persona si la acción es sensible.</div></li>
+</ol>
+<p class="nota"><b>No todo necesita un agente.</b> Si los pasos son siempre iguales, una automatización tradicional es más predecible y más fácil de mantener. Usa un agente cuando el camino cambia según el caso.</p>
+<!-- hoja -->
+<h2>Beneficios que puedes medir</h2>
+<p class="entrada">El valor depende de tu proceso. Por eso conviene registrar cómo trabajas hoy antes de empezar y comparar después con el mismo indicador.</p>
+<div class="tarjetas">
+  <div class="tarjeta"><h3>Menos trabajo repetitivo</h3><p>El agente reúne datos, completa formularios y redacta borradores. Tu equipo dedica ese tiempo a decidir y a atender personas.</p><p class="medir"><b>Mide:</b> minutos de trabajo humano por caso.</p></div>
+  <div class="tarjeta"><h3>Respuestas más rápidas</h3><p>Una solicitud puede clasificarse y prepararse apenas llega, también fuera del horario de oficina.</p><p class="medir"><b>Mide:</b> tiempo entre la solicitud y la primera respuesta útil.</p></div>
+  <div class="tarjeta"><h3>Criterios más parejos</h3><p>Las mismas reglas se aplican a cada caso y las excepciones quedan señaladas para revisión.</p><p class="medir"><b>Mide:</b> casos corregidos o reabiertos.</p></div>
+  <div class="tarjeta"><h3>Mejor trazabilidad</h3><p>Cada consulta, fuente y acción puede quedar registrada, algo difícil de lograr con tareas manuales.</p><p class="medir"><b>Mide:</b> casos con registro completo.</p></div>
+  <div class="tarjeta"><h3>Conocimiento al alcance</h3><p>El agente encuentra el procedimiento correcto en el momento en que alguien lo necesita.</p><p class="medir"><b>Mide:</b> consultas resueltas sin escalar a otra persona.</p></div>
+  <div class="tarjeta"><h3>Capacidad en los peaks</h3><p>Absorbe parte del aumento de volumen y reduce la acumulación en temporadas de alta demanda.</p><p class="medir"><b>Mide:</b> casos pendientes al cierre del día.</p></div>
+</div>
+<h3 class="subtitulo">Cómo calcular si vale la pena</h3>
+<p>Multiplica los minutos ahorrados por caso por la cantidad mensual de casos y por el costo de cada minuto. Al resultado réstale el uso de los modelos, la mantención y el tiempo que las personas dedican a revisar.</p>
+<p class="nota"><b>Incluye la revisión humana en la cuenta.</b> Si revisar un borrador toma lo mismo que escribirlo, el caso todavía no ahorra tiempo, aunque la demostración se vea bien.</p>
+<!-- hoja -->
+<h2>Dónde y cómo usarlos</h2>
+<p class="entrada">Estos son puntos de partida. En todos, el agente prepara y una persona conserva las decisiones que afectan dinero, derechos o la relación con tus clientes.</p>
+<table>
+  <thead><tr><th>Área</th><th>Qué puede hacer el agente</th><th>Qué decide una persona</th></tr></thead>
+  <tbody>
+    <tr><td><b>Atención a clientes</b></td><td>Clasificar solicitudes, buscar el historial y redactar una respuesta con la política aplicable.</td><td>Compensaciones, reclamos sensibles y excepciones.</td></tr>
+    <tr><td><b>Ventas</b></td><td>Preparar reuniones, resumir conversaciones, actualizar el CRM y proponer el próximo contacto.</td><td>Precios, descuentos y compromisos.</td></tr>
+    <tr><td><b>Finanzas</b></td><td>Cotejar facturas con órdenes de compra y explicar las diferencias.</td><td>Pagos, ajustes y cierres contables.</td></tr>
+    <tr><td><b>Personas</b></td><td>Responder dudas sobre políticas internas y reunir antecedentes de un ingreso.</td><td>Contratación, evaluación y desvinculación.</td></tr>
+    <tr><td><b>Operaciones</b></td><td>Revisar estados, detectar atrasos y preparar avisos a los responsables.</td><td>Cambios de prioridad y de proveedores.</td></tr>
+    <tr><td><b>Tecnología</b></td><td>Diagnosticar incidentes, proponer cambios de código y redactar documentación.</td><td>Aprobación de cambios y despliegues.</td></tr>
+    <tr><td><b>Legal y compras</b></td><td>Comparar contratos con una pauta y señalar cláusulas ausentes o distintas.</td><td>Interpretación legal y firma.</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Tres niveles de autonomía</h3>
+<div class="tarjetas tres">
+  <div class="tarjeta"><h3>Consulta</h3><p>Lee información y entrega una respuesta o un resumen. No modifica nada.</p></div>
+  <div class="tarjeta"><h3>Propuesta</h3><p>Prepara la acción completa y espera la aprobación de una persona.</p></div>
+  <div class="tarjeta"><h3>Ejecución</h3><p>Actúa solo en tareas acotadas, reversibles y ya evaluadas.</p></div>
+</div>
+<p class="nota"><b>Nuestra recomendación:</b> comienza en consulta o propuesta. Sube de nivel una tarea a la vez, cuando los resultados lo respalden.</p>
+<!-- hoja -->
+<h2>Cómo elegir el primer caso</h2>
+<p class="entrada">El mejor primer caso rara vez es el más llamativo. Es el que tu equipo conoce bien, se repite a menudo y permite comprobar el resultado.</p>
+<div class="tarjetas">
+  <div class="tarjeta destacada"><h3>Conviene cuando</h3>
+    <ul class="lista"><li>La tarea ocurre todas las semanas.</li><li>Hay ejemplos resueltos para comparar.</li><li>Los datos están en sistemas accesibles.</li><li>Un error se detecta y se corrige a tiempo.</li><li>Existe una persona dueña del proceso.</li></ul></div>
+  <div class="tarjeta"><h3>Espera cuando</h3>
+    <ul class="lista"><li>Cada persona hace la tarea de otra manera.</li><li>Un error causa un daño difícil de revertir.</li><li>La información está desactualizada o dispersa.</li><li>Bastaría con una regla fija o un reporte.</li><li>Nadie puede decir si el resultado es correcto.</li></ul></div>
+</div>
+<h3 class="subtitulo">Puntúa tus candidatos</h3>
+<p>Asigna de 1 a 5 puntos en cada criterio. Comienza por el caso con mayor suma, siempre que no obtenga 1 en riesgo.</p>
+<table>
+  <thead><tr><th>Criterio</th><th>1 punto</th><th>5 puntos</th></tr></thead>
+  <tbody>
+    <tr><td><b>Frecuencia</b></td><td>Ocurre pocas veces al año.</td><td>Ocurre todos los días.</td></tr>
+    <tr><td><b>Esfuerzo actual</b></td><td>Toma un par de minutos.</td><td>Ocupa horas de varias personas.</td></tr>
+    <tr><td><b>Datos</b></td><td>Están en papel o en la memoria del equipo.</td><td>Están ordenados y con acceso por API.</td></tr>
+    <tr><td><b>Verificación</b></td><td>El resultado es cuestión de opinión.</td><td>El resultado se contrasta con una fuente.</td></tr>
+    <tr><td><b>Riesgo</b></td><td>El error es grave e irreversible.</td><td>El error es menor y se corrige fácil.</td></tr>
+  </tbody>
+</table>
+<p class="nota"><b>Ejemplo.</b> Clasificar correos de soporte suele puntuar alto: ocurre a diario, hay historial para comparar y una mala clasificación se corrige en minutos. Aprobar créditos puntúa bajo en riesgo, aunque sea frecuente.</p>
+<!-- hoja -->
+<h2>Cinco decisiones antes de producción</h2>
+<p class="entrada">Una demostración funciona con un buen ejemplo. Un sistema confiable también responde bien cuando faltan datos, alguien intenta abusar de él o el modelo se equivoca.</p>
+<ol class="pasos">
+  <li><div><h3>Permisos: ¿a qué puede acceder?</h3>Entrega solo las herramientas y los datos que la tarea exige. Usa una identidad propia para el agente y separa la lectura de la escritura.</div></li>
+  <li><div><h3>Evaluación: ¿cómo sabes que funciona?</h3>Reúne casos reales con su resultado esperado, incluidos los difíciles. Repite la prueba cada vez que cambien el modelo, las instrucciones o los datos.</div></li>
+  <li><div><h3>Costos: ¿cuánto cuesta cada caso resuelto?</h3>Define un límite de gasto y de pasos por tarea. Compara el costo por caso terminado, no el precio por consulta.</div></li>
+  <li><div><h3>Supervisión: ¿quién aprueba y quién responde?</h3>Escribe qué acciones requieren aprobación, quién la entrega y qué ocurre si esa persona no está.</div></li>
+  <li><div><h3>Observabilidad: ¿puedes reconstruir lo ocurrido?</h3>Registra la solicitud, las fuentes, las herramientas usadas y la decisión final. Protege esos registros, porque pueden contener datos personales.</div></li>
+</ol>
+<h3 class="subtitulo">Riesgos que debes probar</h3>
+<table>
+  <thead><tr><th>Riesgo</th><th>Cómo se ve</th><th>Cómo reducirlo</th></tr></thead>
+  <tbody>
+    <tr><td><b>Instrucciones maliciosas</b></td><td>Un correo o documento ordena al agente hacer otra cosa.</td><td>Tratar el contenido externo como datos y limitar las acciones disponibles.</td></tr>
+    <tr><td><b>Respuestas inventadas</b></td><td>Afirma algo que ninguna fuente respalda.</td><td>Exigir citas y permitir que responda «no lo sé».</td></tr>
+    <tr><td><b>Acceso excesivo</b></td><td>Muestra información que el usuario no debía ver.</td><td>Aplicar los permisos de cada usuario en cada consulta.</td></tr>
+  </tbody>
+</table>
+<!-- hoja -->
+<h2>De la idea a la operación</h2>
+<p class="entrada">Trabajamos en cinco etapas. Cada una termina con una decisión: avanzar, ajustar o detenerse. Detenerse a tiempo también es un buen resultado.</p>
+<ol class="pasos">
+  <li><div><h3>Descubrir</h3>Documenta el proceso actual, mide su línea base y elige un caso. <b>Salida:</b> un problema concreto, un responsable y un indicador.</div></li>
+  <li><div><h3>Prototipar</h3>Construye la versión más simple con datos reales autorizados. <b>Salida:</b> un agente en modo consulta o propuesta.</div></li>
+  <li><div><h3>Evaluar</h3>Compara sus resultados con casos ya resueltos por tu equipo. <b>Salida:</b> precisión, costo y riesgos conocidos.</div></li>
+  <li><div><h3>Escalar</h3>Integra los sistemas, aplica permisos y capacita a quienes lo usarán. <b>Salida:</b> un despliegue gradual con opción de volver atrás.</div></li>
+  <li><div><h3>Operar</h3>Revisa errores, costos y cambios de modelo de forma periódica. <b>Salida:</b> mejoras programadas y un responsable permanente.</div></li>
+</ol>
+<h3 class="subtitulo">Quiénes deben participar</h3>
+<table>
+  <thead><tr><th>Rol</th><th>Responsabilidad</th></tr></thead>
+  <tbody>
+    <tr><td><b>Dueño del proceso</b></td><td>Define qué es un buen resultado y aprueba los cambios de alcance.</td></tr>
+    <tr><td><b>Usuarios expertos</b></td><td>Aportan ejemplos, revisan respuestas y reportan casos extraños.</td></tr>
+    <tr><td><b>Tecnología</b></td><td>Integra sistemas, administra accesos y mantiene el monitoreo.</td></tr>
+    <tr><td><b>Seguridad y legal</b></td><td>Revisan datos personales, proveedores y riesgos antes de producción.</td></tr>
+  </tbody>
+</table>
+<p class="nota"><b>Cuenta el cambio desde el inicio.</b> Explica a tu equipo qué tareas asumirá el agente, cuáles no y cómo reportar un error. La adopción depende de esa confianza.</p>
+<!-- hoja -->
+<h2>Lista de verificación</h2>
+<p class="entrada">Usa esta lista antes de abrir el agente a todo el equipo. Si algún punto queda sin responder, todavía es un piloto.</p>
+<ul class="lista revisar">
+  <li>El caso tiene un responsable y un indicador medido antes de empezar.</li>
+  <li>El agente usa una identidad propia con los permisos mínimos.</li>
+  <li>Las acciones sensibles esperan la aprobación de una persona identificada.</li>
+  <li>Existe un conjunto de casos de prueba y se repite en cada cambio.</li>
+  <li>Hay límites de gasto y de pasos por tarea.</li>
+  <li>Cada acción queda registrada y los registros están protegidos.</li>
+  <li>El equipo sabe cómo reportar un error y cómo detener el agente.</li>
+  <li>La próxima revisión ya tiene fecha.</li>
+</ul>
+<h3 class="subtitulo">Fuentes para profundizar</h3>
+<ul class="fuentes">
+  <li>Anthropic, <a href="https://www.anthropic.com/engineering/building-effective-agents">Building effective agents</a>: diferencia entre flujos definidos y agentes.</li>
+  <li><a href="https://modelcontextprotocol.io/">Model Context Protocol</a>: documentación del protocolo abierto MCP.</li>
+  <li>OWASP, <a href="https://genai.owasp.org/llm-top-10/">Top 10 for LLM Applications</a>: riesgos de seguridad frecuentes.</li>
+  <li>NIST, <a href="https://www.nist.gov/itl/ai-risk-management-framework">AI Risk Management Framework</a>: marco para gestionar riesgos de IA.</li>
+</ul>

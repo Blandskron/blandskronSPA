@@ -7,6 +7,7 @@ Aplicación web comercial de **BLANDSKRON SpA** (`https://blandskron.cl`), const
 - [`config/`](config/settings.py): configuración por entorno, rutas raíz, middleware CSP estricta y redirección `www` → canónico ([`config/security.py`](config/security.py)), validación E.164 de WhatsApp ([`config/whatsapp.py`](config/whatsapp.py)), context processor `SITIO` ([`config/context_processors.py`](config/context_processors.py)) y WSGI/ASGI.
 - `apps/core/`: portada (`/`), `/empresa/`, páginas legales (`/privacidad/`, `/terminos/`, `/accesibilidad/`), manejadores `403`/`404`/`500` (autónoma sin BD) y `503`, SEO JSON-LD ([`apps/core/seo.py`](apps/core/seo.py)), archivos técnicos (`/sitemap.xml`, `/robots.txt`, `/llms.txt`, `/humans.txt`, `/.well-known/security.txt`), redirecciones `301` de rutas `.html` legadas y guía visual `/_cota/` (solo con `DEBUG=True`).
 - `apps/servicios/`: contenido estructurado ([`apps/servicios/content.py`](apps/servicios/content.py)) con las 8 soluciones, arquitectura Agente + RAG, 6 industrias, 4 modelos TI y 7 plataformas de Blandskron Lab; vistas `/servicios/`, `/servicios/<slug>/` y `/tecnologia-propia/`.
+- `guias/`: fuentes HTML y CSS de las tres guías descargables de la portada. [`guias/generar.py`](guias/generar.py) las convierte en PDF con los tokens del sitio y los guarda en `static/guias/`.
 - `apps/casos/`: modelo `Caso` con restricción `publicado ⇒ autorizado_por_cliente`, admin y vistas `/casos/` y `/casos/<slug>/` (`404` y sección oculta en portada mientras haya `< 2` casos publicados).
 - `apps/contacto/`: modelo `Lead` con admin y exportación CSV UTF-8 con BOM sanitizada, `ContactoForm` con anti-spam ([`services.py`](apps/contacto/services.py)), vistas PRG `/contacto/` y `/contacto/gracias/`, correos SMTP tolerantes a fallos ([`emails.py`](apps/contacto/emails.py); el acuse integra el logo y el separador de `apps/contacto/assets/` y toma los colores de `tokens.css`) y comando `purgar_leads` (retención 24 meses).
 - `templates/`, `static/`, `tests/e2e/` y `docs/`: plantillas HTML semánticas, CSS por capas ([`static/css/tokens.css`](static/css/tokens.css), [`static/css/base.css`](static/css/base.css), [`static/css/components.css`](static/css/components.css), [`static/css/pages.css`](static/css/pages.css)), fuentes WOFF2 autohospedadas ([`static/fonts/README.md`](static/fonts/README.md)), sprite SVG ([`static/icons/sprite.svg`](static/icons/sprite.svg)), activos de marca (incluida `static/brand/social.png`), suite Playwright + axe-core, auditoría [`docs/accesibilidad.md`](docs/accesibilidad.md) y checklist [`docs/despliegue.md`](docs/despliegue.md).
@@ -81,6 +82,16 @@ $py = ".\.venv\Scripts\python.exe"
 & $py -m pytest apps
 & $py -m pytest tests/e2e
 ```
+
+## Guías en PDF
+
+Los textos viven en [`guias/`](guias/generar.py) y los PDF se versionan en `static/guias/`. Después de editar una guía, `tokens.css` o las fuentes, vuelve a generarlas y revisa el resultado:
+
+```powershell
+.\.venv\Scripts\python.exe guias\generar.py
+```
+
+El comando avisa si el contenido de una hoja no cabe. La guía de adopción menciona productos y fechas de Anthropic, OpenAI y Google: revísala cada trimestre y actualiza la edición de la portada en `guias/base.html`.
 
 ## Despliegue
 

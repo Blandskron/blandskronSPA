@@ -3,6 +3,8 @@
 import re
 from dataclasses import fields, is_dataclass
 
+from django.conf import settings
+from django.templatetags.static import static
 from django.test import SimpleTestCase
 from django.urls import reverse
 
@@ -99,6 +101,20 @@ class ContenidoEstructuradoTests(SimpleTestCase):
                     MARCADORES_PROHIBIDOS.search(texto),
                     f"Marcador prohibido en content.py: {texto!r}",
                 )
+
+
+class GuiasDescargablesTests(SimpleTestCase):
+    databases = {"default"}
+
+    def test_cada_insight_ofrece_un_pdf_existente_desde_la_portada(self) -> None:
+        html = self.client.get(reverse("core:inicio")).content.decode("utf-8")
+        for guia in INSIGHTS:
+            with self.subTest(guia=guia.archivo):
+                pdf = settings.BASE_DIR / "static" / guia.ruta_estatica
+                self.assertTrue(pdf.read_bytes().startswith(b"%PDF-"))
+                self.assertTrue((settings.BASE_DIR / "guias" / guia.archivo).with_suffix(".html").is_file())
+                self.assertIn(f'href="{static(guia.ruta_estatica)}" download="{guia.archivo}"', html)
+        self.assertEqual(html.count("Descargar guía gratuita"), len(INSIGHTS))
 
 
 class ServiciosVistasTests(SimpleTestCase):

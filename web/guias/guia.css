@@ -1,0 +1,406 @@
+/* Guías en PDF (A4). Colores, fuentes y radios provienen de static/css/tokens.css. */
+@page {
+  size: 210mm 297mm;
+  margin: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 14px/1.55 var(--body);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+body {
+  counter-reset: folio 1;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+table {
+  margin: 0;
+  padding: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: 35px;
+}
+
+h3 {
+  font-size: 17px;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+a {
+  color: var(--accent-text);
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+.hoja {
+  width: 210mm;
+  height: 296.9mm;
+  padding: 44px 60px 36px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  break-after: page;
+}
+
+.hoja:last-child {
+  break-after: auto;
+}
+
+.cuerpo {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.cuerpo > * {
+  flex: none;
+}
+
+.cabecera,
+.pie,
+.portada-pie {
+  display: flex;
+  justify-content: space-between;
+  font: 400 11px/1.4 var(--mono);
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.cabecera {
+  padding-bottom: 12px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.pie {
+  padding-top: 14px;
+}
+
+.pie a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.hoja:not(.portada) {
+  counter-increment: folio;
+}
+
+.folio::after {
+  content: counter(folio);
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 500 13px/1.4 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 22px;
+  height: 2px;
+  background: currentColor;
+}
+
+/* Portada */
+.portada {
+  padding: 60px;
+}
+
+.portada .logo {
+  width: 210px;
+}
+
+.portada-centro {
+  margin-block: auto;
+  display: grid;
+  gap: 26px;
+}
+
+.portada h1 {
+  font-size: 66px;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.bajada {
+  font-size: 21px;
+  line-height: 1.5;
+  color: var(--muted);
+  max-width: 28em;
+}
+
+.sep {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.sep-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--sep-line));
+}
+
+.sep-line:last-child {
+  background: linear-gradient(90deg, var(--sep-line), transparent);
+}
+
+.sep-mark {
+  color: var(--accent-text);
+}
+
+/* Contenido */
+.entrada {
+  font-size: 16.5px;
+  color: var(--muted);
+}
+
+.subtitulo {
+  margin-top: 6px;
+}
+
+.tarjetas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.tarjetas.tres {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.tarjeta {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tarjeta p,
+.tarjeta li {
+  color: var(--muted);
+}
+
+.tarjeta b,
+.nota b,
+.lista b,
+.pasos b,
+.fuentes b,
+td b {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.tarjeta .medir {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+
+.tarjeta.destacada {
+  background: var(--feature);
+  border-color: var(--feature);
+}
+
+.destacada p,
+.destacada li {
+  color: var(--on-feature-muted);
+}
+
+.lista {
+  display: grid;
+  gap: 9px;
+}
+
+.lista li {
+  position: relative;
+  padding-left: 18px;
+}
+
+.lista li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-text);
+}
+
+.lista.revisar {
+  gap: 0;
+}
+
+.revisar li {
+  padding: 10px 0 10px 30px;
+  border-bottom: 1px solid var(--line);
+}
+
+.revisar li::before {
+  width: 15px;
+  height: 15px;
+  top: 13px;
+  border-radius: 4px;
+  background: none;
+  border: 1.5px solid var(--accent-text);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+th {
+  text-align: left;
+  vertical-align: bottom;
+  font: 500 12px/1.4 var(--mono);
+  color: var(--accent-text);
+  padding: 0 14px 9px 0;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+td {
+  vertical-align: top;
+  color: var(--muted);
+  padding: 10px 14px 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+td:first-child {
+  width: 23%;
+}
+
+th:last-child,
+td:last-child {
+  padding-right: 0;
+}
+
+.nota {
+  background: var(--accent-soft);
+  border-radius: var(--r-md);
+  padding: 15px 20px;
+}
+
+.pasos {
+  counter-reset: paso;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 6px 22px;
+}
+
+.pasos li {
+  counter-increment: paso;
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 16px;
+  padding: 12px 0;
+  color: var(--muted);
+}
+
+.pasos li + li {
+  border-top: 1px solid var(--line);
+}
+
+.pasos li::before {
+  content: counter(paso);
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r);
+  border: 1px solid var(--line-strong);
+  display: grid;
+  place-items: center;
+  font: 500 14px/1 var(--mono);
+  color: var(--accent-text);
+}
+
+.pasos li:last-child::before {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.pasos h3 {
+  color: var(--text);
+  font-size: 15.5px;
+}
+
+.fuentes {
+  display: grid;
+  gap: 5px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.banda {
+  margin-top: auto;
+  background: var(--feature);
+  border-radius: var(--r-2xl);
+  padding: 26px 30px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 28px;
+  color: var(--on-feature-muted);
+}
+
+.banda h2 {
+  font-size: 23px;
+  line-height: 1.2;
+  color: var(--on-accent);
+  margin-bottom: 8px;
+}
+
+.boton {
+  background: var(--on-accent);
+  color: var(--brand-purple);
+  border-radius: var(--button-radius);
+  padding: 14px 20px;
+  font: 700 14px/1.2 var(--display);
+  text-decoration: none;
+  white-space: nowrap;
+}

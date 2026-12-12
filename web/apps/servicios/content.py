@@ -115,8 +115,12 @@ class Insight:
     tema: str
     titulo: str
     texto: str
-    cta: str
-    url: str = "https://blandskron.com/blog/"
+    archivo: str
+    cta: str = "Descargar guía gratuita"
+
+    @property
+    def ruta_estatica(self) -> str:
+        return f"guias/{self.archivo}"
 
 
 @dataclass(frozen=True)
@@ -822,26 +826,25 @@ TECNOLOGIAS_MARQUEE: tuple[str, ...] = (
 
 INSIGHTS: tuple[Insight, ...] = (
     Insight(
-        "Guía · Próximamente",
+        "Guía en PDF",
         "IA agéntica",
-        "Del piloto a producción: cinco decisiones antes de desplegar un agente",
-        "Permisos, evaluación, costos, supervisión y observabilidad: lo que separa una demo de "
-        "un sistema confiable.",
-        "Leer",
+        "Agentes de IA en tu empresa: qué son, qué beneficios aportan y dónde usarlos",
+        "Usos por área, criterios para elegir el primer caso y cinco decisiones antes de pasar a producción.",
+        "guia-agentes-ia-empresa.pdf",
     ),
     Insight(
-        "Análisis · Próximamente",
+        "Guía en PDF",
         "RAG",
-        "RAG en la empresa: cuándo conviene y cómo medir su precisión",
-        "Cómo diseñar la recuperación, citar fuentes y evaluar respuestas con casos reales de tu operación.",
-        "Leer",
+        "RAG: cómo aprovechar el conocimiento interno de tu organización",
+        "Qué es, cómo preparar tus documentos y cómo medir si las respuestas son correctas.",
+        "guia-rag-conocimiento-interno.pdf",
     ),
     Insight(
-        "Charla",
-        "PyCon Chile 2026",
-        "Construir un framework de Python en la era de los agentes",
-        "La experiencia detrás de Agnara: una capacidad, múltiples interfaces, de HTTP a MCP.",
-        "Ver más",
+        "Guía en PDF",
+        "Adopción de IA",
+        "Usar IA en tu organización: Claude, Codex, Gemini y Antigravity",
+        "Para qué sirve cada herramienta, qué reglas necesitas y cómo mantenerte al día con la IA.",
+        "guia-ia-en-tu-organizacion.pdf",
     ),
 )
 

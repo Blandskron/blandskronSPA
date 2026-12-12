@@ -22,7 +22,7 @@ Capturas del sitio en Docker a 1440 px, en los temas claro y oscuro. Abre cada i
 
 ## Qué incluye el sitio
 
-- **Portada corporativa (`/`):** hero con diagrama de arquitectura *Agente + RAG*, 8 líneas de solución, pilares y ciclo de vida de IA agéntica, 6 industrias con pestañas accesibles WAI-ARIA, 4 modelos de prestación TI, plataformas de Blandskron Lab, certificaciones verificables, insights, talento y formulario de contacto real.
+- **Portada corporativa (`/`):** hero con diagrama de arquitectura *Agente + RAG*, 8 líneas de solución, pilares y ciclo de vida de IA agéntica, 6 industrias con pestañas accesibles WAI-ARIA, 4 modelos de prestación TI, plataformas de Blandskron Lab, certificaciones verificables, tres guías gratuitas en PDF, talento y formulario de contacto real.
 - **Catálogo de soluciones (`/servicios/` y `/servicios/<slug>/`):** 8 páginas dedicadas con alcance técnico, entregables, etapas de ejecución, preguntas frecuentes y llamado a la acción con preselección en `/contacto/?necesidad=<clave>`.
 - **Blandskron Lab (`/tecnologia-propia/`):** catálogo de los 7 proyectos propios y abiertos (**Agnara**, **KronDocs**, **KronFlow**, **KronShield**, **KronForge**, **KronLearn** y **KronPlan**).
 - **Casos de clientes (`/casos/`):** gestionados en el admin de Django con restricción de integridad (`publicado ⇒ autorizado_por_cliente`); la sección y sus rutas permanecen ocultas mientras haya menos de 2 casos publicados y autorizados.
