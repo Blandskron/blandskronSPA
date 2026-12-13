@@ -1,5 +1,5 @@
 {# Parámetros: href (opcional, por defecto "/"), lazy (opcional, bool para carga diferida en el pie). #}
-{% load static %}<a class="brand" href="{{ href|default:'/' }}" aria-label="Blandskron, ir al inicio">
+{% load static %}<a class="brand" href="{{ href|default:'/' }}" aria-label="{% if english %}Blandskron home{% else %}Blandskron, ir al inicio{% endif %}">
   <img
     class="logo"
     src="{% static 'brand/blandskron-360.webp' %}"

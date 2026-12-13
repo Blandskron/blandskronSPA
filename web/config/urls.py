@@ -9,6 +9,7 @@ admin.site.index_title = "Administración del sitio"
 urlpatterns = [
     path(f"{settings.DJANGO_ADMIN_PATH}/", admin.site.urls),
     path("", include("apps.core.urls")),
+    path("", include("apps.products.urls")),
     path("", include("apps.servicios.urls")),
     path("casos/", include("apps.casos.urls")),
     path("contacto/", include("apps.contacto.urls")),

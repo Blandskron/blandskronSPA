@@ -1,12 +1,12 @@
 {% load static core_seo %}<!doctype html>
-<html lang="es-CL"{% if tema %} data-theme="{{ tema }}" data-theme-forced="true"{% endif %}>
+<html lang="{{ language|default:'es-CL' }}"{% if tema %} data-theme="{{ tema }}" data-theme-forced="true"{% endif %}>
 <head>
   {% include "partials/_head.html" %}
   {% block meta %}{% endblock %}
   {% block structured_data %}{% if structured_data %}{% json_ld structured_data %}{% endif %}{% endblock %}
 </head>
 <body class="no-js {% block body_class %}{% endblock %}">
-  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <a class="skip" href="#contenido">{% if english %}Skip to content{% else %}Saltar al contenido{% endif %}</a>
 
   {% block header %}{% include "partials/_header.html" %}{% endblock %}
   {% include "partials/_avisos.html" %}

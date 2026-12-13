@@ -1,0 +1,36 @@
+{% load static %}
+<div class="product-stage">
+  <div class="wrap">
+    <p class="eyebrow">KronCode / {% if english %}In development{% else %}En desarrollo{% endif %}</p>
+    <h1 lang="en">Your Code. <span>Your Models.</span> Your Agents.</h1>
+    <p class="lead">{{ page_description }}</p>
+    <div class="product-actions">
+      {% include "components/_boton.html" with href=home|add:"/download" texto=sections.download.0 %}
+      {% include "components/_boton.html" with href=home|add:"/docs" texto=sections.docs.0 variante="ghost" %}
+    </div>
+    <a class="product-screen" href="{% static 'kroncode/editor.png' %}">
+      <img src="{% static 'kroncode/editor.png' %}" width="1320" height="765" fetchpriority="high" alt="{% if english %}Enlarge the KronCode editor with a Python file open in Atlas{% else %}Ampliar el editor de KronCode con un archivo Python abierto en Atlas{% endif %}">
+    </a>
+  </div>
+</div>
+<div class="wrap product-grid">
+  {% for heading,body in blocks %}
+  <section>
+    <span class="eyebrow" aria-hidden="true">0{{ forloop.counter }} /</span>
+    <h2>{{ heading }}</h2>
+    <p>{{ body }}</p>
+  </section>
+  {% endfor %}
+</div>
+<div class="wrap product-detail">
+  <img loading="lazy" src="{% static 'kroncode/models.png' %}" width="1320" height="765" alt="{% if english %}KronCode provider settings{% else %}Configuración de proveedores de KronCode{% endif %}">
+  <div>
+    <h2>{% if english %}Before you connect a model{% else %}Antes de conectar un modelo{% endif %}</h2>
+    <p>{% if english %}See what stays on your device and what a provider can receive.{% else %}Conoce qué queda en tu equipo y qué puede recibir un proveedor.{% endif %}</p>
+    <div class="product-actions">
+      <a href="{{ home }}/privacy">{% if english %}Privacy{% else %}Privacidad{% endif %}</a>
+      <a href="{{ home }}/support">{% if english %}Support{% else %}Soporte{% endif %}</a>
+      <a href="{{ links.0.1 }}" rel="noopener noreferrer">{{ links.0.0 }}</a>
+    </div>
+  </div>
+</div>
