@@ -13,6 +13,7 @@
     </a>
   </div>
 </div>
+{% include "components/_separador.html" %}
 <div class="wrap product-grid">
   {% for heading,body in blocks %}
   <section>
@@ -22,15 +23,16 @@
   </section>
   {% endfor %}
 </div>
+{% include "components/_separador.html" %}
 <div class="wrap product-detail">
   <img loading="lazy" src="{% static 'kroncode/models.png' %}" width="1320" height="765" alt="{% if english %}KronCode provider settings{% else %}Configuración de proveedores de KronCode{% endif %}">
   <div>
     <h2>{% if english %}Before you connect a model{% else %}Antes de conectar un modelo{% endif %}</h2>
     <p>{% if english %}See what stays on your device and what a provider can receive.{% else %}Conoce qué queda en tu equipo y qué puede recibir un proveedor.{% endif %}</p>
     <div class="product-actions">
-      <a href="{{ home }}/privacy">{% if english %}Privacy{% else %}Privacidad{% endif %}</a>
-      <a href="{{ home }}/support">{% if english %}Support{% else %}Soporte{% endif %}</a>
-      <a href="{{ links.0.1 }}" rel="noopener noreferrer">{{ links.0.0 }}</a>
+      {% include "especial/_enlace.html" with href=home|add:"/privacy" texto=sections.privacy.0 clase="especial-chip" %}
+      {% include "especial/_enlace.html" with href=home|add:"/security" texto=sections.security.0 clase="especial-chip" %}
+      {% include "especial/_enlace.html" with href=links.0.1 texto=links.0.0 clase="especial-chip" %}
     </div>
   </div>
 </div>

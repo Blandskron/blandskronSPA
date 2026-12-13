@@ -18,7 +18,7 @@ class PlantillasE3Tests(SimpleTestCase):
         self.assertIn('<link rel="canonical" href="https://blandskron.cl/_cota/">', html)
         self.assertNotIn("https://www.blandskron.cl", html)
         self.assertIn(f"© {timezone.localdate().year} BLANDSKRON SpA.", html)
-        self.assertIn('href="https://blandskron.com/" rel="noopener noreferrer"', html)
+        self.assertIn('href="https://blandskron.com/" target="_blank" rel="noopener noreferrer"', html)
         self.assertNotIn("wa.me/", html)
         self.assertIn("js/theme.js", html)
         self.assertIn("js/site.js", html)

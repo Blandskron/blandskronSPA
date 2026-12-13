@@ -4,7 +4,7 @@
   class="{% if var_actual == 'link' %}link{% elif var_actual == 'ghost' %}btn btn-ghost{% else %}btn btn-primary{% endif %}{% if clase_extra %} {{ clase_extra }}{% endif %}"
   href="{{ href }}"{% if href|es_externo %} rel="noopener noreferrer" target="_blank"{% endif %}
 >
-  {{ texto }}{% if href|es_externo %}<span class="sr-only"> (abre en otra pestaña)</span>{% endif %}
+  {{ texto }}{% if href|es_externo %}<span class="sr-only">{% if english %} (opens in a new tab){% else %} (abre en otra pestaña){% endif %}</span>{% endif %}
   {% if ico_actual != 'ninguno' %}<svg aria-hidden="true"><use href="{% static 'icons/sprite.svg' %}#{{ ico_actual }}"/></svg>{% endif %}
 </a>
 {% else %}
