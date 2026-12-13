@@ -36,7 +36,7 @@ Guía operativa **Agent-First** para trabajar en el sitio comercial de **BLANDSK
 3. **CSP estricta (`'self'`):** cero `style="..."` en línea, cero manejadores `on*="..."` en plantillas y cero CDN externos (fuentes, scripts o analítica).
 4. **Tokens puros:** ningún color hexadecimal `#...` fuera de [`web/static/css/tokens.css`](web/static/css/tokens.css). Capas obligatorias: `@layer tokens, base, components, pages;`.
 5. **Contenido verificable:** nunca publicar métricas inventadas ni marcadores `[...]`/`PENDIENTE`. La sección Casos se muestra solo con `≥ 2` casos reales publicados y autorizados.
-6. **Git:** usa `develop` como base de trabajo. Integra en `main` mediante pull request con los dos controles de CI aprobados. Usa mensajes en español y conserva el tráiler `Co-authored-by` del agente en cada commit y en el squash. No muevas etiquetas de entrega. El sitio estático anterior vive en `vanilla-final`.
+6. **Git:** flujo `rama → develop → main`. Crea cada rama desde `develop` y abre su pull request hacia `develop`. `main` solo recibe pull requests desde `develop` (lo exige el control «Origen del PR a main»), con los tres controles de CI aprobados y merge commit, nunca squash ni rebase, para que `develop` y `main` no diverjan. Borra la rama al integrarla. Usa mensajes en español y conserva el tráiler `Co-authored-by` del agente en cada commit y en el squash. No muevas etiquetas de entrega. El sitio estático anterior vive en `vanilla-final`.
 
 ---
 
