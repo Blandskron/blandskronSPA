@@ -1,8 +1,9 @@
 """Genera las guías descargables en PDF con los tokens y las fuentes del sitio.
 
-Uso desde web/: python guias/generar.py [guias|beaif]  (sin argumentos genera ambas colecciones)
-Requiere Chromium de Playwright y python-docx (requirements-dev.txt).
-Los PDF se versionan en static/guias/; los PDF y DOCX de BEAIF, en static/beaif/.
+Uso desde web/: python guias/generar.py [guias|beaif] [AI-001 TPL-002 ...]
+(sin argumentos genera ambas colecciones; con códigos, solo esos descargables de BEAIF)
+Requiere Chromium de Playwright, python-docx y openpyxl (requirements-dev.txt).
+Los PDF se versionan en static/guias/; los PDF, DOCX y XLSX de BEAIF, en static/beaif/.
 """
 
 import sys
@@ -95,35 +96,61 @@ def generar_guias(navegador, motor) -> list[str]:
     return errores
 
 
-def generar_beaif(navegador, motor) -> list[str]:
-    """Genera PDF y DOCX de cada documento BEAIF que tenga fuente en guias/beaif/<archivo>.html."""
+def generar_beaif(navegador, motor, codigos: tuple[str, ...] = ()) -> list[str]:
+    """Genera los descargables de BEAIF en static/beaif/.
+
+    Documentos, plantillas y la guía: PDF y DOCX desde guias/beaif/<archivo>.html.
+    Registros: XLSX desde las columnas de guias/registros_beaif.py.
+    """
     sys.path.insert(0, str(WEB))
     from django.conf import settings
 
     if not settings.configured:
         settings.configure(BASE_DIR=WEB, USE_I18N=False)
     from exportar_docx import exportar
+    from exportar_xlsx import exportar as exportar_xlsx
+    from registros_beaif import REGISTROS
 
     from apps.beaif import content as c
 
+    tokens = WEB / "static" / "css" / "tokens.css"
     salida = WEB / "static" / c.CARPETA_ESTATICA
     salida.mkdir(parents=True, exist_ok=True)
     pilar_de = {d.codigo: p for p in c.PILARES for d in p.documentos}
+    etapa_de = {e.numero: e for e in c.ETAPAS}
+    base = {k: getattr(c, k) for k in dir(c) if k.isupper()}
+    base["catalogo"] = c.todos_los_descargables()
     errores = []
     for item in c.todos_los_descargables():
+        if codigos and item.codigo not in codigos:
+            continue
         fuente = FUENTES / "beaif" / f"{item.archivo_base}.html"
-        if not fuente.is_file():
+        es_registro = isinstance(item, c.Registro)
+        if not (fuente.is_file() or (es_registro and item.codigo in REGISTROS)):
             continue
         pilar = pilar_de.get(item.codigo)
-        tipo = "Guía" if item is c.GUIA else "Documento base"
+        etapa = etapa_de.get(getattr(item, "etapa", 0))
+        if item is c.GUIA:
+            tipo, eyebrow = "Guía", "BLANDSKRON Enterprise AI Framework"
+        elif pilar:
+            tipo, eyebrow = "Documento base", f"Pilar {pilar.numero} · {pilar.titulo}"
+        else:
+            tipo = "Registro" if es_registro else "Plantilla"
+            eyebrow = f"{tipo} · Etapa {etapa.numero} · {etapa.titulo}"
+        bajada = getattr(item, "finalidad", "") or (pilar.proposito if pilar else "")
+        if es_registro:
+            bajada = REGISTROS[item.codigo]["proposito"]
+        elif isinstance(item, c.Plantilla) and item is not c.GUIA:
+            bajada = f"{item.finalidad} Se completa por iniciativa y respalda una decisión del REG-009."
+        elif isinstance(item, c.Documento):
+            temas = [t[0].lower() + t[1:] if t[1:2].islower() else t for t in item.temas]
+            bajada = "Aborda " + ", ".join(temas[:-1]) + " y " + temas[-1] + "."
         doc = {
             "codigo": item.codigo,
             "titulo": item.titulo,
             "corto": item.titulo if len(item.titulo) < 48 else item.codigo,
-            "eyebrow": f"Pilar {pilar.numero} · {pilar.titulo}"
-            if pilar
-            else "BLANDSKRON Enterprise AI Framework",
-            "bajada": getattr(item, "finalidad", "") or (pilar.proposito if pilar else ""),
+            "eyebrow": eyebrow,
+            "bajada": bajada,
             "tipo": tipo,
             "version": EDICION_BEAIF["version"],
             "edicion": EDICION_BEAIF["edicion"],
@@ -134,13 +161,16 @@ def generar_beaif(navegador, motor) -> list[str]:
                 c.AVISO_INDEPENDENCIA,
             ),
         }
-        contexto = {**{k: getattr(c, k) for k in dir(c) if k.isupper()}, "item": item, "doc": doc}
-        hojas = _hojas(motor.from_string(fuente.read_text(encoding="utf-8")).render(Context(contexto)))
-        if item is not c.GUIA:
-            hojas.insert(0, motor.get_template("beaif/_adaptar.html").render(Context(contexto)).strip())
+        if es_registro:
+            exportar_xlsx(doc, REGISTROS[item.codigo], salida / f"{item.archivo_base}.xlsx", tokens)
+            continue
+        contexto = Context({**base, "item": item, "doc": doc, "pilar": pilar, "etapa": etapa})
+        hojas = _hojas(motor.from_string(fuente.read_text(encoding="utf-8")).render(contexto))
+        if isinstance(item, c.Documento):
+            hojas.insert(0, motor.get_template("beaif/_adaptar.html").render(contexto).strip())
         html = motor.get_template("beaif/base.html").render(Context({"doc": doc, "hojas": hojas}))
         errores += _pdf(navegador, html, item.archivo_base, salida / f"{item.archivo_base}.pdf")
-        exportar(doc, hojas, salida / f"{item.archivo_base}.docx", WEB / "static" / "css" / "tokens.css")
+        exportar(doc, hojas, salida / f"{item.archivo_base}.docx", tokens)
     return errores
 
 
@@ -153,8 +183,13 @@ def generar(colecciones: list[str]) -> int:
     errores = []
     with sync_playwright() as p:
         navegador = p.chromium.launch()
-        for nombre in colecciones or list(COLECCIONES):
-            errores += COLECCIONES[nombre](navegador, motor)
+        nombres = [n for n in colecciones if n in COLECCIONES] or list(COLECCIONES)
+        codigos = tuple(n for n in colecciones if n not in COLECCIONES)
+        for nombre in nombres:
+            if codigos and nombre == "beaif":
+                errores += generar_beaif(navegador, motor, codigos)
+            elif not codigos:
+                errores += COLECCIONES[nombre](navegador, motor)
         navegador.close()
     for error in errores:
         print(f"Contenido desbordado en {error}", file=sys.stderr)

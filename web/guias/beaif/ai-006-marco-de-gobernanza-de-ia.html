@@ -1,0 +1,131 @@
+<!-- hoja -->
+<h2>Resumen ejecutivo</h2>
+<p class="entrada">El marco de gobernanza define cómo se dirige y controla la inteligencia artificial: qué instancias deciden, cómo se clasifican los sistemas según su riesgo, qué supervisión reciben y cómo se rinde cuenta de sus resultados.</p>
+<div class="tarjetas">
+  <div class="tarjeta"><h3>Propósito</h3><p>Asegurar que cada sistema de IA tenga un dueño, una autorización proporcional a su riesgo y una supervisión trazable.</p></div>
+  <div class="tarjeta"><h3>Alcance</h3><p>Todos los sistemas de IA en uso, desarrollo o evaluación, internos o contratados, desde la idea hasta el retiro.</p></div>
+</div>
+<h3 class="subtitulo">Objetivos de este documento</h3>
+<ul class="lista">
+  <li>Establecer la estructura de gobierno y los niveles de autorización.</li>
+  <li>Definir la clasificación de sistemas y la supervisión que corresponde a cada clase.</li>
+  <li>Asegurar trazabilidad, escalamiento y rendición de cuentas.</li>
+</ul>
+<h3 class="subtitulo">Tres líneas de responsabilidad</h3>
+<div class="tarjetas tres">
+  <div class="tarjeta"><h3>Primera línea</h3><p>Áreas y dueños de sistema: operan y controlan el día a día.</p></div>
+  <div class="tarjeta"><h3>Segunda línea</h3><p>Riesgos, cumplimiento, seguridad y privacidad: fijan criterios y supervisan.</p></div>
+  <div class="tarjeta"><h3>Tercera línea</h3><p>Auditoría interna: evalúa de forma independiente (AI-031).</p></div>
+</div>
+<!-- hoja -->
+<h2>Definiciones y estructura de gobierno</h2>
+<table>
+  <thead><tr><th>Término</th><th>Definición</th></tr></thead>
+  <tbody>
+    <tr><td><b>Gobernanza de IA</b></td><td>Conjunto de instancias, reglas y controles que dirigen el uso de IA hacia los objetivos y dentro de los límites aceptados.</td></tr>
+    <tr><td><b>Clase de sistema</b></td><td>Categoría de riesgo asignada a un sistema, que determina autorizaciones y controles.</td></tr>
+    <tr><td><b>Trazabilidad</b></td><td>Capacidad de reconstruir qué se decidió, quién lo hizo y con qué información.</td></tr>
+    <tr><td><b>Escalamiento</b></td><td>Traslado de una decisión o un problema a una instancia de mayor nivel.</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Instancias de gobierno</h3>
+<table>
+  <thead><tr><th>Instancia</th><th>Rol en la gobernanza</th></tr></thead>
+  <tbody>
+    <tr><td><b>Directorio</b></td><td>Aprueba estrategia y apetito de riesgo. Recibe reportes semestrales.</td></tr>
+    <tr><td><b>Comité de IA</b></td><td>Autoriza sistemas de clase alta, excepciones y nuevas herramientas. Supervisa indicadores.</td></tr>
+    <tr><td><b>Liderazgo de IA</b></td><td>Opera el marco, autoriza clase media junto con riesgos y mantiene los registros.</td></tr>
+    <tr><td><b>Dueños de sistema</b></td><td>Responden por cada sistema en su ciclo de vida.</td></tr>
+    <tr><td><b>Auditoría interna</b></td><td>Verifica el funcionamiento del marco.</td></tr>
+  </tbody>
+</table>
+<p class="nota"><b>La composición y el funcionamiento del comité</b> se definen en el modelo operativo (AI-004). Este documento define qué decide cada instancia.</p>
+<!-- hoja -->
+<h2>Clasificación de sistemas</h2>
+<p class="entrada">Cada sistema se clasifica al registrarse en el REG-001 y se reclasifica cuando cambian su uso, sus datos o su autonomía.</p>
+<table>
+  <thead><tr><th>Clase</th><th>Criterios</th><th>Ejemplos</th></tr></thead>
+  <tbody>
+    <tr><td><b>Baja</b></td><td>Uso interno, sin datos personales ni confidenciales, resultado siempre revisado por una persona.</td><td>Borradores de textos, resúmenes de documentos públicos.</td></tr>
+    <tr><td><b>Media</b></td><td>Datos internos o personales no sensibles, contacto con clientes con supervisión, automatización reversible.</td><td>Asistente de atención con derivación humana, clasificación de solicitudes.</td></tr>
+    <tr><td><b>Alta</b></td><td>Datos sensibles, decisiones con efectos significativos sobre personas, acciones autónomas, impacto financiero o regulatorio relevante.</td><td>Evaluación de solicitudes, agentes que modifican sistemas, apoyo a diagnósticos.</td></tr>
+    <tr><td><b>Inaceptable</b></td><td>Usos prohibidos por la política (AI-005) o por la ley aplicable.</td><td>Manipulación de personas, vigilancia no autorizada.</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Preguntas de clasificación</h3>
+<ul class="lista revisar">
+  <li>¿Usa datos personales, sensibles o confidenciales?</li>
+  <li>¿Sus resultados afectan derechos, acceso a servicios o condiciones de personas?</li>
+  <li>¿Puede ejecutar acciones sin aprobación humana previa?</li>
+  <li>¿Un error tendría impacto financiero, legal o reputacional relevante?</li>
+  <li>¿Está sujeto a una regulación específica de su sector o jurisdicción?</li>
+</ul>
+<p>Una respuesta afirmativa sugiere clase media; dos o más, o una sobre derechos de personas o acciones autónomas, sugieren clase alta.</p>
+<!-- hoja -->
+<h2>Niveles de autorización y supervisión</h2>
+<table>
+  <thead><tr><th>Clase</th><th>Autoriza</th><th>Requisitos previos</th><th>Supervisión</th></tr></thead>
+  <tbody>
+    <tr><td><b>Baja</b></td><td>Jefatura del área</td><td>Registro en el REG-001.</td><td>Revisión humana de cada resultado. Muestreo anual.</td></tr>
+    <tr><td><b>Media</b></td><td>Líder de IA con riesgos</td><td>Evaluación de riesgos (TPL-004) y de privacidad si aplica.</td><td>Monitoreo mensual de calidad y quejas.</td></tr>
+    <tr><td><b>Alta</b></td><td>Comité de IA</td><td>Evaluación de riesgos, de impacto (TPL-005), de privacidad y de modelos. Plan de supervisión humana (TPL-012).</td><td>Monitoreo continuo, revisión trimestral y auditoría anual.</td></tr>
+    <tr><td><b>Inaceptable</b></td><td>Nadie</td><td>No se autoriza.</td><td>Detección y retiro.</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Supervisión durante la operación</h3>
+<ul class="lista">
+  <li>Cada sistema tiene indicadores de desempeño y umbrales de alerta definidos antes de operar.</li>
+  <li>Los sistemas de clase alta tienen una persona con autoridad para detenerlos.</li>
+  <li>Los cambios relevantes de modelo, datos o alcance pasan de nuevo por autorización.</li>
+  <li>Los resultados de la supervisión se reportan al comité según la frecuencia de la clase.</li>
+</ul>
+<!-- hoja -->
+<h2>Trazabilidad, escalamiento y rendición de cuentas</h2>
+<h3 class="subtitulo">Trazabilidad mínima</h3>
+<table>
+  <thead><tr><th>Qué se registra</th><th>Dónde</th></tr></thead>
+  <tbody>
+    <tr><td><b>Sistemas y su clase</b></td><td>REG-001 Inventario de sistemas de IA</td></tr>
+    <tr><td><b>Riesgos y su tratamiento</b></td><td>REG-005 Registro corporativo de riesgos</td></tr>
+    <tr><td><b>Decisiones y aprobaciones</b></td><td>REG-009 Registro de decisiones y aprobaciones</td></tr>
+    <tr><td><b>Excepciones</b></td><td>REG-013 Registro de excepciones a políticas</td></tr>
+    <tr><td><b>Cambios y versiones</b></td><td>REG-014 Registro de versiones y cambios</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Escalamiento</h3>
+<ol class="pasos">
+  <li><div><h3>Dueño del sistema</h3>Resuelve desvíos dentro de los umbrales aprobados.</div></li>
+  <li><div><h3>Liderazgo de IA</h3>Recibe desvíos que superan umbrales o afectan a otras áreas.</div></li>
+  <li><div><h3>Comité de IA</h3>Decide sobre riesgos altos, conflictos y suspensiones.</div></li>
+  <li><div><h3>Directorio</h3>Es informado de incidentes graves y de riesgos fuera del apetito aprobado.</div></li>
+</ol>
+<h3 class="subtitulo">Rendición de cuentas</h3>
+<p>El comité reporta al directorio cada semestre: sistemas por clase, riesgos relevantes, incidentes, excepciones vigentes, indicadores de valor y resultados de auditoría.</p>
+<!-- hoja -->
+<h2>Controles, indicadores y riesgos</h2>
+<table>
+  <thead><tr><th>Control</th><th>Evidencia</th><th>Frecuencia</th></tr></thead>
+  <tbody>
+    <tr><td><b>Inventario completo</b></td><td>Conciliación del REG-001 con compras y accesos.</td><td>Trimestral</td></tr>
+    <tr><td><b>Clasificación vigente</b></td><td>Fecha de última clasificación por sistema.</td><td>Semestral</td></tr>
+    <tr><td><b>Autorización proporcional</b></td><td>Sistemas de clase alta con decisión del comité.</td><td>En cada autorización</td></tr>
+    <tr><td><b>Reporte al directorio</b></td><td>Informe semestral presentado.</td><td>Semestral</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Indicadores de cumplimiento</h3>
+<table>
+  <thead><tr><th>Indicador</th><th>Fórmula</th><th>Línea base</th></tr></thead>
+  <tbody>
+    <tr><td><b>Sistemas registrados</b></td><td>Sistemas en REG-001 ÷ sistemas detectados</td><td>Primera conciliación</td></tr>
+    <tr><td><b>Sistemas autorizados</b></td><td>Sistemas con autorización vigente ÷ sistemas en operación</td><td>Primera conciliación</td></tr>
+    <tr><td><b>Supervisión al día</b></td><td>Revisiones realizadas ÷ revisiones exigidas por clase</td><td>Primer semestre</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Riesgos que mitiga</h3>
+<ul class="lista">
+  <li>Sistemas en uso sin dueño, sin registro o sin evaluación (IA en la sombra).</li>
+  <li>Controles excesivos para casos simples, que empujan a eludir el marco.</li>
+  <li>Decisiones sin respaldo que no resisten una auditoría o un reclamo.</li>
+</ul>
+<!-- hoja -->
+{% include "beaif/_cierre.html" with aprueba="el comité de IA" rel="AI-004 AI-005 AI-007 AI-008 AI-018 AI-031 TPL-004 TPL-005 TPL-012 REG-001 REG-009 REG-013 REG-014" refs="ISO/IEC 42001|NIST AI RMF|COBIT|Reglamento de IA de la UE · Reglamento (UE) 2024/1689" revision="Se revisa una vez al año." %}

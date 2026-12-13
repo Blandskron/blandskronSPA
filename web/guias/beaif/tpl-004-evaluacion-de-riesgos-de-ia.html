@@ -1,0 +1,52 @@
+<!-- hoja -->
+{% include "beaif/_ficha.html" with origen="AI-008 Marco de gestión de riesgos y cumplimiento" %}
+<h3 class="subtitulo">1. Contexto del sistema</h3>
+<div class="campos">
+  <p class="campo">Finalidad y usuarios</p>
+  <p class="campo">Datos que usa</p>
+  <p class="campo">Grado de autonomía</p>
+  <p class="campo">Clase según el AI-006</p>
+</div>
+<!-- hoja -->
+<h2>Identificación y evaluación</h2>
+<p class="entrada">Recorre cada categoría. Probabilidad e impacto de 1 a 5 según la escala del AI-008; nivel = probabilidad × impacto.</p>
+<table class="control">
+  <thead><tr><th>Categoría</th><th>Riesgo identificado</th><th>P</th><th>I</th><th>Nivel</th><th>Controles existentes</th></tr></thead>
+  <tbody>
+    <tr><td>Estratégico</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>Ético</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>Legal</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>Seguridad</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>Privacidad</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>Datos y calidad</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>Operacional</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>Reputacional</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>Proveedor</td><td></td><td></td><td></td><td></td><td></td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Preguntas de control</h3>
+<ul class="lista revisar">
+  <li>¿Qué pasa si el sistema entrega un resultado incorrecto con total seguridad?</li>
+  <li>¿Puede alguien manipularlo con instrucciones o datos maliciosos?</li>
+  <li>¿Qué información podría filtrar y a quién?</li>
+  <li>¿Quién detecta un error y en cuánto tiempo?</li>
+</ul>
+<!-- hoja -->
+<h2>Tratamiento y conclusión</h2>
+<table class="control">
+  <thead><tr><th>Riesgo</th><th>Tratamiento</th><th>Acción</th><th>Responsable</th><th>Plazo</th><th>Nivel residual</th></tr></thead>
+  <tbody><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody>
+</table>
+<h3 class="subtitulo">Conclusión</h3>
+<ul class="lista revisar">
+  <li>Riesgo residual aceptable: puede avanzar.</li>
+  <li>Puede avanzar con las condiciones indicadas.</li>
+  <li>Requiere evaluación de impacto (TPL-005) antes de decidir.</li>
+  <li>No debe avanzar.</li>
+</ul>
+<div class="campos">
+  <p class="campo">Condiciones</p>
+  <p class="campo">Riesgos registrados en REG-005</p>
+  <p class="campo">Próxima reevaluación</p>
+</div>
+{% include "beaif/_firmas.html" %}

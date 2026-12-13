@@ -89,3 +89,37 @@ class RutasTests(TestCase):
         for ruta in c.rutas():
             self.assertIn(f"{settings.SITE_URL}{ruta}</loc>", sitemap)
         self.assertIn("/beaif/", self.client.get("/llms.txt", secure=True).content.decode())
+
+
+class FuentesTests(TestCase):
+    """Fuentes de los documentos base (guias/beaif/) y registros XLSX."""
+
+    def test_fuentes_sin_marcadores(self) -> None:
+        for fuente in (settings.BASE_DIR / "guias" / "beaif").glob("*.html"):
+            with self.subTest(fuente=fuente.name):
+                self.assertIsNone(PLACEHOLDER_RE.search(fuente.read_text(encoding="utf-8")))
+
+    def test_cada_fuente_corresponde_a_un_descargable(self) -> None:
+        esperados = {i.archivo_base for i in c.todos_los_descargables()}
+        for fuente in (settings.BASE_DIR / "guias" / "beaif").glob("*.html"):
+            if not fuente.name.startswith("_") and fuente.stem != "base":
+                self.assertIn(fuente.stem, esperados, fuente.name)
+
+    def test_registros_definidos_tienen_xlsx_con_columnas(self) -> None:
+        import sys
+
+        from openpyxl import load_workbook
+
+        sys.path.insert(0, str(settings.BASE_DIR / "guias"))
+        from registros_beaif import REGISTROS
+
+        carpeta = settings.BASE_DIR / "static" / c.CARPETA_ESTATICA
+        for registro in c.REGISTROS:
+            if registro.codigo not in REGISTROS:
+                continue
+            with self.subTest(registro=registro.codigo):
+                libro = load_workbook(carpeta / f"{registro.archivo_base}.xlsx")
+                self.assertEqual(libro.sheetnames, ["Instrucciones", "Registro"])
+                columnas = [celda.value for celda in libro["Registro"][1]]
+                self.assertEqual(columnas, [n for n, _, _ in REGISTROS[registro.codigo]["columnas"]])
+                self.assertEqual(libro["Registro"].max_row, 1, "Sin datos de ejemplo")

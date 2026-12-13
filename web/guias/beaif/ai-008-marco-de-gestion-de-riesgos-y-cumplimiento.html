@@ -1,0 +1,137 @@
+<!-- hoja -->
+<h2>Resumen ejecutivo</h2>
+<p class="entrada">Este marco define cómo la organización identifica, evalúa, trata y acepta los riesgos de la inteligencia artificial, y cómo asegura el cumplimiento de sus obligaciones legales, regulatorias y contractuales.</p>
+<div class="tarjetas">
+  <div class="tarjeta"><h3>Propósito</h3><p>Tomar riesgos de forma consciente: conocerlos, decidir qué hacer con ellos y dejar constancia de quién los acepta.</p></div>
+  <div class="tarjeta"><h3>Alcance</h3><p>Riesgos estratégicos, éticos, legales, de seguridad, privacidad, datos, operación, reputación y proveedores asociados a la IA.</p></div>
+</div>
+<h3 class="subtitulo">Objetivos de este documento</h3>
+<ul class="lista">
+  <li>Establecer el método para identificar, clasificar y mitigar riesgos.</li>
+  <li>Definir cuándo se exige evaluación de impacto.</li>
+  <li>Gestionar obligaciones regulatorias, propiedad intelectual y responsabilidad legal.</li>
+  <li>Fijar quién puede aceptar cada nivel de riesgo.</li>
+</ul>
+<p class="nota"><b>Este marco no reemplaza la asesoría legal.</b> La interpretación de cada obligación la valida el área legal de la organización con la fuente oficial vigente.</p>
+<!-- hoja -->
+<h2>Definiciones, principios y roles</h2>
+<table>
+  <thead><tr><th>Término</th><th>Definición</th></tr></thead>
+  <tbody>
+    <tr><td><b>Riesgo</b></td><td>Efecto posible de la incertidumbre sobre los objetivos, expresado como evento, causa y consecuencia.</td></tr>
+    <tr><td><b>Riesgo inherente</b></td><td>Nivel de riesgo antes de aplicar controles.</td></tr>
+    <tr><td><b>Riesgo residual</b></td><td>Nivel de riesgo que queda después de los controles.</td></tr>
+    <tr><td><b>Apetito de riesgo</b></td><td>Nivel de riesgo que la organización está dispuesta a asumir para lograr sus objetivos.</td></tr>
+    <tr><td><b>Obligación</b></td><td>Requisito exigible por ley, regulación, contrato o compromiso voluntario.</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Principios</h3>
+<ul class="lista">
+  <li><b>Integrado.</b> Los riesgos de IA se gestionan dentro del sistema de riesgos corporativo, no aparte.</li>
+  <li><b>Proporcional.</b> La profundidad del análisis depende de la clase del sistema (AI-006).</li>
+  <li><b>Continuo.</b> Se reevalúa ante cambios de modelo, datos, uso o regulación.</li>
+</ul>
+<h3 class="subtitulo">Roles y responsabilidades</h3>
+<table>
+  <thead><tr><th>Rol</th><th>Responsabilidad</th></tr></thead>
+  <tbody>
+    <tr><td><b>Dueño del riesgo</b></td><td>Gestiona el riesgo y ejecuta las acciones de tratamiento.</td></tr>
+    <tr><td><b>Gestión de riesgos</b></td><td>Mantiene el método y el REG-005, y consolida reportes.</td></tr>
+    <tr><td><b>Legal y cumplimiento</b></td><td>Identifica obligaciones y mantiene el REG-015.</td></tr>
+    <tr><td><b>Comité de IA</b></td><td>Valida evaluaciones de clase alta y acepta riesgos altos.</td></tr>
+  </tbody>
+</table>
+<!-- hoja -->
+<h2>Identificación y clasificación de riesgos</h2>
+<table>
+  <thead><tr><th>Categoría</th><th>Ejemplos de riesgo</th></tr></thead>
+  <tbody>
+    <tr><td><b>Estratégico</b></td><td>Inversión sin retorno, dependencia de un proveedor, pérdida de competitividad.</td></tr>
+    <tr><td><b>Ético</b></td><td>Sesgos, falta de transparencia, decisiones sin supervisión.</td></tr>
+    <tr><td><b>Legal</b></td><td>Incumplimiento de protección de datos, consumidor, sector o regulación de IA.</td></tr>
+    <tr><td><b>Seguridad</b></td><td>Inyección de instrucciones, exfiltración, acciones no autorizadas de agentes.</td></tr>
+    <tr><td><b>Datos y calidad</b></td><td>Resultados inexactos, información desactualizada, alucinaciones.</td></tr>
+    <tr><td><b>Operacional</b></td><td>Caídas, degradación del desempeño, costos variables fuera de control.</td></tr>
+    <tr><td><b>Reputacional</b></td><td>Respuestas ofensivas, errores públicos, uso percibido como invasivo.</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Escala de evaluación</h3>
+<table>
+  <thead><tr><th>Valor</th><th>Probabilidad</th><th>Impacto</th></tr></thead>
+  <tbody>
+    <tr><td><b>1</b></td><td>Rara: no se espera en el período.</td><td>Insignificante: sin efecto apreciable.</td></tr>
+    <tr><td><b>2</b></td><td>Poco probable.</td><td>Menor: efecto interno acotado.</td></tr>
+    <tr><td><b>3</b></td><td>Posible.</td><td>Moderado: afecta clientes o un proceso clave.</td></tr>
+    <tr><td><b>4</b></td><td>Probable.</td><td>Mayor: daño financiero, legal o a personas.</td></tr>
+    <tr><td><b>5</b></td><td>Casi segura.</td><td>Severo: daño grave o irreversible.</td></tr>
+  </tbody>
+</table>
+<p>Nivel = probabilidad × impacto. Bajo: 1 a 4 · Medio: 5 a 9 · Alto: 10 a 16 · Crítico: 17 a 25. Ajusta los tramos a tu apetito de riesgo.</p>
+<!-- hoja -->
+<h2>Mitigación, impacto y aceptación</h2>
+<table>
+  <thead><tr><th>Tratamiento</th><th>Cuándo se usa</th></tr></thead>
+  <tbody>
+    <tr><td><b>Mitigar</b></td><td>Se agregan controles para bajar probabilidad o impacto. Es la opción habitual.</td></tr>
+    <tr><td><b>Transferir</b></td><td>Se comparte con un tercero mediante contrato o seguro. La responsabilidad ante personas no se transfiere.</td></tr>
+    <tr><td><b>Evitar</b></td><td>Se descarta o rediseña el uso porque el riesgo no se puede reducir lo suficiente.</td></tr>
+    <tr><td><b>Aceptar</b></td><td>Se asume el riesgo residual con autorización y fecha de revisión.</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Evaluación de impacto</h3>
+<p>Además de la evaluación de riesgos (TPL-004), se exige una evaluación de impacto (TPL-005) para todo sistema de clase alta y para cualquier sistema que tome o apoye decisiones sobre personas. Analiza efectos sobre derechos, grupos vulnerables, trabajadores y sociedad.</p>
+<h3 class="subtitulo">Quién acepta el riesgo residual</h3>
+<table>
+  <thead><tr><th>Nivel residual</th><th>Acepta</th><th>Revisión</th></tr></thead>
+  <tbody>
+    <tr><td><b>Bajo</b></td><td>Dueño del riesgo</td><td>Anual</td></tr>
+    <tr><td><b>Medio</b></td><td>Gerencia del área con gestión de riesgos</td><td>Semestral</td></tr>
+    <tr><td><b>Alto</b></td><td>Comité de IA</td><td>Trimestral</td></tr>
+    <tr><td><b>Crítico</b></td><td>No se acepta: se mitiga o se evita</td><td>Hasta bajar de nivel</td></tr>
+  </tbody>
+</table>
+<!-- hoja -->
+<h2>Cumplimiento y responsabilidad legal</h2>
+<h3 class="subtitulo">Obligaciones regulatorias</h3>
+<p>Legal identifica las obligaciones aplicables y las registra en el REG-015 con su fuente oficial, sistemas afectados, responsable y evidencia. Revisa al menos protección de datos personales, regulación de IA en las jurisdicciones donde opera u ofrece servicios, protección al consumidor, normas laborales y regulación sectorial.</p>
+<h3 class="subtitulo">Propiedad intelectual</h3>
+<ul class="lista">
+  <li>Verifica los términos de cada herramienta sobre propiedad de entradas y resultados.</li>
+  <li>No uses contenido de terceros para entrenar o ajustar modelos sin derecho a hacerlo.</li>
+  <li>Revisa que los resultados publicados no reproduzcan obras protegidas.</li>
+  <li>Define en los contratos la propiedad de modelos, datos y desarrollos.</li>
+</ul>
+<h3 class="subtitulo">Responsabilidad legal</h3>
+<ul class="lista">
+  <li>La organización responde ante terceros por los resultados de los sistemas que usa.</li>
+  <li>Los contratos con proveedores asignan responsabilidades, garantías y límites (AI-016).</li>
+  <li>Las decisiones relevantes conservan evidencia de la supervisión humana aplicada.</li>
+</ul>
+<!-- hoja -->
+<h2>Controles, indicadores y riesgos</h2>
+<table>
+  <thead><tr><th>Control</th><th>Evidencia</th><th>Frecuencia</th></tr></thead>
+  <tbody>
+    <tr><td><b>Evaluación previa</b></td><td>TPL-004 aprobado antes de operar.</td><td>Por sistema</td></tr>
+    <tr><td><b>Registro de riesgos</b></td><td>REG-005 actualizado.</td><td>Trimestral</td></tr>
+    <tr><td><b>Registro de obligaciones</b></td><td>REG-015 revisado por legal.</td><td>Semestral</td></tr>
+    <tr><td><b>Aceptación formal</b></td><td>Riesgos aceptados con responsable y fecha.</td><td>En cada aceptación</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Indicadores de cumplimiento</h3>
+<table>
+  <thead><tr><th>Indicador</th><th>Fórmula</th><th>Línea base</th></tr></thead>
+  <tbody>
+    <tr><td><b>Cobertura de evaluación</b></td><td>Sistemas con TPL-004 ÷ sistemas en operación</td><td>Primer inventario</td></tr>
+    <tr><td><b>Acciones en plazo</b></td><td>Acciones de tratamiento cumplidas ÷ acciones vencidas</td><td>Primer trimestre</td></tr>
+    <tr><td><b>Riesgos altos abiertos</b></td><td>Riesgos de nivel alto o crítico sin tratamiento</td><td>Primer trimestre</td></tr>
+    <tr><td><b>Cumplimiento regulatorio</b></td><td>Obligaciones en estado «Cumple» ÷ obligaciones del REG-015</td><td>Primera revisión</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Riesgos del propio marco</h3>
+<ul class="lista">
+  <li>Evaluaciones de trámite: se exige evidencia y validación del comité para clase alta.</li>
+  <li>Registro desactualizado: revisión trimestral con dueños de riesgo.</li>
+</ul>
+<!-- hoja -->
+{% include "beaif/_cierre.html" with aprueba="el comité de IA" sin_excepcion="Los riesgos críticos no admiten excepción." rel="AI-005 AI-006 AI-007 AI-009 AI-010 AI-016 TPL-004 TPL-005 REG-005 REG-013 REG-015" refs="ISO/IEC 23894|ISO/IEC 42001|NIST AI RMF|OWASP GenAI Security Project|Reglamento de IA de la UE · Reglamento (UE) 2024/1689|RGPD · Reglamento (UE) 2016/679|Chile · Ley 21.719" revision="Se revisa una vez al año y ante cambios regulatorios relevantes." %}
