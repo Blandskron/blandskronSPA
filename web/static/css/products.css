@@ -1,5 +1,5 @@
 @layer pages {
-  .product-bar, .product-actions {
+  .product-actions {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
@@ -8,15 +8,8 @@
     font-weight: 650;
     overflow-wrap: anywhere;
   }
-  .product-bar { border-bottom: var(--stroke) solid var(--line); }
-  .product-bar .brand { margin-right: auto; }
-  .product-bar a, .product-actions a:not(.btn), .product-copy a {
-    text-underline-offset: .28em;
-    text-decoration: underline;
-  }
-  .product-bar a:nth-child(2) { text-decoration: none; font-family: var(--display); }
   .product-stage {
-    padding-top: clamp(3rem, 6vw, 6rem);
+    padding-block: clamp(3rem, 6vw, 6rem) clamp(2.5rem, 5vw, 4.5rem);
     text-align: center;
     background: radial-gradient(ellipse at center, var(--accent-soft), transparent 72%);
   }
@@ -27,7 +20,7 @@
     margin-block: 1.25rem;
     text-wrap: balance;
   }
-  .product-stage h1 span, .product-actions a:not(.btn), .product-copy a { color: var(--accent-text); }
+  .product-stage h1 span { color: var(--accent-text); }
   .product-stage h1 { font-size: clamp(2.1rem, 4.5vw, 4rem); }
   .product-stage h1 span { display: inline-block; }
   .product-stage .lead { max-width: 58ch; margin-inline: auto; }
@@ -47,7 +40,7 @@
     padding-block: clamp(3rem, 7vw, 6rem);
     align-items: start;
   }
-  .product-detail { border-top: var(--stroke) solid var(--line); align-items: center; }
+  .product-detail { align-items: center; }
   .product-grid h2, .product-detail h2, .product-copy h2 {
     font-size: clamp(1.4rem, 2vw, 1.85rem);
     margin-block: .8rem;
@@ -60,14 +53,14 @@
     line-height: 1.75;
   }
   .product-copy h2 { margin-top: 2.25rem; }
+  .product-copy + .sep + .product-copy { padding-top: 1rem; }
+  .product-copy:has(+ .sep) { padding-bottom: 2.5rem; }
+  .product-bloque .eyebrow { margin-top: 2.25rem; }
+  .product-bloque h2 { margin-top: .6rem; }
   .product-note { background: var(--accent-soft); padding: var(--e-4); margin-top: var(--e-6); }
   @media (min-width: 54rem) {
     .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .product-detail { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
-  }
-  @media (max-width: 40rem) {
-    .product-bar { gap: .8rem; font-size: .875rem; }
-    .product-bar .logo { width: 7rem; }
   }
   @media (max-width: 52rem) {
     .product-stage h1 span { display: block; }

@@ -1,0 +1,8 @@
+{# Parámetros: ninguno (usa `english`). Botón único de cambio de tema; theme.js lee las etiquetas data-label-*. Solo uno por página. #}
+{% load static %}<button class="theme-btn" type="button" id="theme-btn"
+  aria-label="{% if english %}Switch to dark mode{% else %}Cambiar a modo oscuro{% endif %}" aria-pressed="false"
+  data-label-oscuro="{% if english %}Switch to dark mode{% else %}Cambiar a modo oscuro{% endif %}"
+  data-label-claro="{% if english %}Switch to light mode{% else %}Cambiar a modo claro{% endif %}">
+  <svg class="sun" aria-hidden="true"><use href="{% static 'icons/sprite.svg' %}#sol"/></svg>
+  <svg class="moon" aria-hidden="true"><use href="{% static 'icons/sprite.svg' %}#luna"/></svg>
+</button>

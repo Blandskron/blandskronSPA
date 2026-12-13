@@ -13,6 +13,7 @@ Guía operativa **Agent-First** para trabajar en el sitio comercial de **BLANDSK
 3. **Sistema de diseño (Skill):** [`.agents/skills/blandskron-cl-v2/SKILL.md`](.agents/skills/blandskron-cl-v2/SKILL.md) — Tokens CSS, capas, componentes y verificación visual.
 4. **Accesibilidad:** [`web/docs/accesibilidad.md`](web/docs/accesibilidad.md) — Matriz WCAG 2.2 nivel AA.
 5. **Despliegue:** [`web/docs/despliegue.md`](web/docs/despliegue.md) — Checklist de Docker y cPanel / Passenger.
+6. **Roadmap KronCode y BEAIF:** [`web/docs/roadmap-kroncode-beaif.md`](web/docs/roadmap-kroncode-beaif.md) — Tablero kanban por ciclos. Léelo antes de tocar `/kroncode`, enlaces, dirección o la sección BEAIF.
 
 ---
 

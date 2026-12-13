@@ -12,7 +12,7 @@
       <p class="lead muted">Nuestro equipo revisará tu mensaje y te contactará para coordinar una primera reunión de 30 minutos.</p>
       {% endif %}
       {% if SITIO.whatsapp_url %}
-      <p class="muted">¿Es urgente? Escríbenos por <a href="{{ SITIO.whatsapp_url }}" rel="noopener noreferrer">WhatsApp ({{ SITIO.whatsapp_legible }})</a>.</p>
+      <p class="muted">¿Es urgente? Escríbenos por <a href="{{ SITIO.whatsapp_url }}" target="_blank" rel="noopener noreferrer">WhatsApp ({{ SITIO.whatsapp_legible }})<span class="sr-only"> (abre en otra pestaña)</span></a>.</p>
       {% endif %}
       <div class="form-actions">
         {% include "components/_boton.html" with texto="Volver al inicio" href="/" %}

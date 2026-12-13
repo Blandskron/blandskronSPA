@@ -10,7 +10,7 @@ Si ya tienes un horario en mente, responde a este correo con tu disponibilidad. 
 Hasta pronto,
 Equipo de BLANDSKRON
 
-{{ razon_social }} · Santiago, Chile
+{{ razon_social }} · {{ direccion }}
 {{ correo_publico }}
 {{ telefono_legible }}
 {{ sitio_url }}

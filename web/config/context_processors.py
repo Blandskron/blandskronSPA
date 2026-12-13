@@ -8,6 +8,10 @@ from django.http import HttpRequest
 from django.utils import timezone
 from django.utils.functional import SimpleLazyObject
 
+# Domicilio comercial confirmado por la empresa (roadmap D-01, 13-12-2026).
+DIRECCION = "Morandé 835, piso 11, oficina 1107"
+COMUNA = "Santiago"
+
 WHATSAPP_DEFAULT_MESSAGE = "Hola, quiero agendar una reunión con Blandskron."
 
 
@@ -51,6 +55,8 @@ def sitio(request: HttpRequest) -> dict[str, Any]:
             "whatsapp_url": construir_whatsapp_url(whatsapp_raw),
             "anio": timezone.localdate().year,
             "ciudad": "Santiago, Chile",
+            "direccion": DIRECCION,
+            "direccion_completa": f"{DIRECCION}, {COMUNA}, Chile",
             "fundador_nombre": "Bastián Landskron",
             "fundador_url": "https://blandskron.com/",
             "credenciales_url": "https://blandskron.com/credenciales/",

@@ -20,7 +20,7 @@ from django.urls import reverse
 from django.utils import timezone
 
 from apps.contacto.models import Lead
-from config.context_processors import formatear_whatsapp_legible
+from config.context_processors import COMUNA, DIRECCION, formatear_whatsapp_legible
 
 logger = logging.getLogger(__name__)
 
@@ -86,6 +86,7 @@ def _contexto(lead: Lead) -> dict[str, object]:
         "lead": lead,
         "interes_legible": lead.get_necesidad_display(),
         "razon_social": RAZON_SOCIAL,
+        "direccion": f"{DIRECCION}, {COMUNA}, Chile",
         "sitio_url": settings.SITE_URL,
         "correo_publico": settings.CONTACT_EMAIL_PUBLIC,
         "admin_url": construir_url_admin_lead(lead),

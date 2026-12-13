@@ -26,10 +26,11 @@
 
     var toggle = document.getElementById("theme-btn");
     if (toggle) {
-      toggle.setAttribute(
-        "aria-label",
-        effective === "dark" ? "Cambiar a modo claro" : "Cambiar a modo oscuro"
-      );
+      var label =
+        effective === "dark"
+          ? toggle.getAttribute("data-label-claro") || "Cambiar a modo claro"
+          : toggle.getAttribute("data-label-oscuro") || "Cambiar a modo oscuro";
+      toggle.setAttribute("aria-label", label);
       toggle.setAttribute("aria-pressed", String(effective === "dark"));
     }
 
