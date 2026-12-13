@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% load static %}
+{# Layout de secciones especiales (KronCode, BEAIF): mismos tokens, header y footer propios. Requiere el contexto `especial`. #}
+{% block meta %}<link rel="stylesheet" href="{% static 'css/especial.css' %}">{% block especial_meta %}{% endblock %}{% endblock %}
+{% block body_class %}especial{% endblock %}
+{% block header %}{% include "especial/_header.html" %}{% endblock %}
+{% block footer %}{% include "especial/_footer.html" %}{% endblock %}
+{% block whatsapp %}{% endblock %}

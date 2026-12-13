@@ -35,9 +35,10 @@
           <li><a href="/empresa/">Sobre Blandskron</a></li>
           <li><a href="/tecnologia-propia/">Blandskron Lab</a></li>
           <li><a href="/kroncode">KronCode</a></li>
+          <li><a href="/beaif/">BEAIF · Framework de IA</a></li>
           <li><a href="{% if es_portada %}#insights{% else %}/#insights{% endif %}">Insights</a></li>
           <li><a href="{% if es_portada %}#talento{% else %}/#talento{% endif %}">Talento</a></li>
-          <li><a href="{{ SITIO.fundador_url }}" rel="noopener noreferrer">Fundador</a></li>
+          <li><a href="{{ SITIO.fundador_url }}" target="_blank" rel="noopener noreferrer">Fundador<span class="sr-only"> (abre en otra pestaña)</span></a></li>
         </ul>
       </div>
 
@@ -47,9 +48,9 @@
           <li><a href="/contacto/">Agenda una reunión</a></li>
           <li><a href="mailto:{{ SITIO.correo }}">{{ SITIO.correo }}</a></li>
           {% if SITIO.whatsapp_url %}
-          <li><a href="{{ SITIO.whatsapp_url }}" rel="noopener noreferrer">WhatsApp</a></li>
+          <li><a href="{{ SITIO.whatsapp_url }}" target="_blank" rel="noopener noreferrer">WhatsApp<span class="sr-only"> (abre en otra pestaña)</span></a></li>
           {% endif %}
-          <li>{{ SITIO.ciudad }}</li>
+          <li><address>{{ SITIO.direccion }}<br>{{ SITIO.ciudad }}</address></li>
         </ul>
       </div>
     </div>

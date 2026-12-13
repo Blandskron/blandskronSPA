@@ -8,6 +8,8 @@ from django.http import Http404, HttpRequest, HttpResponse
 from django.shortcuts import render
 from django.template.loader import render_to_string
 
+from apps.beaif.content import PILARES as BEAIF_PILARES
+from apps.beaif.content import rutas as beaif_rutas
 from apps.casos.models import Caso, casos_visibles
 from apps.contacto.forms import ContactoForm
 from apps.core.seo import schema_pagina_interior, schema_portada
@@ -335,6 +337,7 @@ def sitemap_xml(request: HttpRequest) -> HttpResponse:
     base = settings.SITE_URL.rstrip("/")
     rutas: list[str] = [
         *("/" + route for route, _ in product_pages()),
+        *beaif_rutas(),
         "/",
         "/servicios/",
         *(s.url for s in SERVICIOS),
@@ -376,6 +379,9 @@ def llms_txt(request: HttpRequest) -> HttpResponse:
     plataformas_md = "\n".join(
         f"- [{p.nombre}]({p.url}) ({p.estado}): {p.resumen}" for p in PLATAFORMAS_PROPIAS
     )
+    beaif_md = "\n".join(
+        f"- [Pilar {p.numero} · {p.titulo}]({base}{p.url}): {p.proposito}" for p in BEAIF_PILARES
+    )
     cuerpo = (
         "# BLANDSKRON SpA (blandskron.cl)\n\n"
         "> Inteligencia artificial que funciona en el mundo real. Diseñamos, construimos y "
@@ -385,6 +391,9 @@ def llms_txt(request: HttpRequest) -> HttpResponse:
         f"{soluciones_md}\n\n"
         "## Blandskron Lab · Plataformas propias\n\n"
         f"{plataformas_md}\n\n"
+        "## BEAIF · BLANDSKRON Enterprise AI Framework\n\n"
+        f"Marco abierto (CC BY 4.0) para la estrategia, gobernanza e implementación de IA: {base}/beaif/\n"
+        f"{beaif_md}\n\n"
         "## Información corporativa y contacto\n\n"
         f"- Empresa: {base}/empresa/\n"
         f"- Contacto comercial: {base}/contacto/\n"

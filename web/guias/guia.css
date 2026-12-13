@@ -404,3 +404,28 @@ td:last-child {
   text-decoration: none;
   white-space: nowrap;
 }
+
+/* Documentos base de BEAIF: campos para completar y control de versiones */
+.campo {
+  display: grid;
+  grid-template-columns: 34% 1fr;
+  align-items: end;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.campo::after {
+  content: "";
+  height: 22px;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.campos {
+  display: grid;
+  gap: 12px;
+}
+
+.control td {
+  height: 30px;
+}

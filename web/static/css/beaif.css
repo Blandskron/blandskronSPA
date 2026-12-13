@@ -1,0 +1,276 @@
+/* BEAIF: bloques propios sobre especial.css y products.css. Solo tokens. */
+@layer pages {
+  .beaif-seccion {
+    padding-block: clamp(3rem, 6vw, 5.5rem);
+  }
+
+  .beaif-seccion > h2,
+  .beaif-dos h2 {
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    letter-spacing: -0.04em;
+    margin-block: 0.9rem 1.5rem;
+    max-width: 30ch;
+    text-wrap: balance;
+  }
+
+  .beaif-dos {
+    display: grid;
+    gap: var(--e-6);
+    align-items: start;
+
+    & p + p {
+      margin-top: var(--e-4);
+    }
+  }
+
+  .beaif-entrada {
+    max-width: 62ch;
+    margin-bottom: var(--e-6);
+  }
+
+  .beaif-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+    padding: 0;
+    margin: var(--e-4) 0 0;
+
+    & li {
+      padding: 0.3rem 0.8rem;
+      border-radius: var(--r-pill);
+      background-color: var(--accent-soft);
+      font-size: var(--t-sm);
+      line-height: 1.5;
+    }
+  }
+
+  .beaif-pilares,
+  .beaif-tarjetas,
+  .beaif-docs,
+  .beaif-etapas {
+    display: grid;
+    gap: var(--e-5);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .beaif-pilar,
+  .beaif-tarjetas li,
+  .beaif-doc,
+  .beaif-etapas li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    height: 100%;
+    padding: var(--e-5);
+    border: var(--stroke) solid var(--line);
+    border-radius: var(--r-lg);
+    background-color: var(--surface);
+
+    & h3 {
+      font-size: 1.25rem;
+      letter-spacing: -0.03em;
+    }
+  }
+
+  .beaif-pilar {
+    color: inherit;
+    transition: border-color var(--m-fast);
+
+    &:hover,
+    &:focus-visible {
+      border-color: var(--accent-text);
+    }
+
+    & p {
+      color: var(--muted);
+    }
+  }
+
+  .beaif-mas {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    margin-top: auto;
+    color: var(--accent-text);
+    font-weight: 650;
+
+    & svg {
+      width: 1em;
+      height: 1em;
+    }
+  }
+
+  .beaif-meta {
+    color: var(--muted);
+    font-size: var(--t-sm);
+  }
+
+  .beaif-num {
+    display: block;
+    font-family: var(--mono);
+    font-size: var(--t-sm);
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent-text);
+  }
+
+  .beaif-cifras {
+    background-color: var(--bg-alt);
+    border-block: var(--stroke) solid var(--line);
+
+    & dl {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+      gap: var(--e-5);
+      margin-block: 0;
+      padding-block: var(--e-6);
+    }
+
+    & dt {
+      font-family: var(--mono);
+      font-size: var(--t-xs);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    & dd {
+      margin: 0;
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: clamp(2.2rem, 4vw, 3.25rem);
+      letter-spacing: -0.04em;
+      color: var(--accent-text);
+    }
+  }
+
+  .beaif-pasos,
+  .beaif-estructura,
+  .beaif-lista {
+    display: grid;
+    gap: 0.75rem;
+    padding-left: 1.6rem;
+    margin: 0;
+
+    & li::marker {
+      color: var(--accent-text);
+      font-family: var(--mono);
+    }
+  }
+
+  .beaif-estructura {
+    margin-block: var(--e-5);
+  }
+
+  .beaif-ancho {
+    max-width: 62rem;
+  }
+
+  .beaif-docs {
+    margin-block: var(--e-5) var(--e-7, 3rem);
+  }
+
+  .beaif-filas {
+    list-style: none;
+    padding: 0;
+    margin: var(--e-4) 0 0;
+    border-top: var(--stroke) solid var(--line);
+
+    & li {
+      display: grid;
+      gap: 0.35rem 1.25rem;
+      align-items: center;
+      padding-block: 0.9rem;
+      border-bottom: var(--stroke) solid var(--line);
+      line-height: 1.55;
+    }
+
+    & .eyebrow::before {
+      display: none;
+    }
+  }
+
+  .beaif-descargas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: auto;
+    padding-top: 0.5rem;
+  }
+
+  .beaif-paginacion {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--e-4);
+    margin-top: 3rem;
+  }
+
+  .beaif-banda {
+    display: grid;
+    gap: var(--e-5);
+    align-items: center;
+    margin-block: clamp(2rem, 5vw, 4rem);
+    padding: clamp(1.75rem, 4vw, 3rem);
+    border-radius: var(--r-xl);
+    background-color: var(--accent-soft);
+
+    & h2 {
+      font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+      letter-spacing: -0.035em;
+      margin-bottom: 0.6rem;
+    }
+  }
+
+  .beaif-aviso {
+    padding-block: var(--e-5);
+    color: var(--muted);
+    font-size: var(--t-sm);
+
+    & p + p {
+      margin-top: 0.5rem;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .beaif-pilares,
+    .beaif-docs {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .beaif-tarjetas,
+    .beaif-etapas {
+      grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    }
+
+    .beaif-filas li {
+      grid-template-columns: 6.5rem minmax(0, 1fr) auto;
+    }
+
+    .beaif-filas li:not(:has(.eyebrow)) {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .beaif-pilares {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .beaif-tarjetas {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .beaif-dos {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    }
+
+    .beaif-banda {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+  }
+}

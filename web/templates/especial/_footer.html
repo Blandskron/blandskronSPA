@@ -1,0 +1,35 @@
+{# Footer de secciones especiales. Contexto: especial (nombre, descripcion, columnas, inicio), SITIO, english. #}
+{% include "components/_separador.html" %}
+<footer class="especial-footer">
+  <div class="wrap">
+    <div class="especial-foot-grid">
+      <div class="especial-foot-marca">
+        {% include "components/_logo.html" with href="/" lazy=True %}
+        <p><a class="especial-nombre" href="{{ especial.inicio }}">{{ especial.nombre }}</a></p>
+        <p class="especial-foot-desc">{{ especial.descripcion }}</p>
+        {% include "especial/_enlace.html" with href="/" texto=english|yesno:"Back to blandskron.cl,Volver a blandskron.cl" %}
+      </div>
+      {% for titulo, enlaces in especial.columnas %}
+      <div>
+        <h2>{{ titulo }}</h2>
+        <ul>
+          {% for label, url in enlaces %}<li>{% include "especial/_enlace.html" with href=url texto=label actual=request.path %}</li>{% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+      <div>
+        <h2>{% if english %}Company{% else %}Empresa{% endif %}</h2>
+        <address>
+          <span>{{ SITIO.razon_social }}</span>
+          <span>{{ SITIO.direccion }}</span>
+          <span>{{ SITIO.ciudad }}</span>
+          <a class="especial-link" href="mailto:{{ SITIO.correo }}">{{ SITIO.correo }}</a>
+        </address>
+      </div>
+    </div>
+    <div class="especial-foot-bottom">
+      <span>© {{ SITIO.anio }} {{ SITIO.razon_social }}. {% if english %}All rights reserved.{% else %}Todos los derechos reservados.{% endif %}</span>
+      <span>{% if especial.pie %}{{ especial.pie }}{% elif english %}{{ especial.nombre }} is a product by {{ SITIO.razon_social }}.{% else %}{{ especial.nombre }} es un producto de {{ SITIO.razon_social }}.{% endif %}</span>
+    </div>
+  </div>
+</footer>

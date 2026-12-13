@@ -2,7 +2,7 @@
   <div class="wrap">
     <span>Chile · Español</span>
     <a href="{% if es_portada %}#talento{% else %}/#talento{% endif %}">Trabaja con nosotros</a>
-    <a href="{{ SITIO.fundador_url }}" rel="noopener noreferrer">Fundador · blandskron.com</a>
+    <a href="{{ SITIO.fundador_url }}" target="_blank" rel="noopener noreferrer">Fundador · blandskron.com<span class="sr-only"> (abre en otra pestaña)</span></a>
     <a href="{% if es_portada %}#contacto{% else %}/#contacto{% endif %}">Contacto</a>
   </div>
 </div>
@@ -22,10 +22,7 @@
       {% endif %}
     </nav>
 
-    <button class="theme-btn" type="button" id="theme-btn" aria-label="Cambiar a modo oscuro" aria-pressed="false">
-      <svg class="sun" aria-hidden="true"><use href="{% static 'icons/sprite.svg' %}#sol"/></svg>
-      <svg class="moon" aria-hidden="true"><use href="{% static 'icons/sprite.svg' %}#luna"/></svg>
-    </button>
+    {% include "components/_tema.html" %}
 
     <a class="btn btn-primary" href="{% if es_portada %}#contacto{% else %}/#contacto{% endif %}">
       Agenda una reunión

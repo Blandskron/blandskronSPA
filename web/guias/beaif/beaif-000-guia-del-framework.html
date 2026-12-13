@@ -1,0 +1,82 @@
+<!-- hoja -->
+<h2>Lo esencial en una página</h2>
+<p class="entrada">Implementar IA no consiste solo en incorporar herramientas, desarrollar agentes o automatizar procesos. Requiere una estrategia que identifique oportunidades, gestione riesgos, asigne responsabilidades, desarrolle capacidades en las personas y mida el valor generado.</p>
+<div class="tarjetas">
+  <div class="tarjeta"><h3>Qué es</h3><p>Un catálogo de {{ TOTALES.instrumentos }} instrumentos documentales: {{ TOTALES.documentos }} documentos corporativos, {{ TOTALES.plantillas }} plantillas y {{ TOTALES.registros }} registros, organizados en {{ TOTALES.pilares }} pilares.</p></div>
+  <div class="tarjeta"><h3>Para quién</h3><p>Directorios, gerencias y equipos que lideran la adopción de IA en empresas privadas e instituciones públicas.</p></div>
+  <div class="tarjeta"><h3>Cómo se usa</h3><p>Descargas el documento base, lo adaptas a tu organización y lo apruebas según tu propio modelo de gobierno.</p></div>
+  <div class="tarjeta"><h3>Qué no es</h3><p>No es una certificación ni una obligación de producir todos los documentos. Una empresa pequeña puede consolidar varios en uno.</p></div>
+</div>
+<h3 class="subtitulo">Qué encontrarás en esta guía</h3>
+<ul class="lista">
+  <li><b>Los ocho pilares</b> y los documentos de cada uno.</li>
+  <li><b>Las plantillas y los registros</b> que aplican el framework a cada iniciativa.</li>
+  <li><b>El ciclo de implementación</b> y el orden recomendado para construir la documentación.</li>
+  <li><b>La estructura común</b> de todos los documentos.</li>
+  <li><b>Las referencias</b> internacionales con las que se contrasta.</li>
+</ul>
+<!-- hoja -->
+<h2>Un marco agnóstico</h2>
+<p class="entrada">BEAIF reúne decisiones que se repiten en cualquier organización. Por eso no depende de quién eres ni de qué tecnología usas.</p>
+<h3 class="subtitulo">Es independiente de</h3>
+<ul class="lista">{% for item in INDEPENDENCIA %}<li>{{ item }}.</li>{% endfor %}</ul>
+<h3 class="subtitulo">Principios del framework</h3>
+<ul class="lista">{% for principio in PRINCIPIOS_BEAIF %}<li>{{ principio }}</li>{% endfor %}</ul>
+<p class="nota"><b>Documentos, plantillas y registros cumplen funciones distintas.</b> Los documentos establecen cómo actúa la organización. Las plantillas aplican esas definiciones a cada iniciativa. Los registros mantienen visible lo que ocurre con la IA en el tiempo.</p>
+<!-- hoja -->
+<h2>Ocho pilares</h2>
+<p class="entrada">Cada pilar agrupa cuatro documentos y tiene responsables naturales dentro de la organización.</p>
+<table>
+  <thead><tr><th>Pilar</th><th>Propósito</th><th>Responsables</th></tr></thead>
+  <tbody>{% for pilar in PILARES %}<tr><td><b>{{ pilar.numero }} · {{ pilar.titulo }}</b></td><td>{{ pilar.proposito }}</td><td>{{ pilar.responsables }}</td></tr>{% endfor %}</tbody>
+</table>
+<!-- hoja -->
+<h2>Documentos corporativos, pilares 01 a 04</h2>
+<p class="entrada">Cada documento se descarga por separado desde blandskron.cl/beaif a medida que se publica.</p>
+<div class="tarjetas">{% for pilar in PILARES|slice:":4" %}
+  <div class="tarjeta"><h3>{{ pilar.numero }} · {{ pilar.titulo }}</h3><ul class="lista">{% for doc in pilar.documentos %}<li><b>{{ doc.codigo }}</b> {{ doc.titulo }}</li>{% endfor %}</ul></div>{% endfor %}
+</div>
+<!-- hoja -->
+<h2>Documentos corporativos, pilares 05 a 08</h2>
+<p class="entrada">Los temas de cada documento están detallados en la página de su pilar.</p>
+<div class="tarjetas">{% for pilar in PILARES|slice:"4:" %}
+  <div class="tarjeta"><h3>{{ pilar.numero }} · {{ pilar.titulo }}</h3><ul class="lista">{% for doc in pilar.documentos %}<li><b>{{ doc.codigo }}</b> {{ doc.titulo }}</li>{% endfor %}</ul></div>{% endfor %}
+</div>
+<!-- hoja -->
+<h2>Veinte plantillas</h2>
+<p class="entrada">Permanecen independientes de cualquier proyecto hasta que una iniciativa las necesita.</p>
+{% for etapa in ETAPAS %}<h3 class="subtitulo">Etapa {{ etapa.numero }} · {{ etapa.titulo }}</h3>
+<ul class="fuentes">{% for t in PLANTILLAS %}{% if t.etapa == etapa.numero %}<li><b>{{ t.codigo }} · {{ t.titulo }}.</b> {{ t.finalidad }}</li>{% endif %}{% endfor %}</ul>
+{% endfor %}
+<!-- hoja -->
+<h2>Quince registros permanentes</h2>
+<p class="entrada">Dan visibilidad sobre todo lo que ocurre con la IA dentro de la organización.</p>
+<table>
+  <thead><tr><th>Código</th><th>Registro</th></tr></thead>
+  <tbody>{% for r in REGISTROS %}<tr><td><b>{{ r.codigo }}</b></td><td>{{ r.titulo }}</td></tr>{% endfor %}</tbody>
+</table>
+<p class="nota"><b>Elige el soporte más simple que funcione.</b> Una planilla, una plataforma de gobierno, una base de datos o una aplicación interna. Lo importante es que tenga responsable y se actualice.</p>
+<!-- hoja -->
+<h2>Ciclo de implementación</h2>
+<p class="entrada">Todos los documentos respaldan un mismo ciclo. Al terminar, la organización vuelve a diagnosticar con lo aprendido.</p>
+<ol class="pasos">{% for paso in PASOS %}<li><div><h3>{{ paso.titulo }}</h3>{{ paso.descripcion }}</div></li>{% endfor %}</ol>
+<!-- hoja -->
+<h2>Orden de construcción</h2>
+<p class="entrada">No conviene redactar los {{ TOTALES.documentos }} documentos a la vez. Cada etapa suma ocho y deja a la organización en un punto estable.</p>
+<div class="tarjetas">{% for etapa in ETAPAS %}
+  <div class="tarjeta"><h3>Etapa {{ etapa.numero }} · {{ etapa.titulo }}</h3><p>{{ etapa.descripcion }}</p><p class="medir">{% widthratio etapa.numero 1 8 %} de {{ TOTALES.documentos }} documentos acumulados.</p></div>{% endfor %}
+</div>
+<h3 class="subtitulo">Principios de liderazgo de OpenAI</h3>
+<table>
+  <thead><tr><th>Principio</th><th>Cómo lo aborda BEAIF</th><th>Pilares</th></tr></thead>
+  <tbody>{% for p in PRINCIPIOS_OPENAI %}<tr><td><b>{{ p.traduccion }}</b> ({{ p.nombre }})</td><td>{{ p.descripcion }}</td><td>{{ p.pilares }}</td></tr>{% endfor %}</tbody>
+</table>
+<!-- hoja -->
+<h2>Estructura de cada documento</h2>
+<p class="entrada">Todos los documentos comparten esta base. Una política, una metodología y un estándar técnico la desarrollan con distinta profundidad.</p>
+<ol class="lista">{% for seccion in ESTRUCTURA %}<li>{{ seccion }}.</li>{% endfor %}</ol>
+<!-- hoja -->
+<h2>Referencias</h2>
+<p class="entrada">Contrastamos cada documento con estándares y marcos internacionales. Revisa siempre su versión vigente.</p>
+<ul class="fuentes">{% for ref in REFERENCIAS %}<li><b>{{ ref.nombre }}:</b> {{ ref.aplicacion }} <a href="{{ ref.url }}">Fuente oficial</a>.</li>{% endfor %}</ul>
+<p class="nota"><b>Sobre la independencia de este marco.</b> {{ AVISO_INDEPENDENCIA }} Licencia {{ LICENCIA.0 }}: puedes adaptar y compartir estos documentos citando a BLANDSKRON SpA.</p>

@@ -13,6 +13,7 @@ Guía operativa **Agent-First** para trabajar en el sitio comercial de **BLANDSK
 3. **Sistema de diseño (Skill):** [`.agents/skills/blandskron-cl-v2/SKILL.md`](.agents/skills/blandskron-cl-v2/SKILL.md) — Tokens CSS, capas, componentes y verificación visual.
 4. **Accesibilidad:** [`web/docs/accesibilidad.md`](web/docs/accesibilidad.md) — Matriz WCAG 2.2 nivel AA.
 5. **Despliegue:** [`web/docs/despliegue.md`](web/docs/despliegue.md) — Checklist de Docker y cPanel / Passenger.
+6. **Roadmap KronCode y BEAIF:** [`web/docs/roadmap-kroncode-beaif.md`](web/docs/roadmap-kroncode-beaif.md) — Tablero kanban por ciclos. Léelo antes de tocar `/kroncode`, enlaces, dirección o la sección BEAIF.
 
 ---
 
@@ -21,7 +22,8 @@ Guía operativa **Agent-First** para trabajar en el sitio comercial de **BLANDSK
 - **`web/config/`:** `settings.py` (configuración por entorno), `urls.py` (incluye `handler403`/`404`/`500`), `security.py` (`CanonicalHostMiddleware` `www` → canónico y `SecurityHeadersMiddleware` con CSP estricta), `whatsapp.py` (validación E.164) y `context_processors.py` (`SITIO`, `casos_visibles`).
 - **`web/apps/core/`:** `/` (portada), `/empresa/`, `/privacidad/`, `/terminos/`, `/accesibilidad/`, `/_cota/` (solo `DEBUG=True`), `seo.py` (JSON-LD), `/sitemap.xml`, `/robots.txt`, `/llms.txt`, `/humans.txt`, `/.well-known/security.txt`, redirecciones `301` de `.html` legados y manejadores de error (`500.html` autónoma sin BD).
 - **`web/apps/servicios/`:** `content.py` (dataclasses inmutables con las 8 soluciones, diagrama Agente + RAG, 6 industrias, 4 modelos TI y 7 plataformas Lab), `/servicios/`, `/servicios/<slug>/` y `/tecnologia-propia/`.
-- **`web/guias/`:** fuentes de las guías PDF de la portada. Tras editarlas ejecuta `guias/generar.py` y versiona juntos la fuente y el PDF de `web/static/guias/`.
+- **`web/guias/`:** fuentes de las guías PDF de la portada y de los documentos base de BEAIF (`guias/beaif/`). Tras editarlas ejecuta `guias/generar.py [guias|beaif]` y versiona juntos la fuente y los PDF/DOCX de `web/static/guias/` o `web/static/beaif/`.
+- **`web/apps/beaif/`:** BLANDSKRON Enterprise AI Framework en `/beaif/`. `content.py` concentra pilares, documentos, plantillas, registros y referencias verificadas; las descargas aparecen solo si el archivo existe en `static/beaif/`. Usa el layout especial de `templates/especial/`.
 - **`web/apps/casos/`:** modelo `Caso` con `CheckConstraint(publicado ⇒ autorizado_por_cliente)`, admin y vistas `/casos/` y `/casos/<slug>/` (devuelven `404` y se ocultan de la portada mientras existan `< 2` casos publicados).
 - **`web/apps/contacto/`:** modelo `Lead`, admin con exportación CSV UTF-8 con BOM sanitizada, comando `purgar_leads` (retención 24 meses), `ContactoForm` con anti-spam (`services.py`), vistas PRG `/contacto/` y `/contacto/gracias/`, y correos SMTP tolerantes a fallos (`emails.py`).
 

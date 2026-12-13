@@ -92,6 +92,7 @@ INSTALLED_APPS = [
     "apps.servicios",
     "apps.casos",
     "apps.contacto",
+    "apps.beaif",
 ]
 
 MIDDLEWARE = [

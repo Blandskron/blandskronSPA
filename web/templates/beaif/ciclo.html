@@ -1,0 +1,20 @@
+{% extends "beaif/_base.html" %}
+{% block cuerpo %}
+<div class="wrap product-copy beaif-ancho">
+  <h2>Diez pasos permanentes</h2>
+  <p>Todos los documentos respaldan un mismo ciclo. Al terminar el paso 10, la organización vuelve a diagnosticar con lo aprendido.</p>
+  <ol class="beaif-pasos">{% for paso in pasos %}<li><b>{{ paso.titulo }}</b> {{ paso.descripcion }}</li>{% endfor %}</ol>
+  <h2>Cuatro etapas para construir la documentación</h2>
+  <p>No recomendamos redactar los {{ pilares|length }} pilares al mismo tiempo. Cada etapa suma ocho documentos y deja a la organización en un punto estable.</p>
+  <ol class="beaif-etapas">
+    {% for etapa in etapas %}
+    <li>
+      <span class="eyebrow">Etapa {{ etapa.numero }}</span>
+      <h3>{{ etapa.titulo }}</h3>
+      <p>{{ etapa.descripcion }}</p>
+      <p class="beaif-meta">{% for pilar in pilares %}{% if pilar.documentos.0.etapa == etapa.numero %}<a class="especial-link" href="{{ pilar.url }}">Pilar {{ pilar.numero }}</a> {% endif %}{% endfor %}· {% widthratio etapa.numero 1 8 %} de 32 documentos acumulados</p>
+    </li>
+    {% endfor %}
+  </ol>
+</div>
+{% endblock %}

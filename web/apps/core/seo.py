@@ -6,6 +6,7 @@ from typing import Any
 from django.conf import settings
 
 from apps.servicios.content import SERVICIOS, Pregunta, Servicio
+from config.context_processors import COMUNA, DIRECCION
 
 SCHEMA_CONTEXT = "https://schema.org"
 
@@ -34,7 +35,8 @@ def schema_organizacion() -> dict[str, Any]:
         ),
         "address": {
             "@type": "PostalAddress",
-            "addressLocality": "Santiago",
+            "streetAddress": DIRECCION,
+            "addressLocality": COMUNA,
             "addressCountry": "CL",
         },
         "sameAs": [

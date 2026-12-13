@@ -32,6 +32,7 @@ class DocumentacionYEnlacesMarkdownTests(SimpleTestCase):
             settings.BASE_DIR / "README.md",
             settings.BASE_DIR / "docs" / "accesibilidad.md",
             settings.BASE_DIR / "docs" / "despliegue.md",
+            settings.BASE_DIR / "docs" / "roadmap-kroncode-beaif.md",
         )
         for doc in docs:
             self._assert_markdown_links_resolve(doc)

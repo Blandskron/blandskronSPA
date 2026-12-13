@@ -1,0 +1,26 @@
+{# Header de secciones especiales (KronCode, BEAIF). Contexto: especial (nombre, inicio, nav, cta, idioma), english, request. #}
+{% load static %}<header class="especial-header">
+  <div class="wrap especial-bar">
+    {% include "components/_logo.html" with href="/" %}
+    <a class="especial-nombre" href="{{ especial.inicio }}"{% if request.path == especial.inicio %} aria-current="page"{% endif %}>{{ especial.nombre }}</a>
+
+    <nav class="especial-nav" aria-label="{{ especial.nombre }}">
+      {% for url, label in especial.nav %}{% include "especial/_enlace.html" with href=url texto=label actual=request.path clase="especial-nav-link" %}{% endfor %}
+    </nav>
+
+    <div class="especial-acciones">
+      {% if especial.idioma %}<a class="especial-idioma especial-idioma-bar" href="{{ especial.idioma.url }}" lang="{{ especial.idioma.lang }}" hreflang="{{ especial.idioma.lang }}">{{ especial.idioma.label }}</a>{% endif %}
+      {% include "components/_tema.html" %}
+      {% if especial.cta %}{% include "components/_boton.html" with href=especial.cta.0 texto=especial.cta.1 %}{% endif %}
+    </div>
+
+    <details class="especial-menu">
+      <summary>{% if english %}Menu{% else %}Menú{% endif %}</summary>
+      <nav aria-label="{% if english %}Mobile{% else %}Móvil{% endif %}">
+        {% for url, label in especial.nav %}{% include "especial/_enlace.html" with href=url texto=label actual=request.path clase="especial-nav-link" %}{% endfor %}
+        {% if especial.idioma %}<a class="especial-idioma" href="{{ especial.idioma.url }}" lang="{{ especial.idioma.lang }}" hreflang="{{ especial.idioma.lang }}">{{ especial.idioma.label }}</a>{% endif %}
+        {% if especial.cta %}{% include "components/_boton.html" with href=especial.cta.0 texto=especial.cta.1 %}{% endif %}
+      </nav>
+    </details>
+  </div>
+</header>

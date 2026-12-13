@@ -1,0 +1,297 @@
+/* Secciones especiales (KronCode, BEAIF): header, footer y enlaces propios con los tokens del sitio. */
+@layer pages {
+  /* Enlaces sin subrayado: color, peso, icono y borde inferior como indicadores no cromáticos. */
+  .especial a:not(.btn, .brand, .product-screen) {
+    text-decoration: none;
+  }
+
+  .especial-link,
+  .especial-nav-link,
+  .especial-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+    transition:
+      color var(--m-fast),
+      border-color var(--m-fast),
+      background-color var(--m-fast);
+
+    & svg {
+      width: 0.9em;
+      height: 0.9em;
+      flex: none;
+    }
+  }
+
+  .especial-link {
+    color: var(--accent-text);
+    border-bottom: 1.5px solid transparent;
+
+    &:hover,
+    &:focus-visible {
+      border-bottom-color: currentColor;
+    }
+  }
+
+  .especial-chip {
+    min-height: var(--control);
+    padding: 0.35rem 0.95rem;
+    border: var(--stroke) solid var(--line-strong);
+    border-radius: var(--r-pill);
+    color: var(--text);
+    font-size: var(--t-ui);
+
+    &:hover,
+    &:focus-visible {
+      border-color: var(--accent-text);
+      background-color: var(--accent-soft);
+      color: var(--accent-text);
+    }
+  }
+
+  .especial-volver {
+    margin-block-end: var(--e-4);
+  }
+
+  /* Header */
+  .especial-header {
+    position: relative;
+    z-index: 2;
+    background-color: var(--bg);
+    border-bottom: var(--stroke) solid var(--line);
+  }
+
+  .especial-bar {
+    display: flex;
+    align-items: center;
+    gap: var(--e-4) var(--e-5);
+    min-height: 4.75rem;
+    padding-block: var(--e-3);
+  }
+
+  .especial-bar .logo {
+    width: 8.5rem;
+  }
+
+  .especial-nombre {
+    font-family: var(--display);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    font-size: 1.125rem;
+    padding-inline-start: var(--e-4);
+    border-inline-start: var(--stroke) solid var(--line-strong);
+    color: var(--text);
+
+    &:hover,
+    &[aria-current="page"] {
+      color: var(--accent-text);
+    }
+  }
+
+  .especial-nav {
+    display: flex;
+    gap: var(--e-4) var(--e-5);
+    margin-inline: auto;
+  }
+
+  .especial-nav-link {
+    white-space: nowrap;
+    overflow-wrap: normal;
+    color: var(--muted);
+    font-size: var(--t-ui);
+    padding-block: 0.35rem;
+    border-bottom: 2px solid transparent;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--text);
+    }
+
+    &[aria-current="page"] {
+      color: var(--accent-text);
+      border-bottom-color: currentColor;
+    }
+  }
+
+  .especial-acciones {
+    display: flex;
+    align-items: center;
+    gap: var(--e-3) var(--e-4);
+  }
+
+  .especial-idioma {
+    font-family: var(--mono);
+    font-size: var(--t-sm);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+
+    &:hover,
+    &:focus-visible {
+      color: var(--accent-text);
+    }
+  }
+
+  .especial-menu {
+    display: none;
+
+    & summary {
+      display: inline-flex;
+      align-items: center;
+      min-height: var(--control);
+      padding-inline: 0.875rem;
+      border: 1.5px solid var(--text);
+      border-radius: var(--r-sm);
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: var(--t-ui);
+      cursor: pointer;
+    }
+
+    & nav {
+      position: absolute;
+      inset-inline: 0;
+      top: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--e-4);
+      padding: var(--e-5) var(--pad) var(--e-6);
+      background-color: var(--bg);
+      border-bottom: var(--stroke) solid var(--line);
+    }
+  }
+
+  @media (max-width: 75rem) {
+    .especial-bar {
+      flex-wrap: wrap;
+      column-gap: var(--e-3);
+    }
+
+    .especial-nav,
+    .especial-idioma-bar {
+      display: none;
+    }
+
+    .especial-acciones {
+      margin-inline-start: auto;
+    }
+
+    .especial-acciones .btn {
+      display: none;
+    }
+
+    .especial-menu {
+      display: block;
+    }
+  }
+
+  @media (max-width: 30rem) {
+    .especial-bar .logo {
+      width: 6.5rem;
+    }
+
+    .especial-nombre {
+      font-size: 1rem;
+      padding-inline-start: var(--e-3);
+    }
+  }
+
+  /* Footer */
+  .especial-footer {
+    margin-block-start: clamp(2.5rem, 5vw, 4rem);
+    padding-block: clamp(3rem, 6vw, 5rem) 2.5rem;
+    background-color: var(--bg-alt);
+    border-top: var(--stroke) solid var(--line);
+    color: var(--muted);
+    font-size: var(--t-ui);
+  }
+
+  .especial-foot-grid {
+    display: grid;
+    grid-template-columns: 1.5fr repeat(3, minmax(0, 1fr)) minmax(0, 1.4fr);
+    gap: 2.5rem;
+  }
+
+  .especial-foot-marca {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--e-4);
+
+    & .especial-nombre {
+      padding-inline-start: 0;
+      border: 0;
+      font-size: 1.375rem;
+    }
+  }
+
+  .especial-foot-desc {
+    max-width: 34ch;
+  }
+
+  .especial-footer h2 {
+    font-family: var(--mono);
+    font-weight: 500;
+    font-size: var(--t-xs);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent-text);
+    margin-block-end: 1.125rem;
+  }
+
+  .especial-footer ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+  }
+
+  .especial-footer ul .especial-link {
+    color: var(--muted);
+    font-weight: 500;
+
+    &:hover,
+    &:focus-visible,
+    &[aria-current="page"] {
+      color: var(--text);
+    }
+  }
+
+  .especial-footer address {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+  }
+
+  .especial-foot-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--e-4);
+    margin-block-start: 3rem;
+    padding-block-start: 1.5rem;
+    border-top: var(--stroke) solid var(--line);
+    font-size: 0.84375rem;
+  }
+
+  @media (max-width: 64rem) {
+    .especial-foot-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .especial-foot-marca {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 30rem) {
+    .especial-foot-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}

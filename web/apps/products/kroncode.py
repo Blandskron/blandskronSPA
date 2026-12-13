@@ -1,5 +1,9 @@
 """Contenido contrastado con Blandskron/KronCode dc23348."""
 
+from config.context_processors import COMUNA, DIRECCION
+
+DOMICILIO = f"{DIRECCION}, {COMUNA}, Chile"
+
 
 def content(lang):
     def t(es, en):
@@ -236,10 +240,11 @@ def content(lang):
                 (
                     t("Derechos", "Rights"),
                     t(
-                        "Rige la legislación chilena sin perjuicio de las normas imperativas y derechos "
-                        "del consumidor aplicables en tu jurisdicción.",
-                        "Chilean law applies subject to mandatory rules and consumer rights in your "
-                        "jurisdiction.",
+                        f"BLANDSKRON SpA tiene domicilio en {DOMICILIO}. Rige la legislación chilena sin "
+                        "perjuicio de las normas imperativas y derechos del consumidor aplicables en tu "
+                        "jurisdicción.",
+                        f"BLANDSKRON SpA is domiciled at {DOMICILIO}. Chilean law applies subject to "
+                        "mandatory rules and consumer rights in your jurisdiction.",
                     ),
                 ),
             ],
@@ -349,12 +354,14 @@ def privacy(t):
         (
             t("Cuando nos escribes", "When you contact us"),
             t(
-                "BLANDSKRON SpA es responsable del correo y contenido que nos envías voluntariamente. "
+                f"BLANDSKRON SpA, con domicilio en {DOMICILIO}, es responsable del correo y contenido "
+                "que nos envías voluntariamente. "
                 "Los usamos para responder sobre la base de tu consentimiento o para prestar el soporte "
                 "contratado, según corresponda. Sin contacto no podremos responder. El servicio de "
                 "correo procesa los mensajes. El criterio de conservación es la atención del caso y las "
                 "obligaciones legales aplicables. GitHub gestiona los reportes públicos según su política.",
-                "BLANDSKRON SpA controls the email address and content you voluntarily send us. We use "
+                f"BLANDSKRON SpA, {DOMICILIO}, controls the email address and content you voluntarily "
+                "send us. We use "
                 "them to reply based on consent or provide contracted support as applicable. Without "
                 "contact details we cannot reply. The email service processes messages. Retention "
                 "depends on case resolution and applicable legal obligations. GitHub handles public "

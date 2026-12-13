@@ -1,0 +1,4 @@
+{# Parámetros: item (Documento, Plantilla o Registro). Solo muestra formatos publicados en static/beaif/. #}
+{% load static %}{% if item.descargas %}<div class="beaif-descargas">
+  {% for etiqueta, ruta, nombre in item.descargas %}<a class="especial-chip" href="{% static ruta %}" download="{{ nombre }}">{{ etiqueta }}<span class="sr-only"> · {{ item.codigo }} {{ item.titulo }}</span><svg aria-hidden="true"><use href="{% static 'icons/sprite.svg' %}#descargar"/></svg></a>{% endfor %}
+</div>{% endif %}

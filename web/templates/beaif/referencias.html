@@ -1,0 +1,13 @@
+{% extends "beaif/_base.html" %}
+{% block cuerpo %}
+<div class="wrap product-copy beaif-ancho">
+  <p>BEAIF no depende de un solo proveedor. Usamos estas referencias para contrastar cada documento. Consultamos las fuentes en diciembre de 2026; revisa siempre la versión vigente antes de aplicarlas.</p>
+  <ul class="beaif-filas">
+    {% for ref in referencias %}
+    <li><span>{% include "especial/_enlace.html" with href=ref.url texto=ref.nombre %}</span><span>{{ ref.aplicacion }}</span></li>
+    {% endfor %}
+  </ul>
+  <h2>Sobre el uso de estas referencias</h2>
+  <p>Seguir un estándar como referencia no equivale a certificarse. ISO no certifica organizaciones: lo hacen entidades independientes acreditadas. Los principios de OpenAI se citan por su nombre; las descripciones de esta página son nuestras.</p>
+</div>
+{% endblock %}

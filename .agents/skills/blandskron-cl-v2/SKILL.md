@@ -22,6 +22,7 @@ El CSS vive en `web/static/css/` bajo el orden estricto `@layer tokens, base, co
 - Componentes reutilizables (`web/templates/components/`):
   - `_logo.html` (`href`, `lazy`)
   - `_separador.html` (símbolo B `17×31`, `aria-hidden="true"`)
+  - `_tema.html` (botón único de tema `#theme-btn`, etiquetas bilingües en `data-label-claro` y `data-label-oscuro`)
   - `_eyebrow.html` (`texto`)
   - `_boton.html` (`texto`, `href`, `variante`: `primary` | `ghost` | `link`, `icono`)
   - `_solucion_card.html` (`solucion`)
@@ -29,13 +30,15 @@ El CSS vive en `web/static/css/` bajo el orden estricto `@layer tokens, base, co
   - `_caso_card.html` (`caso`)
   - `_campo.html` (`field`, `estilo`: `estandar` | `chips` | `consentimiento`, `full`, `disabled`) y `_resumen_errores.html` (`form`).
 - Contacto (`web/templates/contacto/`): [`_formulario.html`](../../../web/templates/contacto/_formulario.html) (`form`; reutilizable en portada, con `data-contact-form`, trampa `.honeypot` y consentimiento con enlace a `/privacidad/`) y `_lista_contacto.html`. Las páginas con formulario cargan [`form.js`](../../../web/static/js/form.js) en `{% block scripts %}`.
+- Secciones especiales (KronCode, BEAIF): extender [`especial/base.html`](../../../web/templates/especial/base.html) con el contexto `especial` (`nombre`, `inicio`, `descripcion`, `nav`, `cta`, `columnas`, `idioma` y `pie` opcional). Header y footer propios, estilos en [`especial.css`](../../../web/static/css/especial.css) y enlaces con `especial/_enlace.html` (`href`, `texto`, `clase`: `especial-link` | `especial-nav-link` | `especial-chip`). Sin subrayado: el indicador es color, peso, icono o borde. Plan en el [roadmap](../../../web/docs/roadmap-kroncode-beaif.md).
+- BEAIF: datos en [`apps/beaif/content.py`](../../../web/apps/beaif/content.py), estilos en [`beaif.css`](../../../web/static/css/beaif.css). Documentos base en `web/guias/beaif/` con el diseño de las guías (`.campo`, `.campos`, `.control` para completar, nunca corchetes); `guias/generar.py beaif` produce PDF y DOCX en `static/beaif/`, y las descargas aparecen solas cuando el archivo existe.
 - Iconografía: `<svg aria-hidden="true"><use href="{% static 'icons/sprite.svg' %}#<id>"/></svg>` ([`sprite.svg`](../../../web/static/icons/sprite.svg)) y [`whatsapp-glyph.svg`](../../../web/static/brand/whatsapp-glyph.svg).
 
 ## 3. Reglas obligatorias (CSP, accesibilidad y contenido)
 
 1. **CSP estricta (`'self'`):** prohibido usar atributos `style="..."` o manejadores `on*="..."` en línea en cualquier plantilla HTML, ni cargar fuentes o scripts desde CDN externos.
 2. **Tokens puros:** ningún color hexadecimal `#...` fuera de `tokens.css` (validado en `test_tokens.py` y `test_qa_rutas_y_consistencia.py`).
-3. **Progresivo y accesible:** mantener `.no-js` funcional sin ocultar contenido esencial, respetar `prefers-reduced-motion: reduce`, asociar errores de formulario con `aria-invalid="true"` y `aria-describedby`, y marcar enlaces externos con `es_externo` (`rel="noopener noreferrer"`).
+3. **Progresivo y accesible:** mantener `.no-js` funcional sin ocultar contenido esencial, respetar `prefers-reduced-motion: reduce`, asociar errores de formulario con `aria-invalid="true"` y `aria-describedby`, y abrir enlaces externos HTTP(S) con `target="_blank" rel="noopener noreferrer"` y aviso `sr-only` (filtro `es_externo`, `_boton.html` o `especial/_enlace.html`). Los internos, `mailto:` y descargas propias no llevan `target`. Lo verifica `test_enlaces.py`.
 4. **Datos reales:** no publicar marcadores `[...]` ni `PENDIENTE`; la sección Casos solo se muestra con `≥ 2` casos publicados y autorizados.
 
 ## 4. Cómo verificar cambios visuales

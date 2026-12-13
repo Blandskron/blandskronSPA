@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es-CL" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <title>{{ doc.codigo }} · {{ doc.titulo }} | BEAIF · BLANDSKRON SpA</title>
+  <link rel="stylesheet" href="../static/css/tokens.css">
+  <link rel="stylesheet" href="guia.css">
+</head>
+<body>
+  <section class="hoja portada">
+    <div class="cuerpo">
+      <img class="logo" src="../static/brand/blandskron-720.webp" alt="Blandskron">
+      <div class="portada-centro">
+        <p class="eyebrow">{{ doc.codigo }} · {{ doc.eyebrow }}</p>
+        <h1>{{ doc.titulo }}</h1>
+        <p class="bajada">{{ doc.bajada }}</p>
+      </div>
+      {% include "components/_separador.html" %}
+      <p class="portada-pie"><span>BEAIF · {{ doc.tipo }} {{ doc.version }} · Licencia {{ doc.licencia }}</span><span>Edición {{ doc.edicion }}</span></p>
+    </div>
+  </section>
+  {% for hoja in hojas %}
+  <section class="hoja">
+    <p class="cabecera"><span>{{ doc.corto }}</span><span>{{ doc.codigo }}</span></p>
+    <div class="cuerpo">
+      {{ hoja|safe }}
+      {% if forloop.last %}
+      <div class="banda">
+        <div>
+          <h2>Te ayudamos a adaptarlo a tu organización.</h2>
+          <p>La primera reunión dura 30 minutos. Revisamos tu punto de partida y te proponemos por dónde empezar.</p>
+        </div>
+        <a class="boton" href="https://blandskron.cl/contacto/?necesidad=consultoria">Agendar una reunión</a>
+      </div>
+      {% endif %}
+    </div>
+    <p class="pie"><a href="https://blandskron.cl/beaif/">blandskron.cl/beaif</a><span class="folio"></span></p>
+  </section>
+  {% endfor %}
+</body>
+</html>
