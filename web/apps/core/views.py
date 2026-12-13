@@ -11,6 +11,7 @@ from django.template.loader import render_to_string
 from apps.casos.models import Caso, casos_visibles
 from apps.contacto.forms import ContactoForm
 from apps.core.seo import schema_pagina_interior, schema_portada
+from apps.products.catalog import pages as product_pages
 from apps.servicios.content import (
     CERTIFICACIONES,
     CICLO_VIDA_IA,
@@ -333,6 +334,7 @@ def sitemap_xml(request: HttpRequest) -> HttpResponse:
     """Mapa XML con rutas indexables, las 8 soluciones y casos publicados si aplica."""
     base = settings.SITE_URL.rstrip("/")
     rutas: list[str] = [
+        *("/" + route for route, _ in product_pages()),
         "/",
         "/servicios/",
         *(s.url for s in SERVICIOS),

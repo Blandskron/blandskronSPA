@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% load static core_links %}
+{% block meta %}
+<link rel="stylesheet" href="{% static 'css/products.css' %}">
+{% for lang,path in alternatives.items %}<link rel="alternate" hreflang="{{ lang }}" href="{{ SITIO.url }}{{ path }}">
+{% endfor %}
+{% endblock %}
+{% block header %}
+<header class="wrap product-bar">
+  {% include "components/_logo.html" %}
+  <a href="{{ home }}">{{ product.name }}</a>
+  {% if english %}<a href="{{ alternatives.es }}" lang="es" hreflang="es">Español</a>{% else %}<a href="{{ alternatives.en }}" lang="en" hreflang="en">English</a>{% endif %}
+</header>
+{% endblock %}
+{% block content %}
+{% if not section %}
+  {% include hero %}
+{% else %}
+<article class="wrap product-copy">
+  <a class="eyebrow" href="{{ home }}">← {{ product.name }}</a>
+  <h1>{{ title }}</h1>
+  <p class="lead">{{ page_description }}</p>
+  {% if section == "download" or section == "changelog" %}
+    {% if releases is None %}
+      <p class="product-note">{% if english %}Release data is unavailable. Check GitHub Releases.{% else %}No pudimos cargar las versiones. Consulta GitHub Releases.{% endif %}</p>
+    {% else %}
+    {% for release in releases %}
+      <h2><a href="{{ release.url }}" rel="noopener noreferrer">{{ release.tag }}</a> · {{ release.date }}</h2>
+      {% if section == "download" %}
+        {% for name,url in release.assets %}<p><a href="{{ url }}" rel="noopener noreferrer">{{ name }}</a></p>
+        {% empty %}<p>{% if english %}No attached files.{% else %}Sin archivos adjuntos.{% endif %}</p>{% endfor %}
+      {% endif %}
+    {% empty %}
+      <p class="product-note">{% if english %}No stable releases in the latest sync. Check GitHub Releases for updates.{% else %}Sin versiones estables en la última sincronización. Consulta las novedades en GitHub Releases.{% endif %}</p>
+    {% endfor %}
+    {% endif %}
+    {% if section == "download" %}
+      {% for name,url in product.stores.items %}<a class="btn btn-primary" href="{{ url }}" rel="noopener noreferrer">{{ name }}</a>{% endfor %}
+    {% endif %}
+  {% endif %}
+  {% for heading,body in blocks %}
+    <h2>{{ heading }}</h2>
+    <p>{{ body }}</p>
+  {% endfor %}
+  <div class="product-actions">
+    {% for label,url in links %}<a href="{{ url }}"{% if url|es_externo %} rel="noopener noreferrer"{% endif %}>{{ label }}</a>{% endfor %}
+  </div>
+</article>
+{% endif %}
+{% endblock %}
+{% block footer %}
+<footer class="alt">
+  <nav class="wrap product-actions" aria-label="{{ product.name }}">
+    <a href="{{ home }}">{{ product.name }}</a>
+    {% for path,label in nav %}<a href="{{ path }}"{% if request.path == path %} aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
+  </nav>
+</footer>
+{% endblock %}
+{% block whatsapp %}{% endblock %}

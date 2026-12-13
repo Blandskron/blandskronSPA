@@ -2,6 +2,8 @@
 
 Aplicación web comercial de **BLANDSKRON SpA** (`https://blandskron.cl`), construida con **Python 3.13** y **Django 6.0.11**.
 
+Consulta la [guía de KronCode](docs/kroncode/README.md) para la auditoría de privacidad, los enlaces de las tiendas y la sincronización de versiones.
+
 ## Estructura
 
 - [`config/`](config/settings.py): configuración por entorno, rutas raíz, middleware CSP estricta y redirección `www` → canónico ([`config/security.py`](config/security.py)), validación E.164 de WhatsApp ([`config/whatsapp.py`](config/whatsapp.py)), context processor `SITIO` ([`config/context_processors.py`](config/context_processors.py)) y WSGI/ASGI.
