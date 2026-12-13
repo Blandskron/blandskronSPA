@@ -127,3 +127,190 @@ REGISTROS = {
         ),
     },
 }
+
+REGISTROS |= {
+    "REG-001": {
+        "proposito": "Saber qué sistemas de inteligencia artificial usa la organización, quién responde por "
+        "cada uno, qué datos usan y con qué riesgo.",
+        "responsable": "Liderazgo de IA, con los dueños de cada sistema.",
+        "actualizacion": "Al aprobar, modificar o retirar un sistema, y en la conciliación trimestral con "
+        "compras y accesos.",
+        "uso": "Registra un sistema por fila, incluidas herramientas contratadas y desarrollos propios. "
+        "La clase sigue los criterios del AI-006.",
+        "columnas": (
+            ("ID", "Identificador único del sistema.", ()),
+            ("Nombre", "Nombre del sistema o herramienta.", ()),
+            ("Finalidad", "Para qué se usa.", ()),
+            ("Área", "Área usuaria principal.", ()),
+            ("Dueño del sistema", "Persona responsable durante todo su ciclo de vida.", ()),
+            ("Tipo", "Origen de la solución.", ("Herramienta contratada", "Desarrollo propio", "Mixto")),
+            ("Modelos usados", "IDs del REG-002.", ()),
+            ("Proveedores", "IDs del REG-004.", ()),
+            ("Datos personales", "Si trata datos personales.", ("Sí", "No")),
+            (
+                "Clasificación de la información",
+                "Nivel máximo según el AI-011.",
+                ("Pública", "Interna", "Confidencial", "Restringida"),
+            ),
+            ("Clase de riesgo", "Según el AI-006.", ("Baja", "Media", "Alta")),
+            (
+                "Autonomía",
+                "Si ejecuta acciones; los agentes van además en el REG-008.",
+                ("Sin acciones", "Acciones con aprobación", "Acciones autónomas"),
+            ),
+            ("Usuarios", "Número aproximado de usuarios.", ()),
+            ("Autorización", "ID de la decisión en el REG-009.", ()),
+            ("Fecha de puesta en marcha", "Desde cuándo opera.", ()),
+            ("Próxima revisión", "Fecha de la siguiente revisión.", ()),
+            (
+                "Estado",
+                "Situación actual.",
+                ("En evaluación", "Piloto", "En operación", "Suspendido", "Retirado"),
+            ),
+        ),
+    },
+    "REG-002": {
+        "proposito": "Mantener la lista de modelos de IA autorizados, con su versión, sus usos permitidos y "
+        "sus condiciones.",
+        "responsable": "Arquitectura y plataforma de IA.",
+        "actualizacion": "Al aprobar o retirar un modelo (TPL-008) y ante cambios de versión del proveedor.",
+        "uso": "Registra una versión de modelo por fila. Las soluciones fijan la versión exacta (AI-015). "
+        "Un modelo retirado se marca, no se borra.",
+        "columnas": (
+            ("ID", "Identificador único.", ()),
+            ("Modelo", "Nombre del modelo.", ()),
+            ("Versión exacta", "Identificador de versión fijado en la configuración.", ()),
+            ("Proveedor", "ID del REG-004 o «propio».", ()),
+            (
+                "Tipo",
+                "Tipo de modelo.",
+                ("Lenguaje", "Multimodal", "Embeddings", "Clasificación", "Predictivo", "Otro"),
+            ),
+            ("Licencia", "Condiciones de uso del modelo.", ("Comercial", "Abierta", "Propia")),
+            ("Despliegue", "Dónde se ejecuta.", ("Nube", "Local", "Híbrido")),
+            ("Usos autorizados", "Tareas aprobadas.", ()),
+            (
+                "Clasificación máxima de datos",
+                "Nivel de información que puede procesar.",
+                ("Pública", "Interna", "Confidencial", "Restringida"),
+            ),
+            ("Evaluación", "Referencia al TPL-008.", ()),
+            ("Fecha de aprobación", "Cuándo se autorizó.", ()),
+            ("Fecha de retiro anunciada", "Si el proveedor la informó.", ()),
+            ("Estado", "Situación actual.", ("Autorizado", "Restringido", "En evaluación", "Retirado")),
+        ),
+    },
+    "REG-003": {
+        "proposito": "Publicar las herramientas de IA que las personas pueden usar y bajo qué condiciones.",
+        "responsable": "Liderazgo de IA, con seguridad de la información.",
+        "actualizacion": "Al aprobar o retirar una herramienta y en la revisión mensual del catálogo.",
+        "uso": "Este catálogo se comparte con toda la organización. Una herramienta que no está aquí no "
+        "está autorizada (AI-005).",
+        "columnas": (
+            ("ID", "Identificador único.", ()),
+            ("Herramienta", "Nombre comercial o interno.", ()),
+            ("Proveedor", "ID del REG-004.", ()),
+            ("Usos permitidos", "Para qué se puede usar.", ()),
+            ("Usos no permitidos", "Restricciones explícitas.", ()),
+            (
+                "Clasificación máxima de datos",
+                "Nivel de información que se puede ingresar.",
+                ("Pública", "Interna", "Confidencial", "Restringida"),
+            ),
+            ("Datos personales", "Si se pueden ingresar.", ("Permitidos", "No permitidos")),
+            ("Quiénes pueden usarla", "Áreas o perfiles autorizados.", ()),
+            ("Cómo solicitar acceso", "Canal o procedimiento.", ()),
+            ("Capacitación requerida", "Curso previo, si aplica.", ()),
+            ("Fecha de aprobación", "Cuándo se autorizó.", ()),
+            ("Estado", "Situación actual.", ("Autorizada", "Restringida", "En evaluación", "Retirada")),
+        ),
+    },
+    "REG-004": {
+        "proposito": "Registrar los proveedores de inteligencia artificial, su evaluación, sus contratos "
+        "y su nivel de riesgo.",
+        "responsable": "Compras, con seguridad, privacidad y legal.",
+        "actualizacion": "Al contratar, renovar o terminar, y en la reevaluación anual (TPL-007).",
+        "uso": "Registra un proveedor por fila. Un proveedor sin evaluación vigente no puede incorporarse a "
+        "nuevos sistemas.",
+        "columnas": (
+            ("ID", "Identificador único.", ()),
+            ("Proveedor", "Razón social.", ()),
+            ("Servicios contratados", "Productos o servicios de IA.", ()),
+            ("País de procesamiento", "Dónde trata los datos.", ()),
+            ("Trata datos personales", "Si actúa como encargado (AI-010).", ("Sí", "No")),
+            (
+                "Uso de datos para entrenamiento",
+                "Según contrato.",
+                ("Excluido", "Autorizado", "Sin definir"),
+            ),
+            ("Evaluación", "Referencia al TPL-007 y puntaje.", ()),
+            ("Nivel de riesgo", "Resultado de la evaluación.", ("Bajo", "Medio", "Alto")),
+            ("Contrato vigente hasta", "Fecha de término o renovación.", ()),
+            (
+                "Cláusulas de IA",
+                "Si el contrato cumple los requisitos mínimos (AI-014).",
+                ("Completas", "Parciales", "Ausentes"),
+            ),
+            ("Responsable interno", "Persona que gestiona la relación.", ()),
+            ("Próxima reevaluación", "Fecha.", ()),
+            ("Estado", "Situación actual.", ("Activo", "En evaluación", "Suspendido", "Terminado")),
+        ),
+    },
+    "REG-006": {
+        "proposito": "Dejar constancia de cada incidente de IA, su gravedad, su tratamiento y sus acciones "
+        "correctivas.",
+        "responsable": "Coordinación de incidentes, con seguridad de la información.",
+        "actualizacion": "Al detectar un incidente y en cada cambio de estado hasta su cierre.",
+        "uso": "Registra un incidente por fila según el AI-012. Los de gravedad alta o crítica se cierran "
+        "con un informe TPL-014.",
+        "columnas": (
+            ("ID", "Identificador único del incidente.", ()),
+            ("Fecha de detección", "Fecha y hora.", ()),
+            ("Sistema o agente", "ID del REG-001 o del REG-008.", ()),
+            (
+                "Tipo",
+                "Según el AI-012.",
+                ("Seguridad", "Privacidad", "Calidad", "Ético", "Agentes", "Disponibilidad"),
+            ),
+            ("Gravedad", "Según el AI-012.", ("Baja", "Media", "Alta", "Crítica")),
+            ("Descripción", "Qué ocurrió.", ()),
+            ("Cómo se detectó", "Fuente de detección.", ()),
+            ("Afectados", "Personas, datos o sistemas.", ()),
+            ("Contención", "Medidas aplicadas y fecha.", ()),
+            ("Causa raíz", "Resultado de la investigación.", ()),
+            ("Notificaciones", "A quién se informó y cuándo.", ()),
+            ("Acciones correctivas", "Acciones, responsables y plazos.", ()),
+            ("Informe", "Referencia al TPL-014.", ()),
+            ("Fecha de cierre", "Cuándo se cerró.", ()),
+            ("Estado", "Situación actual.", ("Abierto", "Contenido", "En investigación", "Cerrado")),
+        ),
+    },
+    "REG-008": {
+        "proposito": "Conocer cada agente y automatización con IA: qué puede hacer, con qué permisos, dentro "
+        "de qué límites y quién responde.",
+        "responsable": "Dueños de cada agente, con liderazgo de IA y seguridad.",
+        "actualizacion": "Al aprobar o modificar un agente y en la conciliación trimestral.",
+        "uso": "Registra un agente por fila según el AI-016. Un agente sin registro no opera.",
+        "columnas": (
+            ("ID", "Identificador único del agente.", ()),
+            ("Nombre", "Nombre del agente o automatización.", ()),
+            ("Sistema", "ID del REG-001 al que pertenece.", ()),
+            ("Objetivo", "Qué tarea cumple.", ()),
+            ("Dueño", "Persona responsable.", ()),
+            (
+                "Nivel de autonomía",
+                "Según el AI-016.",
+                ("1 Asistente", "2 Supervisado", "3 Acotado", "4 Autónomo"),
+            ),
+            ("Herramientas permitidas", "Lista explícita.", ()),
+            ("Permisos de escritura", "Sistemas donde puede modificar.", ()),
+            ("Identidad", "Cuenta con que actúa.", ("Usuario que invoca", "Identidad propia")),
+            ("Acciones con aprobación humana", "Cuáles requieren confirmación.", ()),
+            ("Límites de ejecución", "Pasos, tiempo y gasto máximos.", ()),
+            ("Mecanismo de detención", "Cómo se detiene.", ()),
+            ("Última prueba de detención", "Fecha.", ()),
+            ("Autorización", "ID de la decisión en el REG-009.", ()),
+            ("Estado", "Situación actual.", ("En evaluación", "En operación", "Suspendido", "Retirado")),
+        ),
+    },
+}

@@ -130,3 +130,15 @@ class FuentesTests(TestCase):
             citados = set(re.findall(r"\b(?:AI|TPL|REG)-\d{3}\b", fuente.read_text(encoding="utf-8")))
             with self.subTest(fuente=fuente.name):
                 self.assertFalse(citados - existentes)
+
+    def test_listas_de_registros_validas_para_excel(self) -> None:
+        import sys
+
+        sys.path.insert(0, str(settings.BASE_DIR / "guias"))
+        from registros_beaif import REGISTROS
+
+        for codigo, definicion in REGISTROS.items():
+            for nombre, _, opciones in definicion["columnas"]:
+                with self.subTest(registro=codigo, columna=nombre):
+                    self.assertFalse(any("," in o for o in opciones))
+                    self.assertLessEqual(len(",".join(opciones)) + 2, 255)
