@@ -1,0 +1,127 @@
+<!-- hoja -->
+<h2>Resumen ejecutivo</h2>
+<p class="entrada">La arquitectura de referencia describe los componentes comunes con que la organización construye soluciones de inteligencia artificial y cómo se conectan. Evita que cada equipo reinvente la infraestructura y permite cambiar de modelo o proveedor sin rehacer todo.</p>
+<div class="tarjetas">
+  <div class="tarjeta"><h3>Propósito</h3><p>Dar a todos los equipos un mapa compartido de piezas, patrones y reglas de integración para construir IA segura, reutilizable y portable.</p></div>
+  <div class="tarjeta"><h3>Alcance</h3><p>Infraestructura, modelos, APIs, agentes, RAG, MCP, almacenamiento e interoperabilidad, en entornos locales, en la nube o híbridos.</p></div>
+</div>
+<h3 class="subtitulo">Objetivos de este documento</h3>
+<ul class="lista">
+  <li>Definir las capas y componentes de referencia.</li>
+  <li>Establecer patrones aprobados para integrar modelos, agentes y conocimiento.</li>
+  <li>Fijar reglas de interoperabilidad y portabilidad.</li>
+  <li>Orientar la decisión entre despliegue local, en la nube o híbrido.</li>
+</ul>
+<p class="nota"><b>Es una referencia, no un producto.</b> Describe funciones, no marcas. Cada organización elige qué tecnología cumple cada función con el estándar AI-014.</p>
+<!-- hoja -->
+<h2>Definiciones, principios y roles</h2>
+<table>
+  <thead><tr><th>Término</th><th>Definición</th></tr></thead>
+  <tbody>
+    <tr><td><b>Pasarela de modelos</b></td><td>Capa única por la que pasan todas las llamadas a modelos: autentica, registra, controla costos y permite cambiar de modelo.</td></tr>
+    <tr><td><b>RAG</b></td><td>Patrón que recupera documentos relevantes y los entrega al modelo como contexto para responder.</td></tr>
+    <tr><td><b>MCP</b></td><td>Protocolo abierto (Model Context Protocol) para exponer herramientas y datos a modelos y agentes de forma estándar.</td></tr>
+    <tr><td><b>Sistema multiagente</b></td><td>Conjunto de agentes con funciones distintas que colaboran en una tarea.</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Principios de arquitectura</h3>
+<ul class="lista">
+  <li><b>Desacoplar.</b> Las aplicaciones no dependen de un modelo concreto, sino de interfaces propias.</li>
+  <li><b>Reutilizar.</b> Pasarela, conocimiento, observabilidad y seguridad son servicios compartidos.</li>
+  <li><b>Seguro por defecto.</b> Los controles del AI-009 están en la plataforma, no en cada proyecto.</li>
+  <li><b>Observable.</b> Toda llamada a modelos y herramientas deja registro.</li>
+  <li><b>Portable.</b> Datos, instrucciones y evaluaciones se pueden llevar a otro proveedor.</li>
+</ul>
+<h3 class="subtitulo">Roles y responsabilidades</h3>
+<table>
+  <thead><tr><th>Rol</th><th>Responsabilidad</th></tr></thead>
+  <tbody>
+    <tr><td><b>Arquitectura empresarial</b></td><td>Mantiene esta referencia y aprueba desviaciones.</td></tr>
+    <tr><td><b>Plataforma de IA</b></td><td>Opera los componentes compartidos.</td></tr>
+    <tr><td><b>Equipos de solución</b></td><td>Construyen sobre la plataforma y proponen mejoras.</td></tr>
+  </tbody>
+</table>
+<!-- hoja -->
+<h2>Capas de la arquitectura</h2>
+<table>
+  <thead><tr><th>Capa</th><th>Componentes</th><th>Función</th></tr></thead>
+  <tbody>
+    <tr><td><b>Experiencia</b></td><td>Interfaces web, chat, integraciones en herramientas de trabajo, APIs para terceros.</td><td>Dónde las personas y sistemas usan la IA.</td></tr>
+    <tr><td><b>Orquestación</b></td><td>Flujos, agentes, enrutamiento de solicitudes, manejo de contexto.</td><td>Coordina modelos, conocimiento y herramientas.</td></tr>
+    <tr><td><b>Modelos</b></td><td>Pasarela de modelos, modelos contratados, modelos propios o abiertos.</td><td>Genera, clasifica, predice o resume.</td></tr>
+    <tr><td><b>Conocimiento</b></td><td>Ingesta de documentos, índices de búsqueda, bases vectoriales, catálogo.</td><td>Entrega información autorizada y vigente (AI-011).</td></tr>
+    <tr><td><b>Herramientas</b></td><td>Servidores MCP, APIs internas, conectores a sistemas de negocio.</td><td>Permite leer y actuar sobre otros sistemas.</td></tr>
+    <tr><td><b>Datos e infraestructura</b></td><td>Almacenamiento, cómputo, redes, respaldo.</td><td>Soporte físico y lógico.</td></tr>
+    <tr><td><b>Transversal</b></td><td>Identidad, secretos, filtros de seguridad, observabilidad, evaluación, costos.</td><td>Controles comunes a todas las capas.</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Almacenamiento</h3>
+<ul class="lista">
+  <li>Documentos fuente, índices, conversaciones y registros se guardan por separado, cada uno con su retención (AI-010).</li>
+  <li>Los índices se pueden reconstruir desde las fuentes: no son el único lugar donde vive la información.</li>
+  <li>Instrucciones, configuraciones y evaluaciones se versionan como código.</li>
+</ul>
+<!-- hoja -->
+<h2>Patrones de integración</h2>
+<table>
+  <thead><tr><th>Patrón</th><th>Cuándo usarlo</th><th>Requisitos</th></tr></thead>
+  <tbody>
+    <tr><td><b>Llamada directa a modelo por API</b></td><td>Tareas acotadas: resumir, clasificar, extraer, redactar.</td><td>Pasar por la pasarela de modelos y validar la salida.</td></tr>
+    <tr><td><b>RAG</b></td><td>Responder con conocimiento propio y actualizado.</td><td>Fuentes autorizadas, permisos heredados y citas (AI-011).</td></tr>
+    <tr><td><b>Agente con herramientas</b></td><td>Tareas de varios pasos que requieren consultar o actuar sobre sistemas.</td><td>Estándar de agentes (AI-016) y registro en el REG-008.</td></tr>
+    <tr><td><b>Herramientas vía MCP</b></td><td>Exponer un sistema a varios agentes o aplicaciones con una interfaz común.</td><td>Servidores MCP aprobados, autenticación por usuario y permisos mínimos.</td></tr>
+    <tr><td><b>Sistema multiagente</b></td><td>Procesos complejos que conviene dividir en funciones especializadas.</td><td>Un orquestador responsable, límites globales y trazabilidad de extremo a extremo.</td></tr>
+    <tr><td><b>Procesamiento por lotes</b></td><td>Grandes volúmenes sin respuesta inmediata.</td><td>Control de costos y muestreo de calidad.</td></tr>
+  </tbody>
+</table>
+<p class="nota"><b>Elige el patrón más simple que resuelva el problema.</b> Un agente o un sistema multiagente agrega riesgo y costo: úsalo solo cuando una llamada directa o un RAG no bastan.</p>
+<h3 class="subtitulo">APIs</h3>
+<ul class="lista">
+  <li>Las aplicaciones consumen interfaces internas estables, no la API del proveedor directamente.</li>
+  <li>Toda API expuesta tiene autenticación, límites de uso y documentación.</li>
+</ul>
+<!-- hoja -->
+<h2>Interoperabilidad y despliegue</h2>
+<h3 class="subtitulo">Interoperabilidad y portabilidad</h3>
+<ul class="lista">
+  <li>Formatos abiertos para documentos, índices exportables y evaluaciones reutilizables.</li>
+  <li>Protocolos estándar, como MCP, para conectar herramientas en lugar de integraciones a medida por proveedor.</li>
+  <li>Cada solución documenta qué cambiaría si se reemplaza el modelo, y se prueba con al menos una alternativa cuando es crítica.</li>
+</ul>
+<h3 class="subtitulo">Despliegue local, en la nube o híbrido</h3>
+<table>
+  <thead><tr><th>Opción</th><th>Ventajas</th><th>Consideraciones</th></tr></thead>
+  <tbody>
+    <tr><td><b>Nube</b></td><td>Acceso a modelos avanzados, escala inmediata, menor inversión inicial.</td><td>Datos fuera de la organización, transferencias internacionales, costo variable.</td></tr>
+    <tr><td><b>Local</b></td><td>Control de los datos, latencia predecible, sin dependencia de conexión externa.</td><td>Inversión en cómputo, operación especializada, modelos disponibles más limitados.</td></tr>
+    <tr><td><b>Híbrido</b></td><td>Datos sensibles en local y capacidades avanzadas en la nube.</td><td>Mayor complejidad de enrutamiento, seguridad y monitoreo.</td></tr>
+  </tbody>
+</table>
+<div class="campos"><p class="campo">Modelo de despliegue elegido</p><p class="campo">Criterio para enviar datos a la nube</p></div>
+<!-- hoja -->
+<h2>Controles, indicadores y riesgos</h2>
+<table>
+  <thead><tr><th>Control</th><th>Evidencia</th><th>Frecuencia</th></tr></thead>
+  <tbody>
+    <tr><td><b>Revisión de arquitectura</b></td><td>Aprobación de cada solución nueva frente a esta referencia.</td><td>Por solución</td></tr>
+    <tr><td><b>Uso de la pasarela</b></td><td>Llamadas a modelos fuera de la pasarela detectadas.</td><td>Mensual</td></tr>
+    <tr><td><b>Desviaciones</b></td><td>Excepciones aprobadas en el REG-013.</td><td>Trimestral</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Indicadores de cumplimiento</h3>
+<table>
+  <thead><tr><th>Indicador</th><th>Fórmula</th><th>Línea base</th></tr></thead>
+  <tbody>
+    <tr><td><b>Soluciones conformes</b></td><td>Soluciones aprobadas sin desviación ÷ soluciones en operación</td><td>Primer inventario</td></tr>
+    <tr><td><b>Reutilización</b></td><td>Soluciones que usan componentes compartidos ÷ soluciones nuevas</td><td>Primer semestre</td></tr>
+    <tr><td><b>Portabilidad probada</b></td><td>Soluciones críticas probadas con un modelo alternativo ÷ soluciones críticas</td><td>Primer año</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Riesgos que mitiga</h3>
+<ul class="lista">
+  <li>Dependencia de un proveedor o modelo único.</li>
+  <li>Integraciones duplicadas, costosas y sin controles comunes.</li>
+  <li>Falta de visibilidad sobre qué modelos y datos usa cada solución.</li>
+</ul>
+<!-- hoja -->
+{% include "beaif/_cierre.html" with aprueba="el comité de IA con arquitectura empresarial" rel="AI-009 AI-010 AI-011 AI-014 AI-015 AI-016 AI-020 REG-001 REG-002 REG-008" refs="ISO/IEC 42001|NIST AI RMF|OWASP GenAI Security Project|COBIT" revision="Se revisa una vez al año y cuando aparece un patrón tecnológico relevante." %}

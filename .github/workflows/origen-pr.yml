@@ -1,0 +1,27 @@
+name: Origen del PR a main
+
+# main solo recibe pull requests desde develop (flujo rama → develop → main).
+# El ruleset «main · PR y CI obligatorios» exige este control.
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  origen:
+    name: Origen del PR a main
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verificar que el PR viene de develop
+        env:
+          ORIGEN: ${{ github.head_ref }}
+          REPO_ORIGEN: ${{ github.event.pull_request.head.repo.full_name }}
+          REPO: ${{ github.repository }}
+        run: |
+          if [ "$ORIGEN" != "develop" ] || [ "$REPO_ORIGEN" != "$REPO" ]; then
+            echo "::error::main solo acepta PR desde develop de este repositorio (recibido: $REPO_ORIGEN:$ORIGEN). Abre el PR hacia develop."
+            exit 1
+          fi
+          echo "PR desde develop: correcto."

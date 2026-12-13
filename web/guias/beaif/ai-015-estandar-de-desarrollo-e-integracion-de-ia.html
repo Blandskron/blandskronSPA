@@ -1,0 +1,127 @@
+<!-- hoja -->
+<h2>Resumen ejecutivo</h2>
+<p class="entrada">Construir con inteligencia artificial sigue siendo ingeniería de software, con una diferencia: el comportamiento del sistema depende de instrucciones, contexto y modelos que cambian. Este estándar fija las prácticas para que esas piezas se diseñen, versionen, prueben y documenten con el mismo rigor que el código.</p>
+<div class="tarjetas">
+  <div class="tarjeta"><h3>Propósito</h3><p>Que toda solución de IA sea mantenible, reproducible, probada y fácil de integrar con los sistemas existentes.</p></div>
+  <div class="tarjeta"><h3>Alcance</h3><p>Desarrollos internos y de terceros: aplicaciones, integraciones, flujos, agentes y modelos propios o ajustados.</p></div>
+</div>
+<h3 class="subtitulo">Objetivos de este estándar</h3>
+<ul class="lista">
+  <li>Aplicar buenas prácticas de ingeniería a soluciones de IA.</li>
+  <li>Diseñar instrucciones y gestionar el contexto de forma controlada.</li>
+  <li>Versionar todo lo que determina el comportamiento.</li>
+  <li>Integrar con sistemas existentes, operar con LLMOps y MLOps, probar y documentar.</li>
+</ul>
+<p class="nota"><b>Este estándar aplica también a proveedores.</b> Los contratos de desarrollo exigen su cumplimiento y la entrega de la documentación y las pruebas.</p>
+<!-- hoja -->
+<h2>Definiciones y buenas prácticas</h2>
+<table>
+  <thead><tr><th>Término</th><th>Definición</th></tr></thead>
+  <tbody>
+    <tr><td><b>Instrucciones del sistema</b></td><td>Texto que define el rol, las reglas y el formato de respuesta del modelo.</td></tr>
+    <tr><td><b>Contexto</b></td><td>Toda la información que recibe el modelo en una llamada: instrucciones, historial, documentos y resultados de herramientas.</td></tr>
+    <tr><td><b>LLMOps</b></td><td>Prácticas para desplegar, monitorear y mejorar soluciones basadas en modelos de lenguaje.</td></tr>
+    <tr><td><b>MLOps</b></td><td>Prácticas equivalentes para modelos de aprendizaje automático entrenados por la organización.</td></tr>
+    <tr><td><b>Evaluación automatizada</b></td><td>Conjunto de casos que se ejecuta en cada cambio para medir calidad.</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Buenas prácticas de ingeniería</h3>
+<ul class="lista">
+  <li>Repositorio con revisión de código obligatoria e integración continua.</li>
+  <li>Entornos de desarrollo, prueba y producción separados (AI-009).</li>
+  <li>Salidas del modelo tratadas como datos no confiables: se validan antes de usarlas.</li>
+  <li>Manejo explícito de errores, tiempos de espera, reintentos y respuestas vacías.</li>
+  <li>Costos por llamada medidos desde el desarrollo.</li>
+  <li>Código generado por IA revisado por una persona como cualquier otro código.</li>
+</ul>
+<!-- hoja -->
+<h2>Diseño de instrucciones y gestión de contexto</h2>
+<h3 class="subtitulo">Diseño de instrucciones</h3>
+<ul class="lista">
+  <li>Declaran rol, tarea, límites, formato de salida y qué hacer cuando falta información.</li>
+  <li>Se escriben para el caso concreto y se prueban con el conjunto de evaluación.</li>
+  <li>No contienen credenciales, datos personales ni información que no deba revelarse.</li>
+  <li>Se asume que un usuario podría verlas: la seguridad no depende de mantenerlas ocultas.</li>
+  <li>Tienen dueño, versión y registro de cambios.</li>
+</ul>
+<h3 class="subtitulo">Gestión de contexto</h3>
+<table>
+  <thead><tr><th>Práctica</th><th>Motivo</th></tr></thead>
+  <tbody>
+    <tr><td><b>Incluir solo lo necesario</b></td><td>Más contexto no siempre es mejor: aumenta costo, latencia y distracción del modelo.</td></tr>
+    <tr><td><b>Separar instrucciones y datos</b></td><td>Reduce el riesgo de inyección (AI-009).</td></tr>
+    <tr><td><b>Marcar el origen</b></td><td>Cada fragmento indica de dónde viene para poder citarlo.</td></tr>
+    <tr><td><b>Resumir historiales largos</b></td><td>Mantiene la conversación dentro de los límites sin perder lo relevante.</td></tr>
+    <tr><td><b>Respetar permisos</b></td><td>Solo entra al contexto lo que el usuario puede ver (AI-011).</td></tr>
+  </tbody>
+</table>
+<!-- hoja -->
+<h2>Versionamiento e integración</h2>
+<h3 class="subtitulo">Qué se versiona</h3>
+<table>
+  <thead><tr><th>Elemento</th><th>Cómo</th></tr></thead>
+  <tbody>
+    <tr><td><b>Código e infraestructura</b></td><td>Repositorio y definiciones como código.</td></tr>
+    <tr><td><b>Instrucciones y plantillas</b></td><td>En el repositorio, junto al código que las usa.</td></tr>
+    <tr><td><b>Modelo y su versión</b></td><td>Identificador exacto fijado en la configuración, nunca un alias que cambie solo.</td></tr>
+    <tr><td><b>Datos y conocimiento</b></td><td>Versión del conjunto o del índice usado.</td></tr>
+    <tr><td><b>Evaluaciones</b></td><td>Casos y resultados por versión.</td></tr>
+  </tbody>
+</table>
+<p>Los cambios en producción se registran en el REG-014 y siguen el procedimiento de cambios (AI-030).</p>
+<h3 class="subtitulo">Integración con sistemas existentes</h3>
+<ul class="lista">
+  <li>Se integra mediante APIs, eventos o conectores aprobados (AI-013), no accediendo directo a bases de datos.</li>
+  <li>La IA no reemplaza las validaciones de negocio del sistema de destino.</li>
+  <li>Las escrituras en otros sistemas son idempotentes y quedan registradas.</li>
+  <li>Si el servicio de IA falla, el proceso de negocio tiene una alternativa definida.</li>
+</ul>
+<!-- hoja -->
+<h2>LLMOps, MLOps, pruebas y documentación</h2>
+<table>
+  <thead><tr><th>Práctica</th><th>Requisito</th></tr></thead>
+  <tbody>
+    <tr><td><b>Despliegue</b></td><td>Automatizado, con posibilidad de volver a la versión anterior.</td></tr>
+    <tr><td><b>Evaluación continua</b></td><td>Conjunto de evaluación ejecutado en cada cambio y antes de cambiar de modelo.</td></tr>
+    <tr><td><b>Observabilidad</b></td><td>Registro de llamadas, latencia, costo, errores y retroalimentación de usuarios (AI-020).</td></tr>
+    <tr><td><b>Modelos propios</b></td><td>Datos de entrenamiento versionados, experimentos reproducibles y monitoreo de deriva.</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Pruebas mínimas</h3>
+<ul class="lista revisar">
+  <li>Calidad funcional con el conjunto de evaluación y umbral aprobado.</li>
+  <li>Casos límite, entradas vacías y respuestas fuera de formato.</li>
+  <li>Seguridad: inyección de instrucciones y fuga de información.</li>
+  <li>Equidad, cuando el sistema afecta a personas (AI-007).</li>
+  <li>Carga, costo y comportamiento ante caída del proveedor.</li>
+</ul>
+<h3 class="subtitulo">Documentación</h3>
+<p>Cada solución mantiene una ficha con finalidad, arquitectura, modelos y versiones, datos y fuentes, instrucciones, resultados de evaluación, limitaciones conocidas, dueño y procedimiento de soporte (AI-032).</p>
+<!-- hoja -->
+<h2>Controles, indicadores y riesgos</h2>
+<table>
+  <thead><tr><th>Control</th><th>Evidencia</th><th>Frecuencia</th></tr></thead>
+  <tbody>
+    <tr><td><b>Revisión de código</b></td><td>Cambios aprobados por otra persona.</td><td>Por cambio</td></tr>
+    <tr><td><b>Evaluación antes de desplegar</b></td><td>Resultado sobre el umbral aprobado.</td><td>Por despliegue</td></tr>
+    <tr><td><b>Lista de verificación</b></td><td>TPL-013 completa antes de producción.</td><td>Por despliegue</td></tr>
+    <tr><td><b>Documentación vigente</b></td><td>Ficha de la solución actualizada.</td><td>Semestral</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Indicadores de cumplimiento</h3>
+<table>
+  <thead><tr><th>Indicador</th><th>Fórmula</th><th>Línea base</th></tr></thead>
+  <tbody>
+    <tr><td><b>Cobertura de evaluación</b></td><td>Soluciones con evaluación automatizada ÷ soluciones en operación</td><td>Primer inventario</td></tr>
+    <tr><td><b>Despliegues revertidos</b></td><td>Despliegues revertidos ÷ despliegues realizados</td><td>Primer trimestre</td></tr>
+    <tr><td><b>Modelos fijados</b></td><td>Soluciones con versión exacta de modelo ÷ soluciones en operación</td><td>Primer inventario</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Riesgos que mitiga</h3>
+<ul class="lista">
+  <li>Cambios silenciosos de comportamiento por actualizaciones de modelo o instrucciones.</li>
+  <li>Soluciones que nadie puede mantener ni reproducir.</li>
+  <li>Integraciones frágiles que fallan sin alternativa.</li>
+</ul>
+<!-- hoja -->
+{% include "beaif/_cierre.html" with aprueba="el comité de IA con arquitectura empresarial" rel="AI-007 AI-009 AI-011 AI-013 AI-016 AI-019 AI-020 AI-030 AI-032 TPL-011 TPL-013 REG-014" refs="OWASP GenAI Security Project|ISO/IEC 42001|NIST AI RMF|ITIL" revision="Se revisa una vez al año." %}

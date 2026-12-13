@@ -1,0 +1,118 @@
+<!-- hoja -->
+<h2>Resumen ejecutivo</h2>
+<p class="entrada">Este estándar define cómo la organización elige modelos, herramientas y proveedores de inteligencia artificial. Busca decisiones comparables, documentadas y revisables, que no dependan del entusiasmo del momento ni de una demostración atractiva.</p>
+<div class="tarjetas">
+  <div class="tarjeta"><h3>Propósito</h3><p>Seleccionar la tecnología que mejor resuelve cada necesidad con un costo, un riesgo y una dependencia aceptables.</p></div>
+  <div class="tarjeta"><h3>Alcance</h3><p>Modelos, plataformas, herramientas de uso general, componentes de software y proveedores de servicios de IA.</p></div>
+</div>
+<h3 class="subtitulo">Objetivos de este estándar</h3>
+<ul class="lista">
+  <li>Aplicar criterios comunes de capacidades, costos, rendimiento, licencias y privacidad.</li>
+  <li>Medir la dependencia tecnológica y exigir portabilidad.</li>
+  <li>Dejar evidencia de cada evaluación (TPL-007 y TPL-008).</li>
+  <li>Mantener actualizados los catálogos de modelos y herramientas autorizados (REG-002 y REG-003).</li>
+</ul>
+<p class="nota"><b>Evalúa con tus datos y tus casos.</b> Los resultados públicos de comparativas sirven para preseleccionar, no para decidir.</p>
+<!-- hoja -->
+<h2>Definiciones, principios y roles</h2>
+<table>
+  <thead><tr><th>Término</th><th>Definición</th></tr></thead>
+  <tbody>
+    <tr><td><b>Conjunto de evaluación</b></td><td>Casos representativos de la tarea real, con la respuesta esperada o criterios de calidad.</td></tr>
+    <tr><td><b>Costo total</b></td><td>Licencias, consumo, infraestructura, integración, operación, soporte y salida.</td></tr>
+    <tr><td><b>Dependencia tecnológica</b></td><td>Grado en que cambiar de tecnología exige rehacer integraciones, datos o procesos.</td></tr>
+    <tr><td><b>Portabilidad</b></td><td>Capacidad de migrar datos, configuraciones y evaluaciones a otra tecnología.</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Principios</h3>
+<ul class="lista">
+  <li><b>Necesidad primero.</b> Se evalúa contra un caso de uso, no en abstracto.</li>
+  <li><b>Varias alternativas.</b> Se comparan al menos dos opciones, incluida una abierta o local cuando sea viable.</li>
+  <li><b>Evidencia sobre promesas.</b> Las capacidades se prueban; los compromisos se exigen por contrato.</li>
+  <li><b>Revisión periódica.</b> El mercado cambia rápido: lo elegido se reevalúa.</li>
+</ul>
+<h3 class="subtitulo">Roles y responsabilidades</h3>
+<table>
+  <thead><tr><th>Rol</th><th>Responsabilidad</th></tr></thead>
+  <tbody>
+    <tr><td><b>Arquitectura y plataforma de IA</b></td><td>Conduce la evaluación técnica.</td></tr>
+    <tr><td><b>Área solicitante</b></td><td>Aporta casos, datos de prueba y criterios de calidad.</td></tr>
+    <tr><td><b>Seguridad, privacidad y legal</b></td><td>Evalúan riesgos, licencias y contratos.</td></tr>
+    <tr><td><b>Compras</b></td><td>Negocia y formaliza la contratación.</td></tr>
+  </tbody>
+</table>
+<!-- hoja -->
+<h2>Criterios de evaluación</h2>
+<table>
+  <thead><tr><th>Criterio</th><th>Qué evaluar</th><th>Peso</th></tr></thead>
+  <tbody>
+    <tr><td><b>Capacidades</b></td><td>Calidad en el conjunto de evaluación, idiomas, tipos de entrada, uso de herramientas, tamaño de contexto.</td><td></td></tr>
+    <tr><td><b>Rendimiento</b></td><td>Tiempo de respuesta, capacidad bajo carga, disponibilidad comprometida.</td><td></td></tr>
+    <tr><td><b>Costos</b></td><td>Costo total a tres años, con escenarios de bajo, medio y alto uso.</td><td></td></tr>
+    <tr><td><b>Privacidad</b></td><td>Uso de los datos por el proveedor, retención, ubicación del procesamiento, subencargados.</td><td></td></tr>
+    <tr><td><b>Seguridad</b></td><td>Certificaciones vigentes, controles de acceso, cifrado, gestión de incidentes.</td><td></td></tr>
+    <tr><td><b>Licencias</b></td><td>Términos de uso, propiedad de resultados, restricciones comerciales, licencia del modelo si es abierto.</td><td></td></tr>
+    <tr><td><b>Dependencia</b></td><td>Formatos propietarios, interfaces no estándar, costo de salida.</td><td></td></tr>
+    <tr><td><b>Proveedor</b></td><td>Solidez, soporte, hoja de ruta, presencia en la región.</td><td></td></tr>
+  </tbody>
+</table>
+<p>Define los pesos antes de evaluar, según el caso. Suma 100. Criterios eliminatorios, como privacidad para datos sensibles, se marcan aparte.</p>
+<div class="campos"><p class="campo">Criterios eliminatorios para este caso</p></div>
+<!-- hoja -->
+<h2>Proceso de selección</h2>
+<ol class="pasos">
+  <li><div><h3>Definir la necesidad</h3>Caso de uso, requisitos, restricciones y clase de riesgo (AI-006).</div></li>
+  <li><div><h3>Preseleccionar</h3>Entre dos y cuatro alternativas según el catálogo existente y el mercado.</div></li>
+  <li><div><h3>Preparar la evaluación</h3>Conjunto de evaluación, métricas, pesos y criterios eliminatorios.</div></li>
+  <li><div><h3>Probar</h3>Ejecutar el mismo conjunto en todas las alternativas, en igualdad de condiciones.</div></li>
+  <li><div><h3>Evaluar riesgos</h3>Proveedor (TPL-007), modelo (TPL-008) y privacidad (TPL-006) cuando aplique.</div></li>
+  <li><div><h3>Decidir y registrar</h3>Recomendación al nivel que autoriza y registro en el REG-009.</div></li>
+  <li><div><h3>Catalogar</h3>Alta en el REG-002, REG-003 o REG-004 con condiciones de uso.</div></li>
+</ol>
+<p class="nota"><b>Reusa antes de comprar.</b> Si una tecnología del catálogo cumple, no se inicia una selección nueva.</p>
+<!-- hoja -->
+<h2>Dependencia tecnológica y portabilidad</h2>
+<table>
+  <thead><tr><th>Señal de dependencia</th><th>Medida de mitigación</th></tr></thead>
+  <tbody>
+    <tr><td><b>Datos en formatos cerrados</b></td><td>Exigir exportación completa en formatos abiertos.</td></tr>
+    <tr><td><b>Interfaces propias del proveedor</b></td><td>Consumirlo a través de la pasarela e interfaces internas (AI-013).</td></tr>
+    <tr><td><b>Instrucciones ajustadas a un modelo</b></td><td>Mantener evaluaciones para validar el cambio a otro modelo.</td></tr>
+    <tr><td><b>Ajuste fino sin propiedad</b></td><td>Asegurar por contrato la propiedad de los datos y del modelo ajustado.</td></tr>
+    <tr><td><b>Retiro de versiones sin aviso</b></td><td>Exigir aviso anticipado y períodos de transición.</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Requisitos contractuales mínimos</h3>
+<ul class="lista">
+  <li>Sin uso de datos de la organización para entrenar modelos del proveedor sin autorización expresa.</li>
+  <li>Nivel de servicio, soporte y notificación de incidentes.</li>
+  <li>Salida ordenada: devolución de datos y eliminación verificable.</li>
+  <li>Aviso de cambios relevantes en el servicio, el modelo o los subencargados.</li>
+</ul>
+<!-- hoja -->
+<h2>Controles, indicadores y riesgos</h2>
+<table>
+  <thead><tr><th>Control</th><th>Evidencia</th><th>Frecuencia</th></tr></thead>
+  <tbody>
+    <tr><td><b>Evaluación documentada</b></td><td>Resultados, pesos y decisión archivados.</td><td>Por selección</td></tr>
+    <tr><td><b>Catálogos actualizados</b></td><td>REG-002, REG-003 y REG-004 revisados.</td><td>Trimestral</td></tr>
+    <tr><td><b>Reevaluación</b></td><td>Tecnologías críticas evaluadas de nuevo.</td><td>Anual</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Indicadores de cumplimiento</h3>
+<table>
+  <thead><tr><th>Indicador</th><th>Fórmula</th><th>Línea base</th></tr></thead>
+  <tbody>
+    <tr><td><b>Selecciones con evaluación</b></td><td>Tecnologías incorporadas con evaluación ÷ tecnologías incorporadas</td><td>Primer año</td></tr>
+    <tr><td><b>Desviación de costo</b></td><td>(Costo real − costo estimado) ÷ costo estimado</td><td>Primer año de uso</td></tr>
+    <tr><td><b>Proveedores con contrato conforme</b></td><td>Proveedores con requisitos mínimos ÷ proveedores de IA</td><td>Primer inventario</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Riesgos que mitiga</h3>
+<ul class="lista">
+  <li>Elegir por moda o demostración sin pruebas con casos reales.</li>
+  <li>Costos variables que superan lo previsto.</li>
+  <li>Quedar atrapado en un proveedor sin salida razonable.</li>
+</ul>
+<!-- hoja -->
+{% include "beaif/_cierre.html" with aprueba="el comité de IA" rel="AI-006 AI-009 AI-010 AI-013 AI-015 AI-026 TPL-006 TPL-007 TPL-008 REG-002 REG-003 REG-004 REG-009" refs="ISO/IEC 42001|NIST AI RMF|COBIT|ISO/IEC 27001" revision="Se revisa una vez al año." %}

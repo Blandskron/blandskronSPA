@@ -1,0 +1,128 @@
+<!-- hoja -->
+<h2>Resumen ejecutivo</h2>
+<p class="entrada">La calidad de la inteligencia artificial depende de la calidad de los datos y del conocimiento que consulta. Este marco define cómo se clasifican, cuidan y autorizan los datos y documentos que alimentan a los sistemas de IA, incluidas las bases de conocimiento consultadas mediante RAG.</p>
+<div class="tarjetas">
+  <div class="tarjeta"><h3>Propósito</h3><p>Que cada sistema use información correcta, vigente, autorizada y con un dueño que responda por ella.</p></div>
+  <div class="tarjeta"><h3>Alcance</h3><p>Datos estructurados, documentos, bases de conocimiento, índices y fuentes externas usadas por sistemas de IA.</p></div>
+</div>
+<h3 class="subtitulo">Objetivos de este documento</h3>
+<ul class="lista">
+  <li>Clasificar la información y asignar propiedad y permisos.</li>
+  <li>Medir y mejorar la calidad de los datos.</li>
+  <li>Mantener un catálogo de datos y la trazabilidad de su uso.</li>
+  <li>Definir las fuentes autorizadas y las reglas de las bases de conocimiento.</li>
+</ul>
+<p class="nota"><b>RAG</b> (generación aumentada por recuperación) es el patrón en que el sistema busca documentos relevantes y los entrega al modelo para responder. Si los documentos están desactualizados o mal protegidos, la respuesta también lo estará.</p>
+<!-- hoja -->
+<h2>Definiciones, principios y roles</h2>
+<table>
+  <thead><tr><th>Término</th><th>Definición</th></tr></thead>
+  <tbody>
+    <tr><td><b>Dueño de datos</b></td><td>Responsable de negocio que decide quién usa un conjunto de datos y para qué.</td></tr>
+    <tr><td><b>Custodio</b></td><td>Equipo técnico que almacena, protege y respalda los datos.</td></tr>
+    <tr><td><b>Fuente autorizada</b></td><td>Origen aprobado como verdad oficial para un tema.</td></tr>
+    <tr><td><b>Base de conocimiento</b></td><td>Conjunto de documentos preparados e indexados para que un sistema de IA los consulte.</td></tr>
+    <tr><td><b>Linaje</b></td><td>Registro del origen de un dato y de las transformaciones que recibió.</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Principios</h3>
+<ul class="lista">
+  <li><b>Todo dato tiene dueño.</b> Sin dueño, no se usa en un sistema de IA.</li>
+  <li><b>Una sola verdad por tema.</b> Las respuestas se basan en fuentes autorizadas.</li>
+  <li><b>Los permisos viajan con el dato.</b> La IA no amplía lo que cada persona puede ver.</li>
+  <li><b>Calidad medida.</b> Lo que no se mide no se puede garantizar.</li>
+</ul>
+<h3 class="subtitulo">Roles y responsabilidades</h3>
+<table>
+  <thead><tr><th>Rol</th><th>Responsabilidad</th></tr></thead>
+  <tbody>
+    <tr><td><b>Gobierno de datos</b></td><td>Mantiene este marco, el catálogo y las reglas de calidad.</td></tr>
+    <tr><td><b>Dueños de datos</b></td><td>Autorizan usos, definen calidad aceptable y aprueban fuentes.</td></tr>
+    <tr><td><b>Custodios</b></td><td>Aplican permisos, respaldos y trazabilidad.</td></tr>
+    <tr><td><b>Dueños de sistema</b></td><td>Usan solo datos catalogados y autorizados.</td></tr>
+  </tbody>
+</table>
+<!-- hoja -->
+<h2>Clasificación, propiedad y permisos</h2>
+<table>
+  <thead><tr><th>Nivel</th><th>Descripción</th><th>Uso con IA</th></tr></thead>
+  <tbody>
+    <tr><td><b>Pública</b></td><td>Información publicada o publicable.</td><td>Cualquier herramienta autorizada.</td></tr>
+    <tr><td><b>Interna</b></td><td>Uso general dentro de la organización.</td><td>Herramientas corporativas autorizadas.</td></tr>
+    <tr><td><b>Confidencial</b></td><td>Acceso limitado a áreas o personas.</td><td>Solo sistemas autorizados para ese nivel, con permisos heredados.</td></tr>
+    <tr><td><b>Restringida</b></td><td>Información crítica, sensible o regulada.</td><td>Solo con autorización expresa del dueño y del comité de IA.</td></tr>
+  </tbody>
+</table>
+<p>Ajusta los niveles a la política de clasificación vigente en tu organización. Si no existe, este esquema puede servir de punto de partida.</p>
+<h3 class="subtitulo">Propiedad y permisos</h3>
+<ul class="lista">
+  <li>El dueño autoriza por escrito cada uso de sus datos en un sistema de IA.</li>
+  <li>Las bases de conocimiento filtran resultados según los permisos de quien consulta, en el momento de la consulta.</li>
+  <li>Un cambio de permisos en el origen se refleja en el índice en un plazo definido.</li>
+  <li>Los accesos se revisan con la misma frecuencia que los del sistema de origen.</li>
+</ul>
+<div class="campos"><p class="campo">Plazo máximo para reflejar cambios de permisos</p></div>
+<!-- hoja -->
+<h2>Calidad, catálogo y trazabilidad</h2>
+<table>
+  <thead><tr><th>Dimensión de calidad</th><th>Pregunta</th></tr></thead>
+  <tbody>
+    <tr><td><b>Exactitud</b></td><td>¿Representa correctamente la realidad?</td></tr>
+    <tr><td><b>Completitud</b></td><td>¿Faltan registros o campos relevantes?</td></tr>
+    <tr><td><b>Vigencia</b></td><td>¿Está actualizado para el uso previsto?</td></tr>
+    <tr><td><b>Consistencia</b></td><td>¿Coincide entre sistemas?</td></tr>
+    <tr><td><b>Representatividad</b></td><td>¿Cubre a todos los grupos y casos que el sistema atenderá?</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Catálogo de datos</h3>
+<p>Cada conjunto de datos usado por IA se registra con: nombre, descripción, dueño, custodio, clasificación, origen, frecuencia de actualización, calidad medida, sistemas que lo usan y restricciones de uso.</p>
+<h3 class="subtitulo">Trazabilidad</h3>
+<ul class="lista">
+  <li>Se conserva el linaje de los datos usados para entrenar, ajustar o evaluar modelos.</li>
+  <li>Las respuestas basadas en documentos citan la fuente consultada.</li>
+  <li>Se registra qué versión de la base de conocimiento estaba vigente en cada fecha.</li>
+</ul>
+<!-- hoja -->
+<h2>Fuentes autorizadas y bases de conocimiento</h2>
+<h3 class="subtitulo">Fuentes autorizadas</h3>
+<table class="control">
+  <thead><tr><th>Tema</th><th>Fuente autorizada</th><th>Dueño</th><th>Actualización</th></tr></thead>
+  <tbody><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr></tbody>
+</table>
+<h3 class="subtitulo">Reglas para bases de conocimiento y RAG</h3>
+<ol class="pasos">
+  <li><div><h3>Seleccionar</h3>Solo documentos de fuentes autorizadas, vigentes y con dueño.</div></li>
+  <li><div><h3>Preparar</h3>Quitar duplicados y versiones antiguas, y conservar los metadatos de origen, fecha y permisos.</div></li>
+  <li><div><h3>Indexar</h3>Mantener los permisos del documento original en el índice.</div></li>
+  <li><div><h3>Responder con fuente</h3>Citar el documento usado y declarar cuando no hay información suficiente.</div></li>
+  <li><div><h3>Mantener</h3>Actualizar el índice al cambiar un documento y retirar lo obsoleto.</div></li>
+</ol>
+<p class="nota"><b>Los documentos indexados son contenido no confiable para el modelo.</b> Un documento puede contener instrucciones maliciosas. Aplica los controles de inyección del AI-009.</p>
+<!-- hoja -->
+<h2>Controles, indicadores y riesgos</h2>
+<table>
+  <thead><tr><th>Control</th><th>Evidencia</th><th>Frecuencia</th></tr></thead>
+  <tbody>
+    <tr><td><b>Catálogo completo</b></td><td>Datos de sistemas de IA registrados en el catálogo.</td><td>Trimestral</td></tr>
+    <tr><td><b>Calidad medida</b></td><td>Informe de calidad por conjunto crítico.</td><td>Mensual</td></tr>
+    <tr><td><b>Permisos heredados</b></td><td>Prueba de acceso con usuarios de distintos perfiles.</td><td>Semestral</td></tr>
+    <tr><td><b>Vigencia del conocimiento</b></td><td>Documentos vencidos retirados del índice.</td><td>Mensual</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Indicadores de cumplimiento</h3>
+<table>
+  <thead><tr><th>Indicador</th><th>Fórmula</th><th>Línea base</th></tr></thead>
+  <tbody>
+    <tr><td><b>Datos con dueño</b></td><td>Conjuntos con dueño ÷ conjuntos usados por IA</td><td>Primer catálogo</td></tr>
+    <tr><td><b>Respuestas con fuente</b></td><td>Respuestas que citan fuente ÷ respuestas evaluadas</td><td>Primera evaluación</td></tr>
+    <tr><td><b>Documentos vigentes</b></td><td>Documentos vigentes ÷ documentos indexados</td><td>Primera revisión</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Riesgos que mitiga</h3>
+<ul class="lista">
+  <li>Respuestas basadas en información desactualizada o contradictoria.</li>
+  <li>Acceso a documentos confidenciales a través de un asistente.</li>
+  <li>Modelos entrenados con datos de origen desconocido.</li>
+</ul>
+<!-- hoja -->
+{% include "beaif/_cierre.html" with aprueba="el comité de IA con gobierno de datos" rel="AI-009 AI-010 AI-013 AI-015 AI-019 AI-032 TPL-006 TPL-008 REG-001 REG-002" refs="ISO/IEC 42001|ISO/IEC 27001|NIST AI RMF|OWASP GenAI Security Project" revision="Se revisa una vez al año." %}
