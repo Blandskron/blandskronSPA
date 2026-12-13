@@ -1,0 +1,75 @@
+@layer pages {
+  .product-bar, .product-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--e-4) var(--e-5);
+    padding-block: var(--e-5);
+    font-weight: 650;
+    overflow-wrap: anywhere;
+  }
+  .product-bar { border-bottom: var(--stroke) solid var(--line); }
+  .product-bar .brand { margin-right: auto; }
+  .product-bar a, .product-actions a:not(.btn), .product-copy a {
+    text-underline-offset: .28em;
+    text-decoration: underline;
+  }
+  .product-bar a:nth-child(2) { text-decoration: none; font-family: var(--display); }
+  .product-stage {
+    padding-top: clamp(3rem, 6vw, 6rem);
+    text-align: center;
+    background: radial-gradient(ellipse at center, var(--accent-soft), transparent 72%);
+  }
+  .product-stage h1, .product-copy h1 {
+    letter-spacing: -.055em;
+    line-height: 1.07;
+    font-size: clamp(2.35rem, 5.1vw, 4.65rem);
+    margin-block: 1.25rem;
+    text-wrap: balance;
+  }
+  .product-stage h1 span, .product-actions a:not(.btn), .product-copy a { color: var(--accent-text); }
+  .product-stage h1 { font-size: clamp(2.1rem, 4.5vw, 4rem); }
+  .product-stage h1 span { display: inline-block; }
+  .product-stage .lead { max-width: 58ch; margin-inline: auto; }
+  .product-stage .product-actions, .product-stage .eyebrow { justify-content: center; }
+  .product-screen, .product-detail img {
+    display: block;
+    border-radius: 1rem;
+    padding: clamp(.3rem, 1vw, .9rem);
+    background: linear-gradient(125deg, var(--feature-2), var(--violet-400), var(--feature));
+    box-shadow: 0 1rem 3rem var(--accent-soft);
+  }
+  .product-screen { max-width: 68rem; margin: var(--e-4) auto 0; }
+  .product-screen img { border-radius: var(--r-sm); width: 100%; }
+  .product-grid, .product-detail {
+    display: grid;
+    gap: clamp(var(--e-6), 4vw, 4rem);
+    padding-block: clamp(3rem, 7vw, 6rem);
+    align-items: start;
+  }
+  .product-detail { border-top: var(--stroke) solid var(--line); align-items: center; }
+  .product-grid h2, .product-detail h2, .product-copy h2 {
+    font-size: clamp(1.4rem, 2vw, 1.85rem);
+    margin-block: .8rem;
+    letter-spacing: -.035em;
+  }
+  .product-copy {
+    max-width: 48rem;
+    padding-block: 4rem;
+    overflow-wrap: anywhere;
+    line-height: 1.75;
+  }
+  .product-copy h2 { margin-top: 2.25rem; }
+  .product-note { background: var(--accent-soft); padding: var(--e-4); margin-top: var(--e-6); }
+  @media (min-width: 54rem) {
+    .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .product-detail { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  }
+  @media (max-width: 40rem) {
+    .product-bar { gap: .8rem; font-size: .875rem; }
+    .product-bar .logo { width: 7rem; }
+  }
+  @media (max-width: 52rem) {
+    .product-stage h1 span { display: block; }
+  }
+}

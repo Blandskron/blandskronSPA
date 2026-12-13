@@ -42,7 +42,7 @@ if (process.argv.includes("--check")) {
     aliases.set(alias, key);
   }
   const used = new Set();
-  for (const name of ["base", "components", "pages", "admin"]) {
+  for (const name of ["base", "components", "pages", "products", "admin"]) {
     const source = readFileSync(new URL(name + ".css", path), "utf8").replace(/\/\*[^]*?\*\//g, "");
     assert.ok(!source.includes("--kron-"), name + " debe consumir los alias corporativos");
     const refs = [...source.matchAll(/var\((--[\w-]+)\)/g)]

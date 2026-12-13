@@ -6,7 +6,7 @@
 <meta name="robots" content="{% if site_noindex %}noindex, nofollow{% else %}{{ robots_directive|default:'index, follow' }}{% endif %}">
 <meta name="theme-color" content="#FFFFFF" id="theme-color">
 
-<meta property="og:locale" content="es_CL">
+<meta property="og:locale" content="{% if english %}en_US{% else %}es_CL{% endif %}">
 <meta property="og:type" content="{{ og_type|default:'website' }}">
 <meta property="og:site_name" content="{{ SITIO.razon_social }}">
 <meta property="og:title" content="{{ page_title|default:'Blandskron · Inteligencia artificial, automatización y servicios TI para empresas' }}">
