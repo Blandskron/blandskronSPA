@@ -1,0 +1,16 @@
+<h2>Excepciones y documentos relacionados</h2>
+<h3 class="subtitulo">Excepciones</h3>
+<p>Toda excepción a este documento se solicita por escrito e indica el motivo, el alcance, el plazo y las medidas compensatorias. La aprueba {{ aprueba }}, se anota en el REG-013 Registro de excepciones a políticas y vence en la fecha indicada. Una excepción vencida se renueva con una nueva solicitud o se cierra.{% if sin_excepcion %} {{ sin_excepcion }}{% endif %}</p>
+<h3 class="subtitulo">Documentos relacionados</h3>
+<ul class="lista">{% for x in catalogo %}{% if x.codigo in rel %}<li><b>{{ x.codigo }}</b> {{ x.titulo }}</li>{% endif %}{% endfor %}</ul>
+<h3 class="subtitulo">Referencias</h3>
+<ul class="fuentes">{% for ref in REFERENCIAS %}{% if ref.nombre in refs %}<li><b>{{ ref.nombre }}:</b> {{ ref.aplicacion }} <a href="{{ ref.url }}">Fuente oficial</a>.</li>{% endif %}{% endfor %}</ul>
+<!-- hoja -->
+<h2>Revisión y aprobación</h2>
+<h3 class="subtitulo">Frecuencia de revisión</h3>
+<p>{{ revision }} También se revisa ante un cambio regulatorio, un incidente relevante o un cambio de estrategia.</p>
+<h3 class="subtitulo">Aprobaciones</h3>
+<table class="control">
+  <thead><tr><th>Rol</th><th>Nombre</th><th>Firma</th><th>Fecha</th></tr></thead>
+  <tbody><tr><td>Elaboró</td><td></td><td></td><td></td></tr><tr><td>Revisó</td><td></td><td></td><td></td></tr><tr><td>Aprobó</td><td></td><td></td><td></td></tr></tbody>
+</table>

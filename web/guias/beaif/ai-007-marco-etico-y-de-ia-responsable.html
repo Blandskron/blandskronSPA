@@ -1,0 +1,116 @@
+<!-- hoja -->
+<h2>Resumen ejecutivo</h2>
+<p class="entrada">El marco ético traduce valores en criterios concretos para diseñar, evaluar y operar sistemas de inteligencia artificial. Su pregunta central no es si algo se puede hacer, sino si se debe hacer y bajo qué condiciones.</p>
+<div class="tarjetas">
+  <div class="tarjeta"><h3>Propósito</h3><p>Proteger a las personas afectadas por la IA y la confianza que depositan en la organización.</p></div>
+  <div class="tarjeta"><h3>Alcance</h3><p>Todo sistema de IA que interactúe con personas, use sus datos o influya en decisiones que las afecten.</p></div>
+</div>
+<h3 class="subtitulo">Objetivos de este documento</h3>
+<ul class="lista">
+  <li>Definir los compromisos éticos de la organización en el uso de IA.</li>
+  <li>Establecer criterios verificables de equidad, transparencia, explicabilidad y no discriminación.</li>
+  <li>Fijar cuándo y cómo se aplica la supervisión humana.</li>
+  <li>Asignar la responsabilidad sobre las decisiones apoyadas por IA.</li>
+</ul>
+<p class="nota"><b>La ética no reemplaza a la ley.</b> Este marco se suma a las obligaciones legales (AI-008) y a la protección de datos (AI-010). Donde la ley es menos exigente, rige este marco.</p>
+<!-- hoja -->
+<h2>Definiciones y compromisos</h2>
+<table>
+  <thead><tr><th>Término</th><th>Definición</th></tr></thead>
+  <tbody>
+    <tr><td><b>Sesgo</b></td><td>Diferencia sistemática y no justificada en los resultados de un sistema para distintos grupos de personas.</td></tr>
+    <tr><td><b>Grupo protegido</b></td><td>Conjunto de personas que comparte una característica protegida por la ley o por este marco.</td></tr>
+    <tr><td><b>Transparencia</b></td><td>Informar que se usa IA, para qué y con qué límites.</td></tr>
+    <tr><td><b>Explicabilidad</b></td><td>Capacidad de dar razones comprensibles sobre un resultado concreto.</td></tr>
+    <tr><td><b>Supervisión humana</b></td><td>Intervención de una persona con competencia y autoridad para revisar, corregir o detener un sistema.</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Compromisos de la organización</h3>
+<ul class="lista">
+  <li><b>Dignidad y derechos humanos.</b> Ningún sistema se usa para manipular, vigilar sin base legal o excluir.</li>
+  <li><b>Equidad.</b> Medimos y corregimos sesgos antes y durante la operación.</li>
+  <li><b>Transparencia.</b> Las personas saben cuándo interactúan con IA o son evaluadas con ella.</li>
+  <li><b>Explicabilidad.</b> Podemos explicar los resultados que afectan a una persona.</li>
+  <li><b>Control humano.</b> Las decisiones relevantes las toma o valida una persona.</li>
+  <li><b>Responsabilidad.</b> Siempre hay alguien que responde por el sistema y sus efectos.</li>
+</ul>
+<!-- hoja -->
+<h2>Equidad, sesgos y no discriminación</h2>
+<p class="entrada">Un sistema puede discriminar sin que nadie lo haya querido: basta con datos históricos desbalanceados o variables que actúan como sustitutos de características protegidas.</p>
+<table>
+  <thead><tr><th>Etapa</th><th>Qué hacer</th></tr></thead>
+  <tbody>
+    <tr><td><b>Diseño</b></td><td>Identifica a quiénes afecta el sistema y qué grupos podrían verse perjudicados.</td></tr>
+    <tr><td><b>Datos</b></td><td>Revisa representatividad, calidad por grupo y variables sustitutas como comuna, edad o idioma.</td></tr>
+    <tr><td><b>Evaluación</b></td><td>Compara tasas de error y de resultados favorables entre grupos antes de aprobar.</td></tr>
+    <tr><td><b>Operación</b></td><td>Monitorea las mismas métricas y revisa reclamos por patrón.</td></tr>
+    <tr><td><b>Corrección</b></td><td>Ajusta datos, umbrales o reglas, o limita el uso si la diferencia no se corrige.</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Criterio de aceptación</h3>
+<p>El dueño del sistema define, antes de evaluar, qué diferencia entre grupos es aceptable y por qué. El comité aprueba ese criterio para sistemas de clase alta (AI-006).</p>
+<div class="campos"><p class="campo">Métrica de equidad elegida</p><p class="campo">Diferencia máxima aceptada</p></div>
+<!-- hoja -->
+<h2>Transparencia y explicabilidad</h2>
+<table>
+  <thead><tr><th>Situación</th><th>Qué se informa</th></tr></thead>
+  <tbody>
+    <tr><td><b>Conversación con un asistente</b></td><td>Que se trata de un sistema de IA y cómo hablar con una persona.</td></tr>
+    <tr><td><b>Contenido generado</b></td><td>Que fue generado o asistido por IA cuando pueda confundirse con contenido humano o se publique externamente.</td></tr>
+    <tr><td><b>Evaluación de personas</b></td><td>Que se usa IA, qué datos considera, cómo pedir revisión humana y cómo reclamar.</td></tr>
+    <tr><td><b>Decisión automatizada</b></td><td>La lógica general, la importancia y las consecuencias previstas, además del derecho a revisión.</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Niveles de explicación</h3>
+<div class="tarjetas tres">
+  <div class="tarjeta"><h3>Para la persona afectada</h3><p>En lenguaje simple: principales factores del resultado y cómo pedir revisión.</p></div>
+  <div class="tarjeta"><h3>Para el supervisor</h3><p>Datos usados, nivel de confianza y casos en que el sistema suele fallar.</p></div>
+  <div class="tarjeta"><h3>Para la auditoría</h3><p>Documentación técnica, evaluaciones y registro de versiones.</p></div>
+</div>
+<p class="nota"><b>Si no puedes explicarlo, no lo uses para decidir sobre personas.</b> Un sistema poco explicable puede apoyar tareas internas, pero no debe determinar por sí solo resultados que afecten derechos.</p>
+<!-- hoja -->
+<h2>Supervisión humana y responsabilidad</h2>
+<table>
+  <thead><tr><th>Modalidad</th><th>Descripción</th><th>Cuándo usarla</th></tr></thead>
+  <tbody>
+    <tr><td><b>Persona decide</b></td><td>La IA sugiere; una persona decide cada caso.</td><td>Clase alta y decisiones sobre derechos.</td></tr>
+    <tr><td><b>Persona valida</b></td><td>La IA propone; una persona aprueba antes de ejecutar.</td><td>Clase media o acciones con efecto externo.</td></tr>
+    <tr><td><b>Persona supervisa</b></td><td>La IA ejecuta; una persona monitorea y puede detener.</td><td>Clase baja o tareas reversibles.</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Condiciones de una supervisión efectiva</h3>
+<ul class="lista">
+  <li>La persona tiene competencia, tiempo e información suficientes para revisar.</li>
+  <li>Puede apartarse de la recomendación sin justificarse más que en otros casos.</li>
+  <li>Se mide cuántas veces corrige al sistema para detectar aprobación automática.</li>
+</ul>
+<h3 class="subtitulo">Responsabilidad sobre decisiones</h3>
+<p>La responsabilidad nunca se traslada al sistema ni al proveedor. Responde quien decide con apoyo de la IA y, por el funcionamiento del sistema, su dueño. El plan de supervisión de cada sistema se documenta en el TPL-012.</p>
+<!-- hoja -->
+<h2>Controles, indicadores y riesgos</h2>
+<table>
+  <thead><tr><th>Control</th><th>Evidencia</th><th>Frecuencia</th></tr></thead>
+  <tbody>
+    <tr><td><b>Evaluación de impacto</b></td><td>TPL-005 aprobado para sistemas que afectan a personas.</td><td>Antes de operar</td></tr>
+    <tr><td><b>Prueba de sesgos</b></td><td>Resultados por grupo y criterio de aceptación.</td><td>Antes de operar y semestral</td></tr>
+    <tr><td><b>Avisos de transparencia</b></td><td>Textos publicados en cada canal.</td><td>En cada cambio</td></tr>
+    <tr><td><b>Supervisión humana</b></td><td>Plan TPL-012 y registro de intervenciones.</td><td>Trimestral</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Indicadores de cumplimiento</h3>
+<table>
+  <thead><tr><th>Indicador</th><th>Fórmula</th><th>Línea base</th></tr></thead>
+  <tbody>
+    <tr><td><b>Evaluación de impacto</b></td><td>Sistemas con TPL-005 ÷ sistemas que afectan a personas</td><td>Primer inventario</td></tr>
+    <tr><td><b>Tasa de corrección humana</b></td><td>Resultados modificados por supervisores ÷ resultados revisados</td><td>Primer mes de operación</td></tr>
+    <tr><td><b>Reclamos por IA</b></td><td>Reclamos atribuidos a sistemas de IA por período</td><td>Primer trimestre</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Riesgos que mitiga</h3>
+<ul class="lista">
+  <li>Discriminación de personas o grupos por resultados sesgados.</li>
+  <li>Pérdida de confianza por uso oculto de IA.</li>
+  <li>Decisiones sin responsable cuando un sistema falla.</li>
+</ul>
+<!-- hoja -->
+{% include "beaif/_cierre.html" with aprueba="el comité de IA" rel="AI-005 AI-006 AI-008 AI-010 AI-019 TPL-005 TPL-012 REG-005 REG-013" refs="ISO/IEC 42001|NIST AI RMF|Reglamento de IA de la UE · Reglamento (UE) 2024/1689|RGPD · Reglamento (UE) 2016/679|Chile · Ley 21.719" revision="Se revisa una vez al año." %}
