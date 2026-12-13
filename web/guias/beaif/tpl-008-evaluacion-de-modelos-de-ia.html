@@ -1,0 +1,42 @@
+<!-- hoja -->
+{% include "beaif/_ficha.html" with origen="AI-014 Estándar de evaluación y selección tecnológica y el AI-019 Marco de evaluación y aseguramiento de calidad" %}
+<h3 class="subtitulo">1. Tarea a evaluar</h3>
+<div class="campos">
+  <p class="campo">Tarea concreta</p>
+  <p class="campo">Conjunto de evaluación y tamaño</p>
+  <p class="campo">Métricas y umbral de aceptación</p>
+</div>
+<!-- hoja -->
+<h2>Comparación de modelos</h2>
+<p class="entrada">Ejecuta el mismo conjunto de evaluación, con las mismas instrucciones y condiciones, en todos los modelos.</p>
+<table class="control">
+  <thead><tr><th>Criterio</th><th>Modelo A</th><th>Modelo B</th><th>Modelo C</th></tr></thead>
+  <tbody>
+    <tr><td><b>Identificador y versión</b></td><td></td><td></td><td></td></tr>
+    <tr><td><b>Calidad en la tarea</b></td><td></td><td></td><td></td></tr>
+    <tr><td><b>Errores graves</b></td><td></td><td></td><td></td></tr>
+    <tr><td><b>Seguimiento de formato</b></td><td></td><td></td><td></td></tr>
+    <tr><td><b>Resistencia a inyección</b></td><td></td><td></td><td></td></tr>
+    <tr><td><b>Equidad entre grupos</b></td><td></td><td></td><td></td></tr>
+    <tr><td><b>Tiempo de respuesta</b></td><td></td><td></td><td></td></tr>
+    <tr><td><b>Costo por cada mil solicitudes</b></td><td></td><td></td><td></td></tr>
+    <tr><td><b>Licencia y condiciones de uso</b></td><td></td><td></td><td></td></tr>
+    <tr><td><b>Despliegue posible</b></td><td></td><td></td><td></td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Limitaciones observadas</h3>
+<div class="campos"><p class="campo">Casos en que falla</p><p class="campo">Riesgos detectados</p></div>
+<!-- hoja -->
+<h2>Conclusión</h2>
+<div class="campos">
+  <p class="campo">Modelo recomendado</p>
+  <p class="campo">Justificación</p>
+  <p class="campo">Alternativa probada para portabilidad</p>
+  <p class="campo">Condiciones de uso</p>
+</div>
+<ul class="lista revisar">
+  <li>Supera el umbral de aceptación.</li>
+  <li>Versión exacta fijada en la configuración (AI-015).</li>
+  <li>Alta en el REG-002 con sus condiciones.</li>
+</ul>
+{% include "beaif/_firmas.html" %}

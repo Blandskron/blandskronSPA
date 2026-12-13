@@ -1,0 +1,130 @@
+<!-- hoja -->
+<h2>Resumen ejecutivo</h2>
+<p class="entrada">Un incidente de IA es cualquier evento en que un sistema de inteligencia artificial causa o puede causar daño: una respuesta errónea que llega a clientes, una filtración de datos, un sesgo detectado o un agente que actúa fuera de sus límites. Este plan define cómo detectarlo, contenerlo, recuperarse y aprender.</p>
+<div class="tarjetas">
+  <div class="tarjeta"><h3>Propósito</h3><p>Reducir el daño y el tiempo de respuesta ante incidentes, con roles y pasos conocidos de antemano.</p></div>
+  <div class="tarjeta"><h3>Alcance</h3><p>Todos los sistemas de IA registrados en el REG-001 y los agentes del REG-008, propios o de proveedores.</p></div>
+</div>
+<h3 class="subtitulo">Objetivos de este plan</h3>
+<ul class="lista">
+  <li>Detectar y notificar incidentes a tiempo.</li>
+  <li>Clasificarlos según su gravedad.</li>
+  <li>Contener, recuperar e investigar con un método común.</li>
+  <li>Comunicar a quien corresponda y aplicar medidas correctivas.</li>
+</ul>
+<p class="nota"><b>Este plan se integra al proceso general de incidentes.</b> Agrega lo propio de la IA; no crea un canal paralelo. Si el incidente involucra datos personales, aplica además el procedimiento de brechas del AI-010.</p>
+<!-- hoja -->
+<h2>Definiciones y roles</h2>
+<table>
+  <thead><tr><th>Tipo de incidente</th><th>Ejemplos</th></tr></thead>
+  <tbody>
+    <tr><td><b>Seguridad</b></td><td>Inyección de instrucciones exitosa, exfiltración, acceso indebido, credencial expuesta.</td></tr>
+    <tr><td><b>Privacidad</b></td><td>Datos personales revelados en respuestas o enviados a un destino no autorizado.</td></tr>
+    <tr><td><b>Calidad</b></td><td>Respuestas incorrectas o inventadas que llegaron a usuarios o decisiones.</td></tr>
+    <tr><td><b>Ético</b></td><td>Resultados discriminatorios, contenido ofensivo o falta de transparencia.</td></tr>
+    <tr><td><b>Agentes</b></td><td>Acciones no autorizadas, bucles, gasto excesivo o cambios no previstos en sistemas.</td></tr>
+    <tr><td><b>Disponibilidad</b></td><td>Caída o degradación de un sistema crítico o de su proveedor.</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Equipo de respuesta</h3>
+<table>
+  <thead><tr><th>Rol</th><th>Responsabilidad</th></tr></thead>
+  <tbody>
+    <tr><td><b>Coordinador del incidente</b></td><td>Dirige la respuesta, decide y registra.</td></tr>
+    <tr><td><b>Dueño del sistema</b></td><td>Aporta conocimiento del sistema y ejecuta la contención.</td></tr>
+    <tr><td><b>Seguridad</b></td><td>Investiga, preserva evidencia y coordina con proveedores.</td></tr>
+    <tr><td><b>Legal y privacidad</b></td><td>Evalúa obligaciones de notificación a autoridades y personas.</td></tr>
+    <tr><td><b>Comunicaciones</b></td><td>Prepara mensajes internos y externos.</td></tr>
+  </tbody>
+</table>
+<div class="campos"><p class="campo">Canal para reportar incidentes</p><p class="campo">Coordinador de turno</p></div>
+<!-- hoja -->
+<h2>Detección, notificación y clasificación</h2>
+<h3 class="subtitulo">Fuentes de detección</h3>
+<ul class="lista">
+  <li>Monitoreo y alertas del sistema (AI-020).</li>
+  <li>Reportes de personas usuarias, clientes o supervisores humanos.</li>
+  <li>Avisos de proveedores y fuentes de seguridad externas.</li>
+  <li>Hallazgos de pruebas, auditorías o evaluaciones.</li>
+</ul>
+<h3 class="subtitulo">Notificación</h3>
+<p>Cualquier persona que detecte un posible incidente lo reporta de inmediato por el canal definido, aunque no esté segura. Un reporte innecesario cuesta poco; un incidente oculto cuesta mucho.</p>
+<h3 class="subtitulo">Clasificación por gravedad</h3>
+<table>
+  <thead><tr><th>Gravedad</th><th>Criterio</th><th>Respuesta</th></tr></thead>
+  <tbody>
+    <tr><td><b>Crítica</b></td><td>Daño a personas, datos sensibles expuestos, impacto legal o masivo, agente fuera de control.</td><td>Inmediata. Aviso al patrocinador y al comité.</td></tr>
+    <tr><td><b>Alta</b></td><td>Afecta a clientes o a un proceso clave, o datos confidenciales comprometidos.</td><td>En horas.</td></tr>
+    <tr><td><b>Media</b></td><td>Afecta a usuarios internos, con daño acotado y reversible.</td><td>En el día.</td></tr>
+    <tr><td><b>Baja</b></td><td>Sin daño real; falla detectada a tiempo.</td><td>Planificada.</td></tr>
+  </tbody>
+</table>
+<div class="campos"><p class="campo">Tiempos máximos de respuesta por gravedad</p></div>
+<!-- hoja -->
+<h2>Contención, interrupción de agentes y recuperación</h2>
+<h3 class="subtitulo">Contención</h3>
+<ul class="lista">
+  <li>Desactivar la función afectada, restringir usuarios o volver a una versión anterior.</li>
+  <li>Revocar credenciales expuestas y bloquear destinos de exfiltración.</li>
+  <li>Retirar de la base de conocimiento los documentos comprometidos.</li>
+  <li>Preservar registros y evidencia antes de cambiar el sistema.</li>
+</ul>
+<h3 class="subtitulo">Interrupción de agentes</h3>
+<table>
+  <thead><tr><th>Paso</th><th>Acción</th></tr></thead>
+  <tbody>
+    <tr><td><b>1. Detener</b></td><td>Usar el mecanismo de interrupción del agente (AI-016) y confirmar que no quedan ejecuciones en curso.</td></tr>
+    <tr><td><b>2. Aislar</b></td><td>Revocar los permisos y credenciales del agente.</td></tr>
+    <tr><td><b>3. Inventariar</b></td><td>Listar todas las acciones ejecutadas desde el último estado conocido como correcto.</td></tr>
+    <tr><td><b>4. Revertir</b></td><td>Deshacer las acciones que sea posible y registrar las que no.</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Recuperación</h3>
+<p>El sistema vuelve a operar solo cuando la causa está controlada, las pruebas de la corrección pasaron y el dueño y seguridad lo autorizan. En incidentes críticos, autoriza el comité de IA. Se refuerza el monitoreo durante el período siguiente.</p>
+<!-- hoja -->
+<h2>Investigación, comunicación y medidas correctivas</h2>
+<h3 class="subtitulo">Investigación</h3>
+<ul class="lista">
+  <li>Reconstruir la línea de tiempo con registros, versiones de modelo, instrucciones y datos involucrados.</li>
+  <li>Identificar la causa raíz, no solo el síntoma.</li>
+  <li>Determinar el alcance: personas, datos y sistemas afectados.</li>
+</ul>
+<h3 class="subtitulo">Comunicación</h3>
+<table>
+  <thead><tr><th>A quién</th><th>Cuándo</th></tr></thead>
+  <tbody>
+    <tr><td><b>Dirección y comité</b></td><td>De inmediato en incidentes críticos y altos.</td></tr>
+    <tr><td><b>Personas afectadas</b></td><td>Cuando corresponda por ley o cuando puedan protegerse.</td></tr>
+    <tr><td><b>Autoridades</b></td><td>En los plazos que fije la normativa aplicable, según legal.</td></tr>
+    <tr><td><b>Proveedores</b></td><td>Si el incidente involucra su servicio.</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Medidas correctivas y aprendizaje</h3>
+<p>Todo incidente alto o crítico cierra con un informe (TPL-014) que incluye causa raíz, acciones correctivas con responsable y plazo, y lecciones aprendidas (TPL-018). El incidente y sus acciones se registran en el REG-006 y, si revela un riesgo nuevo, en el REG-005.</p>
+<!-- hoja -->
+<h2>Controles, indicadores y riesgos</h2>
+<table>
+  <thead><tr><th>Control</th><th>Evidencia</th><th>Frecuencia</th></tr></thead>
+  <tbody>
+    <tr><td><b>Simulacro</b></td><td>Ejercicio con un escenario de IA y su informe.</td><td>Anual</td></tr>
+    <tr><td><b>Interrupción probada</b></td><td>Prueba del mecanismo de detención de cada agente.</td><td>Semestral</td></tr>
+    <tr><td><b>Registro de incidentes</b></td><td>REG-006 completo y con acciones cerradas.</td><td>Trimestral</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Indicadores de cumplimiento</h3>
+<table>
+  <thead><tr><th>Indicador</th><th>Fórmula</th><th>Línea base</th></tr></thead>
+  <tbody>
+    <tr><td><b>Tiempo de contención</b></td><td>Horas entre detección y contención, promedio por gravedad</td><td>Primeros incidentes</td></tr>
+    <tr><td><b>Acciones en plazo</b></td><td>Acciones correctivas cerradas en plazo ÷ acciones vencidas</td><td>Primer trimestre</td></tr>
+    <tr><td><b>Reincidencia</b></td><td>Incidentes con la misma causa raíz en el año</td><td>Primer año</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Riesgos que mitiga</h3>
+<ul class="lista">
+  <li>Daño amplificado por una respuesta tardía o desordenada.</li>
+  <li>Incumplimiento de plazos de notificación.</li>
+  <li>Repetición de incidentes por falta de aprendizaje.</li>
+</ul>
+<!-- hoja -->
+{% include "beaif/_cierre.html" with aprueba="el comité de IA con seguridad de la información" rel="AI-009 AI-010 AI-016 AI-020 AI-030 TPL-014 TPL-018 REG-005 REG-006 REG-008" refs="NIST Cybersecurity Framework|ISO/IEC 27001|OWASP GenAI Security Project|NIST AI RMF" revision="Se revisa una vez al año y después de cada incidente crítico." %}

@@ -1,0 +1,46 @@
+<!-- hoja -->
+{% include "beaif/_ficha.html" with origen="AI-014 Estándar de evaluación y selección tecnológica" %}
+<h3 class="subtitulo">1. Proveedor y servicio</h3>
+<div class="campos">
+  <p class="campo">Proveedor</p>
+  <p class="campo">Servicio o producto evaluado</p>
+  <p class="campo">Caso de uso y clase de riesgo (AI-006)</p>
+</div>
+<!-- hoja -->
+<h2>Evaluación del proveedor</h2>
+<p class="entrada">Puntúa de 1 a 5 y anota la evidencia revisada: documentos, certificaciones, pruebas o cláusulas.</p>
+<table class="control">
+  <thead><tr><th>Criterio</th><th>Preguntas</th><th>Puntaje</th><th>Evidencia</th></tr></thead>
+  <tbody>
+    <tr><td><b>Seguridad</b></td><td>¿Certificaciones vigentes? ¿Cifrado, control de acceso y gestión de incidentes?</td><td></td><td></td></tr>
+    <tr><td><b>Privacidad</b></td><td>¿Usa los datos para entrenar? ¿Dónde los procesa? ¿Subencargados?</td><td></td><td></td></tr>
+    <tr><td><b>Contrato</b></td><td>¿Nivel de servicio, responsabilidades, propiedad de resultados y salida?</td><td></td><td></td></tr>
+    <tr><td><b>Calidad del servicio</b></td><td>¿Disponibilidad comprometida, soporte y tiempos de respuesta?</td><td></td><td></td></tr>
+    <tr><td><b>Costos</b></td><td>¿Precio claro, previsible y con alertas de consumo?</td><td></td><td></td></tr>
+    <tr><td><b>Dependencia</b></td><td>¿Exportación de datos, interfaces estándar y aviso de cambios?</td><td></td><td></td></tr>
+    <tr><td><b>Solidez</b></td><td>¿Trayectoria, respaldo financiero y presencia en la región?</td><td></td><td></td></tr>
+    <tr><td><b>IA responsable</b></td><td>¿Documenta limitaciones, evaluaciones y controles de su modelo?</td><td></td><td></td></tr>
+  </tbody>
+</table>
+<!-- hoja -->
+<h2>Requisitos mínimos</h2>
+<p class="entrada">Un requisito mínimo no cumplido impide aprobar al proveedor, salvo excepción registrada en el REG-013.</p>
+<ul class="lista revisar">
+  <li>No usa los datos de la organización para entrenar sin autorización expresa.</li>
+  <li>Notifica incidentes de seguridad en un plazo definido.</li>
+  <li>Permite la devolución y eliminación verificable de los datos al terminar.</li>
+  <li>Avisa con anticipación cambios relevantes del servicio, modelo o subencargados.</li>
+</ul>
+<div class="campos">
+  <p class="campo">Puntaje total</p>
+  <p class="campo">Requisitos mínimos no cumplidos</p>
+</div>
+<!-- hoja -->
+<h2>Conclusión</h2>
+<ul class="lista revisar">
+  <li>Aprobado: alta en el REG-004.</li>
+  <li>Aprobado con condiciones.</li>
+  <li>No aprobado.</li>
+</ul>
+<div class="campos"><p class="campo">Condiciones</p><p class="campo">Próxima reevaluación</p></div>
+{% include "beaif/_firmas.html" %}

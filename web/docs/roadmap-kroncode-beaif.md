@@ -24,9 +24,6 @@ Reglas del tablero:
 
 | Ciclo | Tarjeta | Título | Depende de |
 | --- | --- | --- | --- |
-| 4 | BE-P3 | Pilar 03 · AI-009 a AI-012 | BE-T1 |
-| 4 | BE-P4 | Pilar 04 · AI-013 a AI-016 | BE-T1 |
-| 4 | BE-T2 | Plantillas y registros del ciclo 2 | BE-P3, BE-P4 |
 | 5 | BE-P5 | Pilar 05 · AI-017 a AI-020 | BE-T2 |
 | 5 | BE-P6 | Pilar 06 · AI-021 a AI-024 | BE-T2 |
 | 5 | BE-T3 | Plantillas y registros del ciclo 3 | BE-P5, BE-P6 |
@@ -69,6 +66,9 @@ Reglas del tablero:
 | BE-P1 | ciclo 3 | ver historial | 2026-12-13 |
 | BE-P2 | ciclo 3 | ver historial | 2026-12-13 |
 | BE-T1 | ciclo 3 | ver historial | 2026-12-13 |
+| BE-P3 | ciclo 4 | ver historial | 2026-12-13 |
+| BE-P4 | ciclo 4 | ver historial | 2026-12-13 |
+| BE-T2 | ciclo 4 | ver historial | 2026-12-13 |
 
 ---
 
@@ -364,6 +364,7 @@ Implementado así (ciclo 3):
 - Las hojas de cierre son comunes: `{% include "beaif/_cierre.html" with aprueba=... rel="AI-00x TPL-0xx REG-0xx" refs="<nombres exactos de REFERENCIAS separados por |>" revision=... %}`. Opcional: `sin_excepcion`. Produce «Excepciones y documentos relacionados» y «Revisión y aprobación».
 - Estructura usada en AI-001 a AI-008: resumen ejecutivo (propósito, alcance, objetivos); definiciones, principios y roles; dos a cuatro hojas de desarrollo que cubren todos los temas; controles, indicadores (fórmula y línea base) y riesgos; cierre común.
 - `python guias/generar.py beaif AI-009 TPL-006` regenera solo esos códigos.
+- Antes de citar un documento por código, comprueba su título en `content.py`: AI-014 es selección tecnológica, AI-015 desarrollo, AI-016 agentes, AI-020 operación y monitoreo, AI-029 auditoría. `test_codigos_citados_existen` solo verifica que el código exista.
 
 ### Contrato de plantillas y registros
 

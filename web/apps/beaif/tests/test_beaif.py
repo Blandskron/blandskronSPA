@@ -123,3 +123,22 @@ class FuentesTests(TestCase):
                 columnas = [celda.value for celda in libro["Registro"][1]]
                 self.assertEqual(columnas, [n for n, _, _ in REGISTROS[registro.codigo]["columnas"]])
                 self.assertEqual(libro["Registro"].max_row, 1, "Sin datos de ejemplo")
+
+    def test_codigos_citados_existen(self) -> None:
+        existentes = {i.codigo for i in c.todos_los_descargables()}
+        for fuente in (settings.BASE_DIR / "guias" / "beaif").glob("*.html"):
+            citados = set(re.findall(r"\b(?:AI|TPL|REG)-\d{3}\b", fuente.read_text(encoding="utf-8")))
+            with self.subTest(fuente=fuente.name):
+                self.assertFalse(citados - existentes)
+
+    def test_listas_de_registros_validas_para_excel(self) -> None:
+        import sys
+
+        sys.path.insert(0, str(settings.BASE_DIR / "guias"))
+        from registros_beaif import REGISTROS
+
+        for codigo, definicion in REGISTROS.items():
+            for nombre, _, opciones in definicion["columnas"]:
+                with self.subTest(registro=codigo, columna=nombre):
+                    self.assertFalse(any("," in o for o in opciones))
+                    self.assertLessEqual(len(",".join(opciones)) + 2, 255)

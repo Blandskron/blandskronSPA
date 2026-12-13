@@ -1,0 +1,139 @@
+<!-- hoja -->
+<h2>Resumen ejecutivo</h2>
+<p class="entrada">Los sistemas de inteligencia artificial heredan todos los riesgos de seguridad del software y suman otros nuevos: instrucciones maliciosas escondidas en los datos, fugas a través de las respuestas y agentes que actúan con permisos excesivos. Esta política fija los controles mínimos para todos ellos.</p>
+<div class="tarjetas">
+  <div class="tarjeta"><h3>Propósito</h3><p>Proteger la confidencialidad, integridad y disponibilidad de la información y los sistemas que usan o son usados por IA.</p></div>
+  <div class="tarjeta"><h3>Alcance</h3><p>Herramientas contratadas, modelos, aplicaciones propias, integraciones, bases de conocimiento y agentes, en cualquier infraestructura.</p></div>
+</div>
+<h3 class="subtitulo">Objetivos de esta política</h3>
+<ul class="lista">
+  <li>Controlar quién accede a cada sistema de IA y qué puede hacer con él.</li>
+  <li>Proteger credenciales, datos y comunicaciones.</li>
+  <li>Prevenir la inyección de instrucciones, la exfiltración y el abuso de agentes.</li>
+  <li>Aislar los sistemas de IA para limitar el daño de un fallo o un ataque.</li>
+</ul>
+<p class="nota"><b>Esta política complementa, no reemplaza,</b> la política general de seguridad de la información. Donde ambas regulan lo mismo, se aplica la exigencia mayor.</p>
+<!-- hoja -->
+<h2>Definiciones, principios y roles</h2>
+<table>
+  <thead><tr><th>Término</th><th>Definición</th></tr></thead>
+  <tbody>
+    <tr><td><b>Inyección de instrucciones</b></td><td>Texto que intenta cambiar el comportamiento de un modelo, ya sea escrito por el usuario o escondido en documentos, páginas o correos que el sistema procesa.</td></tr>
+    <tr><td><b>Exfiltración</b></td><td>Salida no autorizada de información a través de respuestas, enlaces, llamadas a herramientas o registros.</td></tr>
+    <tr><td><b>Herramienta de un agente</b></td><td>Función que un agente puede invocar para leer o modificar otros sistemas.</td></tr>
+    <tr><td><b>Credencial</b></td><td>Clave, token, certificado o secreto que da acceso a un sistema.</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Principios</h3>
+<ul class="lista">
+  <li><b>Mínimo privilegio.</b> Personas, aplicaciones y agentes tienen solo los permisos que necesitan.</li>
+  <li><b>Todo contenido externo es no confiable.</b> El modelo nunca trata datos procesados como órdenes.</li>
+  <li><b>Defensa en profundidad.</b> Ningún control único basta: se combinan varias capas.</li>
+  <li><b>Acciones relevantes con confirmación.</b> Lo irreversible requiere aprobación humana.</li>
+</ul>
+<h3 class="subtitulo">Roles y responsabilidades</h3>
+<table>
+  <thead><tr><th>Rol</th><th>Responsabilidad</th></tr></thead>
+  <tbody>
+    <tr><td><b>Seguridad de la información</b></td><td>Mantiene esta política, evalúa sistemas y monitorea.</td></tr>
+    <tr><td><b>Dueños de sistema</b></td><td>Aplican los controles y corrigen vulnerabilidades.</td></tr>
+    <tr><td><b>Equipos de desarrollo</b></td><td>Construyen con los controles desde el diseño (AI-015).</td></tr>
+    <tr><td><b>Personas usuarias</b></td><td>Protegen sus credenciales y reportan comportamientos anómalos.</td></tr>
+  </tbody>
+</table>
+<!-- hoja -->
+<h2>Acceso, identidad y credenciales</h2>
+<h3 class="subtitulo">Control de acceso</h3>
+<ul class="lista">
+  <li>El acceso a cada herramienta o sistema de IA se otorga por rol y se revisa cada seis meses.</li>
+  <li>Las bases de conocimiento respetan los permisos del documento original: nadie obtiene por la IA lo que no podría leer directamente.</li>
+  <li>Los accesos se retiran el mismo día en que la persona cambia de función o deja la organización.</li>
+</ul>
+<h3 class="subtitulo">Autenticación y autorización</h3>
+<ul class="lista">
+  <li>Inicio de sesión corporativo único y segundo factor para toda herramienta que lo permita.</li>
+  <li>Las aplicaciones y agentes usan identidades propias, nunca la cuenta de una persona.</li>
+  <li>Cada llamada a una herramienta se autoriza con los permisos del usuario que originó la solicitud, no con los del sistema.</li>
+</ul>
+<h3 class="subtitulo">Gestión de credenciales</h3>
+<table>
+  <thead><tr><th>Regla</th><th>Detalle</th></tr></thead>
+  <tbody>
+    <tr><td><b>Almacenamiento</b></td><td>En un gestor de secretos. Nunca en código, instrucciones del modelo, documentos ni repositorios.</td></tr>
+    <tr><td><b>Alcance</b></td><td>Una credencial por sistema y entorno, con los permisos mínimos.</td></tr>
+    <tr><td><b>Rotación</b></td><td>Periódica y de inmediato ante sospecha de exposición.</td></tr>
+    <tr><td><b>Exposición al modelo</b></td><td>El modelo nunca ve una credencial: la integración la agrega fuera de su contexto.</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Cifrado</h3>
+<p>Los datos se cifran en tránsito y en reposo, incluidos los índices de búsqueda, los registros de conversaciones y las copias de respaldo. El proveedor debe documentar cómo cifra y quién controla las claves (TPL-007).</p>
+<!-- hoja -->
+<h2>Inyección de instrucciones y exfiltración</h2>
+<p class="entrada">Ningún filtro detecta todas las inyecciones. Por eso el diseño asume que alguna llegará al modelo y limita lo que puede lograr.</p>
+<table>
+  <thead><tr><th>Control</th><th>Cómo se aplica</th></tr></thead>
+  <tbody>
+    <tr><td><b>Separar instrucciones y datos</b></td><td>Las instrucciones del sistema van en un canal distinto y el contenido externo se marca como datos.</td></tr>
+    <tr><td><b>Limitar las capacidades</b></td><td>Un sistema que lee contenido externo no tiene herramientas que envíen información fuera ni modifiquen sistemas sin confirmación.</td></tr>
+    <tr><td><b>Validar salidas</b></td><td>Las respuestas se revisan antes de ejecutar código, consultas o llamadas a herramientas.</td></tr>
+    <tr><td><b>Bloquear canales de salida</b></td><td>Se restringen enlaces, imágenes remotas y dominios a los que el sistema puede llamar.</td></tr>
+    <tr><td><b>Filtrar información sensible</b></td><td>Detección de datos personales, credenciales e información clasificada en entradas y salidas.</td></tr>
+    <tr><td><b>Probar</b></td><td>Pruebas de ataque antes de producción y tras cada cambio relevante (TPL-013).</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Señales de alerta para usuarios</h3>
+<ul class="lista revisar">
+  <li>El sistema pide credenciales, datos o permisos que la tarea no necesita.</li>
+  <li>Propone visitar enlaces o enviar información a destinos desconocidos.</li>
+  <li>Cambia de comportamiento después de procesar un documento o un correo.</li>
+</ul>
+<p>Ante cualquiera de ellas, detén el uso y reporta según el plan de incidentes (AI-012).</p>
+<!-- hoja -->
+<h2>Aislamiento y seguridad de agentes</h2>
+<h3 class="subtitulo">Aislamiento</h3>
+<ul class="lista">
+  <li>Los entornos de desarrollo, prueba y producción están separados y no comparten credenciales ni datos reales sin autorización.</li>
+  <li>El código generado por IA se ejecuta en entornos aislados, sin acceso a la red interna salvo lo indispensable.</li>
+  <li>Cada sistema de IA solo alcanza en la red los servicios que necesita.</li>
+</ul>
+<h3 class="subtitulo">Seguridad de agentes</h3>
+<table>
+  <thead><tr><th>Requisito</th><th>Detalle</th></tr></thead>
+  <tbody>
+    <tr><td><b>Registro</b></td><td>Todo agente está en el REG-008 con dueño, herramientas y permisos.</td></tr>
+    <tr><td><b>Herramientas acotadas</b></td><td>Lista explícita de herramientas permitidas, con parámetros validados.</td></tr>
+    <tr><td><b>Confirmación humana</b></td><td>Pagos, envíos externos, borrados y cambios de permisos requieren aprobación.</td></tr>
+    <tr><td><b>Límites</b></td><td>Topes de acciones, de tiempo y de gasto por ejecución.</td></tr>
+    <tr><td><b>Trazabilidad</b></td><td>Registro de cada acción con su origen, parámetros y resultado.</td></tr>
+    <tr><td><b>Interrupción</b></td><td>Mecanismo probado para detener un agente de inmediato.</td></tr>
+  </tbody>
+</table>
+<p class="nota"><b>El detalle técnico de agentes y automatizaciones</b> está en el estándar AI-016. Esta política fija lo mínimo que ninguno puede omitir.</p>
+<!-- hoja -->
+<h2>Controles, indicadores y riesgos</h2>
+<table>
+  <thead><tr><th>Control</th><th>Evidencia</th><th>Frecuencia</th></tr></thead>
+  <tbody>
+    <tr><td><b>Revisión de accesos</b></td><td>Lista de accesos aprobada por cada dueño.</td><td>Semestral</td></tr>
+    <tr><td><b>Pruebas de ataque</b></td><td>Informe de pruebas de inyección y exfiltración.</td><td>Antes de producción y anual</td></tr>
+    <tr><td><b>Secretos protegidos</b></td><td>Escaneo de repositorios y configuraciones.</td><td>Continuo</td></tr>
+    <tr><td><b>Registro de agentes</b></td><td>REG-008 conciliado con los agentes en operación.</td><td>Trimestral</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Indicadores de cumplimiento</h3>
+<table>
+  <thead><tr><th>Indicador</th><th>Fórmula</th><th>Línea base</th></tr></thead>
+  <tbody>
+    <tr><td><b>Segundo factor</b></td><td>Cuentas con segundo factor ÷ cuentas de herramientas de IA</td><td>Primer inventario</td></tr>
+    <tr><td><b>Sistemas probados</b></td><td>Sistemas con prueba de ataque vigente ÷ sistemas de clase media y alta</td><td>Primer inventario</td></tr>
+    <tr><td><b>Vulnerabilidades en plazo</b></td><td>Vulnerabilidades corregidas en plazo ÷ vulnerabilidades vencidas</td><td>Primer trimestre</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Riesgos que mitiga</h3>
+<ul class="lista">
+  <li>Acceso indebido a información a través de asistentes y bases de conocimiento.</li>
+  <li>Manipulación de modelos y agentes mediante contenido malicioso.</li>
+  <li>Fuga de credenciales o datos confidenciales.</li>
+</ul>
+<!-- hoja -->
+{% include "beaif/_cierre.html" with aprueba="el comité de IA con seguridad de la información" rel="AI-005 AI-006 AI-010 AI-011 AI-012 AI-015 AI-016 TPL-007 TPL-013 REG-003 REG-006 REG-008" refs="OWASP GenAI Security Project|ISO/IEC 27001|NIST Cybersecurity Framework|NIST AI RMF" revision="Se revisa una vez al año y ante nuevas técnicas de ataque relevantes." %}

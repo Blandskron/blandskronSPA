@@ -1,0 +1,127 @@
+<!-- hoja -->
+<h2>Resumen ejecutivo</h2>
+<p class="entrada">Un agente no solo responde: decide pasos y actúa sobre otros sistemas. Esa capacidad multiplica el valor y también el daño posible. Este estándar define cuánta autonomía puede tener cada agente, qué puede tocar, cuándo debe pedir aprobación y cómo se detiene.</p>
+<div class="tarjetas">
+  <div class="tarjeta"><h3>Propósito</h3><p>Permitir automatizaciones y agentes útiles con límites claros, trazabilidad completa y control humano proporcional al riesgo.</p></div>
+  <div class="tarjeta"><h3>Alcance</h3><p>Automatizaciones con IA, agentes individuales y sistemas multiagente, propios o de terceros, que acceden a datos o ejecutan acciones.</p></div>
+</div>
+<h3 class="subtitulo">Objetivos de este estándar</h3>
+<ul class="lista">
+  <li>Clasificar los agentes por nivel de autonomía.</li>
+  <li>Acotar permisos de herramientas y límites de ejecución.</li>
+  <li>Definir la aprobación humana, la memoria y la planificación permitidas.</li>
+  <li>Asegurar trazabilidad, coordinación entre agentes y mecanismos de detención.</li>
+</ul>
+<p class="nota"><b>Todo agente se registra en el REG-008</b> con su dueño, nivel de autonomía, herramientas, permisos y límites. Sin registro, no opera.</p>
+<!-- hoja -->
+<h2>Definiciones y niveles de autonomía</h2>
+<table>
+  <thead><tr><th>Término</th><th>Definición</th></tr></thead>
+  <tbody>
+    <tr><td><b>Agente</b></td><td>Sistema que, a partir de un objetivo, decide pasos y usa herramientas para cumplirlo.</td></tr>
+    <tr><td><b>Herramienta</b></td><td>Función que el agente puede invocar: consultar, crear, modificar, enviar o ejecutar.</td></tr>
+    <tr><td><b>Memoria</b></td><td>Información que el agente conserva entre pasos o entre sesiones.</td></tr>
+    <tr><td><b>Orquestador</b></td><td>Agente o componente que reparte tareas entre otros agentes y responde por el resultado.</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Niveles de autonomía</h3>
+<table>
+  <thead><tr><th>Nivel</th><th>Descripción</th><th>Autoriza</th></tr></thead>
+  <tbody>
+    <tr><td><b>1 · Asistente</b></td><td>Solo consulta y propone. Una persona ejecuta.</td><td>Jefatura del área</td></tr>
+    <tr><td><b>2 · Supervisado</b></td><td>Prepara acciones y ejecuta tras aprobación humana caso a caso.</td><td>Líder de IA con riesgos</td></tr>
+    <tr><td><b>3 · Acotado</b></td><td>Ejecuta solo acciones reversibles y de bajo impacto dentro de límites; el resto requiere aprobación.</td><td>Comité de IA</td></tr>
+    <tr><td><b>4 · Autónomo</b></td><td>Ejecuta de extremo a extremo con supervisión posterior.</td><td>Comité de IA, solo para procesos de bajo riesgo probados en nivel 3</td></tr>
+  </tbody>
+</table>
+<p>Un agente empieza en el nivel más bajo que permita evaluar su valor y sube solo con evidencia de desempeño.</p>
+<!-- hoja -->
+<h2>Permisos de herramientas y límites de ejecución</h2>
+<h3 class="subtitulo">Permisos de herramientas</h3>
+<ul class="lista">
+  <li>Lista explícita de herramientas permitidas; todo lo demás está prohibido.</li>
+  <li>Permisos de lectura y escritura separados; la escritura se otorga solo si es indispensable.</li>
+  <li>Parámetros validados: destinatarios, montos, rutas y dominios dentro de listas permitidas.</li>
+  <li>El agente actúa con los permisos del usuario que lo invoca o con una identidad propia de mínimo privilegio (AI-009).</li>
+  <li>Las herramientas expuestas mediante MCP u otros protocolos pasan por el mismo control de permisos.</li>
+</ul>
+<h3 class="subtitulo">Límites de ejecución</h3>
+<table class="control">
+  <thead><tr><th>Límite</th><th>Valor para este agente</th></tr></thead>
+  <tbody>
+    <tr><td>Pasos máximos por tarea</td><td></td></tr>
+    <tr><td>Tiempo máximo por tarea</td><td></td></tr>
+    <tr><td>Gasto máximo por tarea y por día</td><td></td></tr>
+    <tr><td>Acciones de escritura máximas por hora</td><td></td></tr>
+    <tr><td>Reintentos ante error</td><td></td></tr>
+  </tbody>
+</table>
+<p>Al alcanzar un límite, el agente se detiene, informa el estado y no continúa sin intervención humana.</p>
+<!-- hoja -->
+<h2>Aprobación humana, memoria y planificación</h2>
+<h3 class="subtitulo">Acciones que siempre requieren aprobación humana</h3>
+<ul class="lista revisar">
+  <li>Pagos, transferencias, compras y cualquier compromiso económico.</li>
+  <li>Envíos a destinatarios externos: correos, mensajes, publicaciones.</li>
+  <li>Eliminación de información o registros.</li>
+  <li>Cambios de permisos, configuraciones o credenciales.</li>
+  <li>Decisiones con efectos sobre personas (AI-007).</li>
+</ul>
+<p>La aprobación muestra a la persona qué se hará, con qué datos y con qué efecto, en lenguaje claro. Aprobar no debe ser un clic automático: se mide la tasa de rechazos (TPL-012).</p>
+<h3 class="subtitulo">Memoria</h3>
+<ul class="lista">
+  <li>Se guarda solo lo necesario para la tarea, con retención definida (AI-010).</li>
+  <li>La memoria de un usuario nunca se usa con otro.</li>
+  <li>El contenido guardado se trata como no confiable: puede contener instrucciones maliciosas.</li>
+</ul>
+<h3 class="subtitulo">Planificación</h3>
+<p>Para tareas de nivel 2 o superior, el agente presenta su plan antes de ejecutar. Si el plan cambia durante la ejecución de forma relevante, vuelve a pedir aprobación.</p>
+<!-- hoja -->
+<h2>Trazabilidad, coordinación y detención</h2>
+<h3 class="subtitulo">Trazabilidad</h3>
+<p>Cada ejecución registra: quién la solicitó, el objetivo, el plan, cada herramienta invocada con sus parámetros y resultado, las aprobaciones, el costo y el resultado final. Los registros se conservan según su clase (AI-006) y permiten reconstruir cualquier acción.</p>
+<h3 class="subtitulo">Coordinación de agentes</h3>
+<ul class="lista">
+  <li>Un orquestador responsable por cada sistema multiagente, con límites globales además de los individuales.</li>
+  <li>Los agentes no se otorgan permisos entre sí: cada uno tiene los suyos.</li>
+  <li>Los mensajes entre agentes se registran y se tratan como no confiables.</li>
+  <li>Se prueban fallos en cadena: qué pasa si un agente entrega un resultado erróneo a otro.</li>
+</ul>
+<h3 class="subtitulo">Mecanismos de detención</h3>
+<table>
+  <thead><tr><th>Mecanismo</th><th>Requisito</th></tr></thead>
+  <tbody>
+    <tr><td><b>Detención inmediata</b></td><td>Control accesible para el dueño y para seguridad, que detiene todas las ejecuciones.</td></tr>
+    <tr><td><b>Detención automática</b></td><td>Ante límites alcanzados, errores repetidos o comportamiento anómalo.</td></tr>
+    <tr><td><b>Revocación</b></td><td>Retiro inmediato de credenciales y permisos del agente.</td></tr>
+    <tr><td><b>Prueba</b></td><td>Cada mecanismo se prueba antes de operar y cada seis meses (AI-012).</td></tr>
+  </tbody>
+</table>
+<!-- hoja -->
+<h2>Controles, indicadores y riesgos</h2>
+<table>
+  <thead><tr><th>Control</th><th>Evidencia</th><th>Frecuencia</th></tr></thead>
+  <tbody>
+    <tr><td><b>Registro de agentes</b></td><td>REG-008 conciliado con los agentes en operación.</td><td>Trimestral</td></tr>
+    <tr><td><b>Revisión de permisos</b></td><td>Herramientas y permisos aprobados por el dueño.</td><td>Semestral</td></tr>
+    <tr><td><b>Prueba de detención</b></td><td>Informe de prueba por agente.</td><td>Semestral</td></tr>
+    <tr><td><b>Revisión de ejecuciones</b></td><td>Muestra de ejecuciones revisada por una persona.</td><td>Mensual</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Indicadores de cumplimiento</h3>
+<table>
+  <thead><tr><th>Indicador</th><th>Fórmula</th><th>Línea base</th></tr></thead>
+  <tbody>
+    <tr><td><b>Agentes registrados</b></td><td>Agentes en REG-008 ÷ agentes detectados</td><td>Primer inventario</td></tr>
+    <tr><td><b>Acciones fuera de límite</b></td><td>Ejecuciones detenidas por límite ÷ ejecuciones totales</td><td>Primer mes de operación</td></tr>
+    <tr><td><b>Tasa de rechazo humano</b></td><td>Acciones rechazadas ÷ acciones propuestas para aprobación</td><td>Primer mes de operación</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Riesgos que mitiga</h3>
+<ul class="lista">
+  <li>Acciones no autorizadas o irreversibles ejecutadas por un agente.</li>
+  <li>Bucles y gasto descontrolado.</li>
+  <li>Imposibilidad de explicar o revertir lo que hizo un agente.</li>
+</ul>
+<!-- hoja -->
+{% include "beaif/_cierre.html" with aprueba="el comité de IA con seguridad de la información" rel="AI-006 AI-007 AI-009 AI-010 AI-012 AI-013 AI-015 AI-020 TPL-012 TPL-013 REG-008 REG-009" refs="OWASP GenAI Security Project|NIST AI RMF|ISO/IEC 42001|Reglamento de IA de la UE · Reglamento (UE) 2024/1689" revision="Se revisa cada seis meses, por la rapidez con que evolucionan los agentes." %}
