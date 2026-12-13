@@ -24,13 +24,6 @@ Reglas del tablero:
 
 | Ciclo | Tarjeta | Título | Depende de |
 | --- | --- | --- | --- |
-| 0 | D-05 | Verificar fuentes de OpenAI, ISO y NIST | — |
-| 2 | BE-01 | App `beaif`, rutas y contenido estructurado | D-02, KC-01 |
-| 2 | BE-02 | Portada BEAIF | BE-01, D-05 |
-| 2 | BE-03 | Páginas de pilar, plantillas, registros y referencias | BE-01 |
-| 2 | BE-04 | Generador de documentos base con diseño de guías | D-03 |
-| 2 | BE-05 | Documento 00: guía del framework | BE-04, D-05 |
-| 2 | BE-06 | Descargas condicionadas a archivos existentes | BE-03, BE-04 |
 | 3 | BE-P1 | Pilar 01 · AI-001 a AI-004 | BE-06 |
 | 3 | BE-P2 | Pilar 02 · AI-005 a AI-008 | BE-06 |
 | 3 | BE-T1 | Plantillas y registros del ciclo 1 | BE-P1, BE-P2 |
@@ -56,19 +49,26 @@ Reglas del tablero:
 | Tarjeta | Commit | PR | Fecha |
 | --- | --- | --- | --- |
 | R-00 · Este roadmap | — | — | 2026-12-13 |
-| D-01 | sin commit | — | 2026-12-13 |
-| D-02 | sin commit | — | 2026-12-13 |
-| D-03 | sin commit | — | 2026-12-13 |
-| D-04 | sin commit | — | 2026-12-13 |
-| LNK-01 | sin commit | — | 2026-12-13 |
-| LNK-02 | sin commit | — | 2026-12-13 |
-| DIR-01 | sin commit | — | 2026-12-13 |
-| KC-01 | sin commit | — | 2026-12-13 |
-| KC-02 | sin commit | — | 2026-12-13 |
-| KC-03 | sin commit | — | 2026-12-13 |
-| KC-04 | sin commit | — | 2026-12-13 |
-| KC-05 | sin commit | — | 2026-12-13 |
-| KC-06 | sin commit | — | 2026-12-13 |
+| D-01 | e8e8cc1 | #6 | 2026-12-13 |
+| D-02 | e8e8cc1 | #6 | 2026-12-13 |
+| D-03 | e8e8cc1 | #6 | 2026-12-13 |
+| D-04 | e8e8cc1 | #6 | 2026-12-13 |
+| LNK-01 | e8e8cc1 | #6 | 2026-12-13 |
+| LNK-02 | e8e8cc1 | #6 | 2026-12-13 |
+| DIR-01 | e8e8cc1 | #6 | 2026-12-13 |
+| KC-01 | e8e8cc1 | #6 | 2026-12-13 |
+| KC-02 | e8e8cc1 | #6 | 2026-12-13 |
+| KC-03 | e8e8cc1 | #6 | 2026-12-13 |
+| KC-04 | e8e8cc1 | #6 | 2026-12-13 |
+| KC-05 | e8e8cc1 | #6 | 2026-12-13 |
+| KC-06 | e8e8cc1 | #6 | 2026-12-13 |
+| D-05 | ciclo 2 | ver historial | 2026-12-13 |
+| BE-01 | ciclo 2 | ver historial | 2026-12-13 |
+| BE-02 | ciclo 2 | ver historial | 2026-12-13 |
+| BE-03 | ciclo 2 | ver historial | 2026-12-13 |
+| BE-04 | ciclo 2 | ver historial | 2026-12-13 |
+| BE-05 | ciclo 2 | ver historial | 2026-12-13 |
+| BE-06 | ciclo 2 | ver historial | 2026-12-13 |
 
 ---
 
@@ -149,15 +149,17 @@ Un PDF reproduce el diseño de las guías, pero una organización no puede adapt
 
 Antes de BE-02 y BE-05, comprobar en fuentes oficiales y registrar URL y fecha de consulta:
 
-| Afirmación del texto fuente | Fuente a revisar | Estado |
+| Afirmación del texto fuente | Resultado (consulta 13-12-2026) | Fuente |
 | --- | --- | --- |
-| Curso AI Leadership de OpenAI Academy, objetivos y entregable «AI Strategy Brief Pack» | academy.openai.com | sin verificar |
-| Cinco principios Align, Activate, Amplify, Accelerate, Govern | publicación de liderazgo empresarial de OpenAI | sin verificar |
-| ISO/IEC 42001, 23894, 27001, 27701 | iso.org | sin verificar |
-| NIST AI RMF: funciones Govern, Map, Measure, Manage | nist.gov | sin verificar |
-| OWASP GenAI Security Project | genai.owasp.org | sin verificar |
-| EU AI Act y RGPD | eur-lex.europa.eu | sin verificar |
-| Ley 21.719 de protección de datos personales | bcn.cl | sin verificar |
+| Curso AI Leadership de OpenAI Academy | Confirmado: ruta Lead AI Adoption; evaluar valor, conectar iniciativas con prioridades, definir responsables y gobernanza, y elaborar estrategia y hoja de ruta iniciales. | [OpenAI](https://openai.com/index/expanding-openai-academy-with-new-learning-paths/) |
+| Entregable «AI Strategy Brief Pack» | **No confirmado.** Se elimina. TPL-003 se llama «Resumen ejecutivo de estrategia de IA». | — |
+| Cinco principios Align, Activate, Amplify, Accelerate, Govern | Confirmados como nombres de la guía «Staying ahead in the age of AI». Las descripciones de BEAIF son propias, no citas. | [OpenAI](https://openai.com/business/guides-and-resources/staying-ahead-in-the-age-of-ai) |
+| Programas AI Champion de OpenAI | Confirmado. | [OpenAI](https://openai.com/academy/champion-programs/) |
+| ISO/IEC 42001, 23894, 27001, 27701 | Confirmadas. 42001 (2023) es un sistema de gestión de IA certificable por terceros; ISO no certifica. | [ISO 42001](https://www.iso.org/standard/42001) |
+| NIST AI RMF: Govern, Map, Measure, Manage | Confirmado (NIST AI 100-1). NIST anuncia una revisión en curso. | [NIST](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/) |
+| OWASP GenAI Security Project | Confirmado, incluye Top 10 para aplicaciones agénticas. | [OWASP](https://genai.owasp.org/) |
+| EU AI Act y RGPD | Reglamentos (UE) 2024/1689 y 2016/679. | [EUR-Lex](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) |
+| Ley 21.719 | Publicada el 13-12-2024. La fecha de entrada en vigencia tiene versiones contradictorias: **no se publica una fecha**. | [BCN](https://www.bcn.cl/leychile/navegar?i=1209272) |
 
 Si una afirmación no se confirma, se elimina o se reformula. No se publican iconos ni favicons de terceros copiados del texto fuente.
 
@@ -320,6 +322,13 @@ Extender [generar.py](../guias/generar.py) sin alterar las tres guías actuales:
 
 Aceptación: `python guias/generar.py` termina con código 0 y sin desbordes. Fuente y PDF se versionan juntos.
 
+Implementado así (ciclo 2):
+
+- `python guias/generar.py [guias|beaif]` genera una colección o, sin argumentos, ambas. Las tres guías conservan páginas y texto idénticos.
+- Cada fuente `guias/beaif/<archivo_base>.html` es una plantilla Django que recibe las constantes de `apps/beaif/content.py`, `item` y `doc`. Escribe el contenido a partir de `content.py`, no copies títulos ni temas a mano.
+- La hoja «Cómo adaptar este documento» vive en `guias/beaif/_adaptar.html` y el generador la inserta como primera hoja en todos los documentos base, salvo en BEAIF-000.
+- El DOCX se exporta de las mismas hojas con `guias/exportar_docx.py` (python-docx, fijado en `requirements-dev.txt`).
+
 ### BE-05 · Documento 00, guía del framework
 
 PDF `BEAIF-000-guia-del-framework.pdf`: resumen de pilares, cómo usar el catálogo, ciclo, orden de construcción, estructura estándar, referencias y aviso de independencia. Es la descarga principal de la portada.
@@ -366,6 +375,8 @@ Cada tarjeta BE-Pn produce 4 documentos. Cada tarjeta BE-Tn produce las plantill
 | Total | | 32 | 20 | 15 |
 
 ### BE-99 · Cierre
+
+Adelantado en el ciclo 2: sitemap, `llms.txt`, enlace en el footer general y cobertura en `RUTAS_HTML_PUBLICAS` usan `apps.beaif.content.rutas()`. Queda pendiente para el cierre lo demás de la tarjeta.
 
 - `sitemap.xml`, `llms.txt` y JSON-LD con todas las rutas BEAIF.
 - Enlace a BEAIF en el footer general (columna Empresa) y tarjeta en `_insights.html` con la guía 00.

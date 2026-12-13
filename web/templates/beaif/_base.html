@@ -1,0 +1,22 @@
+{% extends "especial/base.html" %}
+{% load static %}
+{# Base de las páginas BEAIF: reutiliza products.css para hero y bloques, y beaif.css para lo propio. #}
+{% block especial_meta %}
+<link rel="stylesheet" href="{% static 'css/products.css' %}">
+<link rel="stylesheet" href="{% static 'css/beaif.css' %}">
+{% endblock %}
+{% block content %}
+{% block cabecera %}
+<article class="wrap product-copy beaif-ancho">
+  {% include "especial/_enlace.html" with href=especial.inicio texto="← BEAIF" clase="eyebrow especial-volver" %}
+  <h1>{% block titulo %}{{ titulo }}{% endblock %}</h1>
+  <p class="lead">{{ page_description }}</p>
+</article>
+{% include "components/_separador.html" %}
+{% endblock %}
+{% block cuerpo %}{% endblock %}
+<aside class="wrap beaif-aviso" aria-label="Aviso de independencia">
+  <p>{{ aviso }}</p>
+  <p>Documentos bajo licencia {% include "especial/_enlace.html" with href=licencia.1 texto=licencia.0 %}. Puedes adaptarlos y compartirlos citando a BLANDSKRON SpA.</p>
+</aside>
+{% endblock %}

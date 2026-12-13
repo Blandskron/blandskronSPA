@@ -29,7 +29,7 @@
     </div>
     <div class="especial-foot-bottom">
       <span>© {{ SITIO.anio }} {{ SITIO.razon_social }}. {% if english %}All rights reserved.{% else %}Todos los derechos reservados.{% endif %}</span>
-      <span>{% if english %}{{ especial.nombre }} is a product by {{ SITIO.razon_social }}.{% else %}{{ especial.nombre }} es un producto de {{ SITIO.razon_social }}.{% endif %}</span>
+      <span>{% if especial.pie %}{{ especial.pie }}{% elif english %}{{ especial.nombre }} is a product by {{ SITIO.razon_social }}.{% else %}{{ especial.nombre }} es un producto de {{ SITIO.razon_social }}.{% endif %}</span>
     </div>
   </div>
 </footer>

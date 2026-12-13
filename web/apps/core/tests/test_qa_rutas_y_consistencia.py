@@ -8,6 +8,7 @@ from pathlib import Path
 from django.conf import settings
 from django.test import TestCase
 
+from apps.beaif.content import rutas as beaif_rutas
 from apps.servicios.content import SERVICIOS
 
 BASE_DIR = Path(settings.BASE_DIR)
@@ -24,6 +25,7 @@ RUTAS_HTML_PUBLICAS: tuple[str, ...] = (
     "/privacidad/",
     "/terminos/",
     "/accesibilidad/",
+    *beaif_rutas(),
 )
 
 RUTAS_TECNICAS_PUBLICAS: tuple[str, ...] = (

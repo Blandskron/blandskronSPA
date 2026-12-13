@@ -1,0 +1,98 @@
+{% extends "beaif/_base.html" %}
+{% load static %}
+{% block cabecera %}
+<div class="product-stage">
+  <div class="wrap">
+    <p class="eyebrow">Liderazgo en IA · BEAIF</p>
+    <h1>BLANDSKRON <span>Enterprise AI</span> Framework</h1>
+    <p class="lead">{{ page_description }}</p>
+    <div class="product-actions">
+      {% for etiqueta, ruta, nombre in guia.descargas %}{% if forloop.first %}<a class="btn btn-primary" href="{% static ruta %}" download="{{ nombre }}">Descargar la guía del framework<svg aria-hidden="true"><use href="{% static 'icons/sprite.svg' %}#descargar"/></svg></a>{% endif %}{% endfor %}
+      {% include "components/_boton.html" with href="#pilares" texto="Ver los pilares" variante="ghost" icono="flecha-abajo" %}
+    </div>
+  </div>
+</div>
+{% include "components/_separador.html" %}
+{% endblock %}
+{% block cuerpo %}
+<section class="wrap beaif-seccion" aria-labelledby="beaif-agnostico">
+  <div class="beaif-dos">
+    <div>
+      <p class="eyebrow">Un marco agnóstico</p>
+      <h2 id="beaif-agnostico">Implementar IA es una decisión de organización, no solo de tecnología.</h2>
+    </div>
+    <div>
+      <p>Incorporar herramientas, desarrollar agentes o automatizar procesos no basta. Una estrategia de IA identifica oportunidades, gestiona riesgos, asigna responsabilidades, desarrolla capacidades en las personas y mide el valor que genera.</p>
+      <p>BEAIF reúne esas decisiones en documentos transversales que puedes reutilizar en cada iniciativa, sin partir de cero. Es independiente de:</p>
+      <ul class="beaif-chips">{% for item in independencia %}<li>{{ item }}</li>{% endfor %}</ul>
+    </div>
+  </div>
+</section>
+{% include "components/_separador.html" %}
+<section class="wrap beaif-seccion" id="pilares" aria-labelledby="beaif-pilares">
+  <p class="eyebrow">Ocho pilares</p>
+  <h2 id="beaif-pilares">{{ totales.documentos }} documentos corporativos en {{ totales.pilares }} pilares.</h2>
+  <ul class="beaif-pilares">
+    {% for pilar in pilares %}
+    <li>
+      <a class="beaif-pilar" href="{{ pilar.url }}">
+        <span class="eyebrow" aria-hidden="true">Pilar {{ pilar.numero }}</span>
+        <h3>{{ pilar.titulo }}</h3>
+        <p>{{ pilar.proposito }}</p>
+        <span class="beaif-mas">{{ pilar.documentos|length }} documentos<svg aria-hidden="true"><use href="{% static 'icons/sprite.svg' %}#flecha-der"/></svg></span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+<section class="beaif-cifras" aria-label="El framework en cifras">
+  <dl class="wrap">
+    <div><dt>Pilares</dt><dd>{{ totales.pilares }}</dd></div>
+    <div><dt>Documentos</dt><dd>{{ totales.documentos }}</dd></div>
+    <div><dt>Plantillas</dt><dd>{{ totales.plantillas }}</dd></div>
+    <div><dt>Registros</dt><dd>{{ totales.registros }}</dd></div>
+    <div><dt>Instrumentos</dt><dd>{{ totales.instrumentos }}</dd></div>
+  </dl>
+</section>
+<section class="wrap beaif-seccion" aria-labelledby="beaif-principios-openai">
+  <p class="eyebrow">Cinco principios de liderazgo</p>
+  <h2 id="beaif-principios-openai">Cubre los principios de la guía de liderazgo de OpenAI.</h2>
+  <p class="beaif-entrada">La guía {% include "especial/_enlace.html" with href="https://openai.com/business/guides-and-resources/staying-ahead-in-the-age-of-ai" texto="Staying ahead in the age of AI" %} propone cinco principios para liderar la adopción de IA. Así los aborda BEAIF:</p>
+  <ul class="beaif-tarjetas">
+    {% for p in principios_openai %}
+    <li><span class="eyebrow" lang="en">{{ p.nombre }}</span><h3>{{ p.traduccion }}</h3><p>{{ p.descripcion }}</p><p class="beaif-meta">{{ p.pilares }}</p></li>
+    {% endfor %}
+  </ul>
+</section>
+{% include "components/_separador.html" %}
+<section class="wrap beaif-seccion" aria-labelledby="beaif-ciclo">
+  <div class="beaif-dos">
+    <div>
+      <p class="eyebrow">Ciclo de implementación</p>
+      <h2 id="beaif-ciclo">Diez pasos que se repiten mientras la organización usa IA.</h2>
+      {% include "especial/_enlace.html" with href="/beaif/ciclo/" texto="Ver el ciclo y el orden de construcción" %}
+    </div>
+    <ol class="beaif-pasos">{% for paso in pasos %}<li><b>{{ paso.titulo }}</b> {{ paso.descripcion }}</li>{% endfor %}</ol>
+  </div>
+</section>
+{% include "components/_separador.html" %}
+<section class="wrap beaif-seccion" aria-labelledby="beaif-principios">
+  <div class="beaif-dos">
+    <div>
+      <p class="eyebrow">Principios de BEAIF</p>
+      <h2 id="beaif-principios">Diseñado para servir a cualquier organización.</h2>
+    </div>
+    <ul class="beaif-lista">{% for principio in principios %}<li>{{ principio }}</li>{% endfor %}</ul>
+  </div>
+  <p class="product-note">Los {{ totales.instrumentos }} instrumentos son un catálogo, no una obligación. Una empresa pequeña puede consolidar varios en un solo documento; una organización grande puede necesitarlos por separado.</p>
+</section>
+<section class="wrap" aria-labelledby="beaif-contacto">
+  <div class="beaif-banda">
+  <div>
+    <h2 id="beaif-contacto">Te ayudamos a adaptar BEAIF a tu organización.</h2>
+    <p>La primera reunión dura 30 minutos. Revisamos tu punto de partida y te proponemos por dónde empezar.</p>
+  </div>
+  {% include "components/_boton.html" with href="/contacto/?necesidad=consultoria" texto="Agenda una reunión" %}
+  </div>
+</section>
+{% endblock %}

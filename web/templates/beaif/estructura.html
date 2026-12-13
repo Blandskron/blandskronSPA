@@ -1,0 +1,8 @@
+{% extends "beaif/_base.html" %}
+{% block cuerpo %}
+<div class="wrap product-copy beaif-ancho">
+  <p>Todos los documentos comparten esta base para que se lean y se mantengan de la misma forma. Cada uno la adapta a su naturaleza: una política, una metodología y un estándar técnico cumplen funciones distintas y no necesitan la misma profundidad en cada sección.</p>
+  <ol class="beaif-estructura">{% for seccion in secciones %}<li>{{ seccion }}</li>{% endfor %}</ol>
+  <p class="product-note">Los campos que debe completar tu organización (nombre, responsables, fechas y aprobaciones) aparecen como líneas para completar, nunca como texto entre corchetes.</p>
+</div>
+{% endblock %}
