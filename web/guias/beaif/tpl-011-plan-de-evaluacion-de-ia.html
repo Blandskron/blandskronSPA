@@ -1,0 +1,43 @@
+<!-- hoja -->
+{% include "beaif/_ficha.html" with origen="AI-019 Marco de evaluación y aseguramiento de calidad" %}
+<p class="nota"><b>Aprueba este plan antes de construir.</b> Los umbrales no se cambian después de ver los resultados.</p>
+<!-- hoja -->
+<h2>Tarea y conjunto de evaluación</h2>
+<div class="campos">
+  <p class="campo">Solución y tarea evaluada</p>
+  <p class="campo">Uso esperado y usuarios</p>
+</div>
+<h3 class="subtitulo">1. Conjunto de evaluación</h3>
+<div class="campos">
+  <p class="campo">Origen de los casos</p>
+  <p class="campo">Número de casos y casos difíciles incluidos</p>
+  <p class="campo">Quién define la respuesta correcta</p>
+  <p class="campo">Tratamiento de datos personales (AI-010)</p>
+</div>
+<h3 class="subtitulo">2. Métodos</h3>
+<ul class="lista revisar">
+  <li>Comparación automática con la respuesta esperada.</li>
+  <li>Calificación por expertos con pauta común.</li>
+  <li>Modelo juez validado contra calificaciones humanas.</li>
+  <li>Pruebas adversarias de seguridad.</li>
+  <li>Pruebas con usuarios reales.</li>
+</ul>
+<!-- hoja -->
+<h2>Criterios de aceptación</h2>
+<table class="control">
+  <thead><tr><th>Dimensión</th><th>Aplica</th><th>Métrica</th><th>Umbral</th></tr></thead>
+  <tbody>
+    <tr><td>Evaluación funcional</td><td></td><td></td><td></td></tr>
+    <tr><td>Exactitud</td><td></td><td></td><td></td></tr>
+    <tr><td>Alucinaciones</td><td></td><td></td><td></td></tr>
+    <tr><td>Consistencia</td><td></td><td></td><td></td></tr>
+    <tr><td>Seguridad</td><td></td><td></td><td></td></tr>
+    <tr><td>Rendimiento</td><td></td><td></td><td></td></tr>
+    <tr><td>Sesgos</td><td></td><td></td><td></td></tr>
+  </tbody>
+</table>
+<div class="campos">
+  <p class="campo">Fallos críticos que impiden aceptar</p>
+  <p class="campo">Cuándo se repite la evaluación</p>
+</div>
+{% include "beaif/_firmas.html" %}

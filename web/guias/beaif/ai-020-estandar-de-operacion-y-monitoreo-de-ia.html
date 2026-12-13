@@ -1,0 +1,127 @@
+<!-- hoja -->
+<h2>Resumen ejecutivo</h2>
+<p class="entrada">Poner una solución de inteligencia artificial en producción no es el final: los modelos cambian, los datos cambian y el uso crece. Este estándar define cómo la organización observa, mantiene, revierte y da continuidad a sus soluciones de IA.</p>
+<div class="tarjetas">
+  <div class="tarjeta"><h3>Propósito</h3><p>Que cada solución en operación sea observable, disponible, con costo controlado y capaz de recuperarse ante fallas.</p></div>
+  <div class="tarjeta"><h3>Alcance</h3><p>Soluciones de IA en producción, propias o de terceros, y los componentes compartidos de la plataforma (AI-013).</p></div>
+</div>
+<h3 class="subtitulo">Objetivos de este estándar</h3>
+<ul class="lista">
+  <li>Medir disponibilidad, latencia, consumo de tokens y costos.</li>
+  <li>Detectar la degradación de calidad a tiempo.</li>
+  <li>Ordenar el mantenimiento, las actualizaciones y la reversión.</li>
+  <li>Asegurar la continuidad operacional de los procesos que dependen de IA.</li>
+</ul>
+<p class="nota"><b>Sin dueño no hay operación.</b> Cada solución en producción tiene un dueño operativo registrado en el REG-001.</p>
+<!-- hoja -->
+<h2>Definiciones, principios y roles</h2>
+<table>
+  <thead><tr><th>Término</th><th>Definición</th></tr></thead>
+  <tbody>
+    <tr><td><b>Observabilidad</b></td><td>Capacidad de saber qué hace la solución a partir de sus registros, métricas y trazas.</td></tr>
+    <tr><td><b>Token</b></td><td>Unidad de texto con que los proveedores de modelos miden el consumo y cobran.</td></tr>
+    <tr><td><b>Degradación</b></td><td>Pérdida gradual de calidad por cambios en datos, uso o modelo.</td></tr>
+    <tr><td><b>Reversión</b></td><td>Volver a la última versión que funcionaba correctamente.</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Principios</h3>
+<ul class="lista">
+  <li><b>Medir lo que importa al negocio,</b> no solo lo técnico.</li>
+  <li><b>Alertas accionables:</b> cada alerta tiene responsable y respuesta.</li>
+  <li><b>Cambios reversibles:</b> nada se despliega sin una forma de volver atrás.</li>
+  <li><b>Fallar con dignidad:</b> si la IA no responde, el proceso sigue.</li>
+</ul>
+<h3 class="subtitulo">Roles y responsabilidades</h3>
+<table>
+  <thead><tr><th>Rol</th><th>Responsabilidad</th></tr></thead>
+  <tbody>
+    <tr><td><b>Dueño operativo</b></td><td>Responde por la disponibilidad y la calidad de la solución.</td></tr>
+    <tr><td><b>Plataforma de IA</b></td><td>Opera la observabilidad y los componentes compartidos.</td></tr>
+    <tr><td><b>Mesa de soporte</b></td><td>Recibe reportes de usuarios y escala.</td></tr>
+  </tbody>
+</table>
+<!-- hoja -->
+<h2>Observabilidad y métricas</h2>
+<table>
+  <thead><tr><th>Métrica</th><th>Qué indica</th><th>Umbral de alerta</th></tr></thead>
+  <tbody>
+    <tr><td><b>Disponibilidad</b></td><td>Porcentaje del tiempo en que la solución responde.</td><td></td></tr>
+    <tr><td><b>Latencia</b></td><td>Tiempo de respuesta típico y en los casos más lentos.</td><td></td></tr>
+    <tr><td><b>Tasa de error</b></td><td>Solicitudes fallidas o respuestas fuera de formato.</td><td></td></tr>
+    <tr><td><b>Consumo de tokens</b></td><td>Tokens de entrada y salida por solicitud y por día.</td><td></td></tr>
+    <tr><td><b>Costo</b></td><td>Gasto diario y mensual frente al presupuesto.</td><td></td></tr>
+    <tr><td><b>Calidad</b></td><td>Resultado de la muestra revisada y retroalimentación de usuarios.</td><td></td></tr>
+    <tr><td><b>Seguridad</b></td><td>Intentos de inyección y bloqueos de filtros (AI-009).</td><td></td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Qué se registra en cada llamada</h3>
+<p>Fecha, solución, versión, modelo, usuario o sistema que la origina, tokens, latencia, costo, resultado y errores. El contenido de las conversaciones solo se guarda si la finalidad lo justifica y con la retención definida (AI-010).</p>
+<!-- hoja -->
+<h2>Costos y degradación</h2>
+<h3 class="subtitulo">Control de costos</h3>
+<ul class="lista">
+  <li>Presupuesto mensual por solución, con alertas al llegar a umbrales intermedios.</li>
+  <li>Límites de gasto por usuario, por solicitud y por agente (AI-016).</li>
+  <li>Revisión de oportunidades de ahorro: modelos más pequeños, caché y contexto más corto.</li>
+  <li>Costo por resultado de negocio, no solo por llamada (AI-026).</li>
+</ul>
+<h3 class="subtitulo">Señales de degradación</h3>
+<table>
+  <thead><tr><th>Señal</th><th>Posible causa</th><th>Respuesta</th></tr></thead>
+  <tbody>
+    <tr><td><b>Baja la calidad medida</b></td><td>Cambio de modelo, datos o uso.</td><td>Reevaluar con el conjunto de evaluación (AI-019).</td></tr>
+    <tr><td><b>Aumentan los reclamos</b></td><td>Casos nuevos no cubiertos.</td><td>Analizar casos y ampliar la evaluación.</td></tr>
+    <tr><td><b>Fuentes desactualizadas</b></td><td>Conocimiento sin mantener.</td><td>Actualizar el índice (AI-011).</td></tr>
+    <tr><td><b>Sube el costo sin más uso</b></td><td>Contexto creciente o bucles.</td><td>Revisar instrucciones y límites.</td></tr>
+  </tbody>
+</table>
+<!-- hoja -->
+<h2>Mantenimiento, reversión y continuidad</h2>
+<h3 class="subtitulo">Mantenimiento y actualizaciones</h3>
+<ul class="lista">
+  <li>Calendario de revisión de versiones de modelos y avisos de retiro de los proveedores.</li>
+  <li>Toda actualización sigue el procedimiento de cambios (AI-030) y se registra en el REG-014.</li>
+  <li>Los cambios de modelo se validan en un entorno de prueba antes de producción.</li>
+</ul>
+<h3 class="subtitulo">Reversión</h3>
+<ul class="lista revisar">
+  <li>La versión anterior queda disponible hasta confirmar la nueva.</li>
+  <li>El procedimiento de reversión está documentado y probado.</li>
+  <li>Se define quién puede ordenar una reversión sin esperar al comité.</li>
+</ul>
+<h3 class="subtitulo">Continuidad operacional</h3>
+<table>
+  <thead><tr><th>Escenario</th><th>Medida</th></tr></thead>
+  <tbody>
+    <tr><td><b>Caída del proveedor</b></td><td>Modelo alternativo probado o proceso manual definido.</td></tr>
+    <tr><td><b>Límite de uso alcanzado</b></td><td>Prioridad para procesos críticos y aviso a usuarios.</td></tr>
+    <tr><td><b>Incidente de seguridad</b></td><td>Suspensión según el plan de respuesta (AI-012).</td></tr>
+  </tbody>
+</table>
+<!-- hoja -->
+<h2>Controles, indicadores y riesgos</h2>
+<table>
+  <thead><tr><th>Control</th><th>Evidencia</th><th>Frecuencia</th></tr></thead>
+  <tbody>
+    <tr><td><b>Tablero de operación</b></td><td>Métricas visibles por solución.</td><td>Continua</td></tr>
+    <tr><td><b>Revisión de costos</b></td><td>Gasto frente a presupuesto.</td><td>Mensual</td></tr>
+    <tr><td><b>Prueba de reversión y continuidad</b></td><td>Informe de prueba.</td><td>Semestral</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Indicadores de cumplimiento</h3>
+<table>
+  <thead><tr><th>Indicador</th><th>Fórmula</th><th>Línea base</th></tr></thead>
+  <tbody>
+    <tr><td><b>Soluciones monitoreadas</b></td><td>Soluciones con tablero y alertas ÷ soluciones en producción</td><td>Primer inventario</td></tr>
+    <tr><td><b>Desviación de costo</b></td><td>(Gasto real − presupuesto) ÷ presupuesto</td><td>Primer trimestre</td></tr>
+    <tr><td><b>Tiempo de recuperación</b></td><td>Tiempo entre la falla y la restitución del servicio</td><td>Primera prueba</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Riesgos que mitiga</h3>
+<ul class="lista">
+  <li>Fallas o degradación que nadie detecta.</li>
+  <li>Costos que crecen sin control.</li>
+  <li>Procesos detenidos por depender de un único proveedor.</li>
+</ul>
+<!-- hoja -->
+{% include "beaif/_cierre.html" with aprueba="el comité de IA con operaciones de TI" rel="AI-009 AI-010 AI-011 AI-012 AI-013 AI-015 AI-016 AI-019 AI-026 AI-030 REG-001 REG-006 REG-014" refs="ITIL|NIST AI RMF|ISO/IEC 42001|COBIT" revision="Se revisa una vez al año." %}

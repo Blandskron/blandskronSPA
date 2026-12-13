@@ -24,9 +24,6 @@ Reglas del tablero:
 
 | Ciclo | Tarjeta | Título | Depende de |
 | --- | --- | --- | --- |
-| 5 | BE-P5 | Pilar 05 · AI-017 a AI-020 | BE-T2 |
-| 5 | BE-P6 | Pilar 06 · AI-021 a AI-024 | BE-T2 |
-| 5 | BE-T3 | Plantillas y registros del ciclo 3 | BE-P5, BE-P6 |
 | 6 | BE-P7 | Pilar 07 · AI-025 a AI-028 | BE-T3 |
 | 6 | BE-P8 | Pilar 08 · AI-029 a AI-032 | BE-T3 |
 | 6 | BE-T4 | Plantillas y registros del ciclo 4 | BE-P7, BE-P8 |
@@ -69,6 +66,9 @@ Reglas del tablero:
 | BE-P3 | ciclo 4 | ver historial | 2026-12-13 |
 | BE-P4 | ciclo 4 | ver historial | 2026-12-13 |
 | BE-T2 | ciclo 4 | ver historial | 2026-12-13 |
+| BE-P5 | ciclo 5 | ver historial | 2026-12-13 |
+| BE-P6 | ciclo 5 | ver historial | 2026-12-13 |
+| BE-T3 | ciclo 5 | ver historial | 2026-12-13 |
 
 ---
 

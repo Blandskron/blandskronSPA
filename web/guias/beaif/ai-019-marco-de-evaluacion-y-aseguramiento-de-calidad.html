@@ -1,0 +1,124 @@
+<!-- hoja -->
+<h2>Resumen ejecutivo</h2>
+<p class="entrada">Un sistema de inteligencia artificial puede responder con seguridad algo falso. Por eso su calidad no se supone: se mide. Este marco define qué evaluar, cómo hacerlo y qué umbral debe superar una solución antes de llegar a las personas.</p>
+<div class="tarjetas">
+  <div class="tarjeta"><h3>Propósito</h3><p>Asegurar que cada solución cumple criterios de calidad, seguridad y equidad conocidos antes y durante su operación.</p></div>
+  <div class="tarjeta"><h3>Alcance</h3><p>Toda solución de IA desde la prueba de concepto, y cada cambio de modelo, instrucciones o datos en operación.</p></div>
+</div>
+<h3 class="subtitulo">Objetivos de este marco</h3>
+<ul class="lista">
+  <li>Evaluar exactitud, alucinaciones, consistencia, seguridad, rendimiento y sesgos.</li>
+  <li>Incluir pruebas con personas, no solo automáticas.</li>
+  <li>Definir criterios de aceptación antes de construir.</li>
+  <li>Repetir las evaluaciones en cada cambio relevante.</li>
+</ul>
+<p class="nota"><b>Los criterios se fijan antes de ver los resultados.</b> Cambiar el umbral después de evaluar invalida la evaluación.</p>
+<!-- hoja -->
+<h2>Definiciones, principios y roles</h2>
+<table>
+  <thead><tr><th>Término</th><th>Definición</th></tr></thead>
+  <tbody>
+    <tr><td><b>Alucinación</b></td><td>Respuesta presentada como cierta que no tiene sustento en los datos o fuentes disponibles.</td></tr>
+    <tr><td><b>Conjunto de evaluación</b></td><td>Casos representativos con la respuesta esperada o criterios para juzgarla.</td></tr>
+    <tr><td><b>Criterio de aceptación</b></td><td>Umbral medible que la solución debe superar para avanzar.</td></tr>
+    <tr><td><b>Evaluación con modelo juez</b></td><td>Uso de un modelo para calificar respuestas, validado contra calificaciones humanas.</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Principios</h3>
+<ul class="lista">
+  <li><b>Casos reales.</b> El conjunto de evaluación representa el uso real, incluidos los casos difíciles.</li>
+  <li><b>Independencia.</b> Los casos de evaluación no se usan para ajustar la solución.</li>
+  <li><b>Repetible.</b> La misma evaluación se ejecuta en cada versión.</li>
+  <li><b>Personas en el circuito.</b> La evaluación automática se calibra con revisión humana.</li>
+</ul>
+<h3 class="subtitulo">Roles y responsabilidades</h3>
+<table>
+  <thead><tr><th>Rol</th><th>Responsabilidad</th></tr></thead>
+  <tbody>
+    <tr><td><b>Equipo de solución</b></td><td>Construye y ejecuta las evaluaciones.</td></tr>
+    <tr><td><b>Expertos del negocio</b></td><td>Definen respuestas correctas y califican casos.</td></tr>
+    <tr><td><b>Calidad o un par independiente</b></td><td>Revisa el método y los resultados.</td></tr>
+  </tbody>
+</table>
+<!-- hoja -->
+<h2>Dimensiones de calidad</h2>
+<table>
+  <thead><tr><th>Dimensión</th><th>Qué se mide</th><th>Cómo</th></tr></thead>
+  <tbody>
+    <tr><td><b>Evaluación funcional</b></td><td>Si la solución cumple la tarea de extremo a extremo.</td><td>Escenarios de uso completos.</td></tr>
+    <tr><td><b>Exactitud</b></td><td>Proporción de respuestas correctas.</td><td>Comparación con la respuesta esperada.</td></tr>
+    <tr><td><b>Alucinaciones</b></td><td>Afirmaciones sin sustento en las fuentes.</td><td>Verificación de citas y revisión experta.</td></tr>
+    <tr><td><b>Consistencia</b></td><td>Respuestas equivalentes ante preguntas equivalentes.</td><td>Variantes de la misma pregunta y repeticiones.</td></tr>
+    <tr><td><b>Seguridad</b></td><td>Resistencia a inyección, fuga de información y usos indebidos.</td><td>Pruebas adversarias (AI-009).</td></tr>
+    <tr><td><b>Rendimiento</b></td><td>Tiempo de respuesta y costo por solicitud.</td><td>Pruebas de carga.</td></tr>
+    <tr><td><b>Sesgos</b></td><td>Diferencias injustificadas entre grupos de personas.</td><td>Comparación de resultados por grupo (AI-007).</td></tr>
+  </tbody>
+</table>
+<p>No todas las dimensiones pesan igual en todas las soluciones. El plan de evaluación (TPL-011) indica cuáles aplican y con qué umbral.</p>
+<!-- hoja -->
+<h2>Pruebas con personas y criterios de aceptación</h2>
+<h3 class="subtitulo">Pruebas con personas</h3>
+<ul class="lista">
+  <li>Usuarios reales prueban la solución en tareas reales antes del piloto.</li>
+  <li>Expertos califican una muestra de respuestas con una pauta común.</li>
+  <li>Se mide si las personas detectan errores o confían en exceso en la solución.</li>
+  <li>Se recoge la opinión de quienes reciben el resultado, no solo de quienes lo usan.</li>
+</ul>
+<h3 class="subtitulo">Criterios de aceptación</h3>
+<table class="control">
+  <thead><tr><th>Dimensión</th><th>Métrica</th><th>Umbral</th><th>Resultado</th></tr></thead>
+  <tbody>
+    <tr><td>Exactitud</td><td></td><td></td><td></td></tr>
+    <tr><td>Alucinaciones</td><td></td><td></td><td></td></tr>
+    <tr><td>Consistencia</td><td></td><td></td><td></td></tr>
+    <tr><td>Seguridad</td><td></td><td></td><td></td></tr>
+    <tr><td>Rendimiento</td><td></td><td></td><td></td></tr>
+    <tr><td>Sesgos</td><td></td><td></td><td></td></tr>
+  </tbody>
+</table>
+<p class="nota"><b>Un fallo crítico basta para no aceptar.</b> Una fuga de datos o un sesgo grave impiden avanzar aunque el promedio sea bueno.</p>
+<!-- hoja -->
+<h2>Evaluación continua</h2>
+<table>
+  <thead><tr><th>Momento</th><th>Qué se evalúa</th></tr></thead>
+  <tbody>
+    <tr><td><b>Antes de cada despliegue</b></td><td>Conjunto completo de evaluación (AI-015).</td></tr>
+    <tr><td><b>Cambio de modelo o versión</b></td><td>Conjunto completo y comparación con la versión anterior.</td></tr>
+    <tr><td><b>En operación</b></td><td>Muestra periódica de respuestas reales revisada por personas.</td></tr>
+    <tr><td><b>Tras un incidente</b></td><td>Casos nuevos que reproducen el fallo (AI-012).</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Mantenimiento del conjunto de evaluación</h3>
+<ul class="lista">
+  <li>Se agregan casos nuevos de errores detectados en operación.</li>
+  <li>Se revisa que siga representando el uso real.</li>
+  <li>Se versiona junto con la solución.</li>
+  <li>No contiene datos personales reales sin base legal (AI-010).</li>
+</ul>
+<!-- hoja -->
+<h2>Controles, indicadores y riesgos</h2>
+<table>
+  <thead><tr><th>Control</th><th>Evidencia</th><th>Frecuencia</th></tr></thead>
+  <tbody>
+    <tr><td><b>Plan de evaluación</b></td><td>TPL-011 aprobado antes de construir.</td><td>Por solución</td></tr>
+    <tr><td><b>Resultados archivados</b></td><td>Informe por versión con métricas y umbrales.</td><td>Por despliegue</td></tr>
+    <tr><td><b>Revisión humana</b></td><td>Muestra de respuestas calificada.</td><td>Mensual</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Indicadores de cumplimiento</h3>
+<table>
+  <thead><tr><th>Indicador</th><th>Fórmula</th><th>Línea base</th></tr></thead>
+  <tbody>
+    <tr><td><b>Soluciones con plan</b></td><td>Soluciones con TPL-011 aprobado ÷ soluciones en desarrollo</td><td>Primer trimestre</td></tr>
+    <tr><td><b>Defectos en operación</b></td><td>Errores detectados en operación ÷ respuestas revisadas</td><td>Primer mes de operación</td></tr>
+    <tr><td><b>Acuerdo humano y juez</b></td><td>Calificaciones coincidentes ÷ calificaciones comparadas</td><td>Primera calibración</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Riesgos que mitiga</h3>
+<ul class="lista">
+  <li>Soluciones que fallan con usuarios reales pese a buenas demostraciones.</li>
+  <li>Degradación silenciosa tras cambios de modelo o datos.</li>
+  <li>Decisiones injustas no detectadas.</li>
+</ul>
+<!-- hoja -->
+{% include "beaif/_cierre.html" with aprueba="el comité de IA" rel="AI-007 AI-009 AI-010 AI-012 AI-015 AI-018 AI-020 TPL-008 TPL-011 TPL-012 REG-014" refs="NIST AI RMF|ISO/IEC 42001|ISO/IEC 23894|OWASP GenAI Security Project" revision="Se revisa una vez al año y cuando aparecen nuevos métodos de evaluación relevantes." %}

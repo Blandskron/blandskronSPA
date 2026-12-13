@@ -314,3 +314,79 @@ REGISTROS |= {
         ),
     },
 }
+
+REGISTROS |= {
+    "REG-007": {
+        "proposito": "Ver en un solo lugar todas las iniciativas de IA, su etapa, su prioridad, su dueño y "
+        "su valor esperado.",
+        "responsable": "Liderazgo de IA.",
+        "actualizacion": "En cada punto de decisión del ciclo de vida (AI-018) y en la revisión mensual.",
+        "uso": "Registra una iniciativa por fila desde que se aprueba su lienzo (TPL-001). Las iniciativas "
+        "detenidas o retiradas se conservan con su estado.",
+        "columnas": (
+            ("ID", "Identificador único de la iniciativa.", ()),
+            ("Nombre", "Nombre corto.", ()),
+            ("Problema que resuelve", "Resumen del lienzo.", ()),
+            ("Área", "Área dueña.", ()),
+            ("Dueño de negocio", "Persona responsable del resultado.", ()),
+            ("Objetivo estratégico", "Objetivo del AI-001 al que aporta.", ()),
+            ("Puntaje de priorización", "Resultado según el AI-017.", ()),
+            ("Clase de riesgo", "Según el AI-006.", ("Baja", "Media", "Alta")),
+            (
+                "Etapa",
+                "Según el AI-018.",
+                (
+                    "Descubrimiento",
+                    "Diseño",
+                    "Experimentación",
+                    "Prueba de concepto",
+                    "Producto mínimo viable",
+                    "Piloto",
+                    "Validación",
+                    "Producción",
+                    "Escalamiento",
+                    "Retiro",
+                ),
+            ),
+            ("Presupuesto aprobado", "Monto y moneda.", ()),
+            ("Valor esperado", "Beneficio y cómo se mide.", ()),
+            ("Próximo punto de decisión", "Fecha.", ()),
+            ("Última decisión", "ID en el REG-009.", ()),
+            ("Sistema", "ID del REG-001 al llegar a producción.", ()),
+            ("Estado", "Situación actual.", ("Activa", "En pausa", "Detenida", "Completada", "Retirada")),
+        ),
+    },
+    "REG-010": {
+        "proposito": "Saber quién recibió qué formación en IA, qué competencias acreditó y cuándo debe "
+        "actualizarse.",
+        "responsable": "Área de personas y formación.",
+        "actualizacion": "Al terminar cada curso o evaluación y en la revisión mensual de accesos.",
+        "uso": "Registra una formación por persona y por fila según el AI-022. Contiene datos personales: "
+        "aplica la retención y el acceso restringido del AI-010.",
+        "columnas": (
+            ("ID", "Identificador único del registro.", ()),
+            ("Persona", "Nombre o identificador interno.", ()),
+            ("Área", "Área de la persona.", ()),
+            (
+                "Rol",
+                "Rol para efectos de formación.",
+                (
+                    "Colaborador",
+                    "Líder de área",
+                    "Directivo",
+                    "Equipo técnico",
+                    "Control",
+                    "AI Champion",
+                ),
+            ),
+            ("Ruta", "Ruta de aprendizaje.", ("Base", "Usuario avanzado", "Ejecutiva", "Técnica", "Control")),
+            ("Curso o actividad", "Nombre del curso, taller o práctica.", ()),
+            ("Fecha de término", "Cuándo lo completó.", ()),
+            ("Resultado", "Resultado de la evaluación.", ("Aprobado", "No aprobado", "Sin evaluación")),
+            ("Compromiso de uso responsable", "Aceptación del AI-023.", ("Registrado", "Pendiente")),
+            ("Habilita acceso a", "Herramientas del REG-003 que habilita.", ()),
+            ("Próxima actualización", "Fecha del repaso o recertificación.", ()),
+            ("Estado", "Situación actual.", ("Vigente", "Por vencer", "Vencido")),
+        ),
+    },
+}
