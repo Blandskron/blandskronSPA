@@ -142,3 +142,12 @@ class FuentesTests(TestCase):
                 with self.subTest(registro=codigo, columna=nombre):
                     self.assertFalse(any("," in o for o in opciones))
                     self.assertLessEqual(len(",".join(opciones)) + 2, 255)
+
+    def test_framework_completo_publicado(self) -> None:
+        """La portada del sitio anuncia 32 documentos, 20 plantillas y 15 registros descargables."""
+        self.assertEqual((len(c.DOCUMENTOS), len(c.PLANTILLAS), len(c.REGISTROS)), (32, 20, 15))
+        for item in c.todos_los_descargables():
+            with self.subTest(codigo=item.codigo):
+                esperados = {"xlsx"} if isinstance(item, c.Registro) else {"pdf", "docx"}
+                publicados = {nombre.rsplit(".", 1)[1] for _, _, nombre in item.descargas}
+                self.assertTrue(esperados <= publicados, publicados)

@@ -1,0 +1,51 @@
+<!-- hoja -->
+{% include "beaif/_ficha.html" with origen="AI-018 Metodología del ciclo de vida de soluciones de IA" %}
+<h3 class="subtitulo">1. Sistema a retirar</h3>
+<div class="campos">
+  <p class="campo">Sistema e ID en REG-001</p>
+  <p class="campo">Motivo del retiro</p>
+  <p class="campo">Decisión de retiro (ID en REG-009)</p>
+</div>
+<!-- hoja -->
+<h2>Impacto y alternativa</h2>
+<h3 class="subtitulo">2. Impacto del retiro</h3>
+<div class="campos">
+  <p class="campo">Usuarios y procesos afectados</p>
+  <p class="campo">Sistemas e integraciones que dependen de él</p>
+  <p class="campo">Agentes asociados (REG-008)</p>
+</div>
+<h3 class="subtitulo">3. Alternativa</h3>
+<ul class="lista revisar">
+  <li>Reemplazo por otra solución de IA.</li>
+  <li>Vuelta a un proceso manual o sin IA.</li>
+  <li>El proceso deja de existir.</li>
+</ul>
+<div class="campos"><p class="campo">Descripción de la alternativa</p></div>
+<h3 class="subtitulo">4. Comunicación</h3>
+<div class="campos">
+  <p class="campo">A quién se informa y cuándo</p>
+</div>
+<!-- hoja -->
+<h2>Datos, accesos y contratos</h2>
+<h3 class="subtitulo">5. Actividades de retiro</h3>
+<table class="control">
+  <thead><tr><th>Actividad</th><th>Responsable</th><th>Fecha</th><th>Hecho</th></tr></thead>
+  <tbody>
+    <tr><td>Desactivar accesos, credenciales y permisos de agentes</td><td></td><td></td><td></td></tr>
+    <tr><td>Exportar los datos que deben conservarse</td><td></td><td></td><td></td></tr>
+    <tr><td>Eliminar datos, índices y copias según el AI-010</td><td></td><td></td><td></td></tr>
+    <tr><td>Solicitar al proveedor la eliminación verificable</td><td></td><td></td><td></td></tr>
+    <tr><td>Terminar contratos y licencias</td><td></td><td></td><td></td></tr>
+  </tbody>
+</table>
+<!-- hoja -->
+<h2>Registros y cierre</h2>
+<table class="control">
+  <thead><tr><th>Actividad</th><th>Responsable</th><th>Fecha</th><th>Hecho</th></tr></thead>
+  <tbody>
+    <tr><td>Actualizar REG-001, REG-007, REG-008 y REG-014</td><td></td><td></td><td></td></tr>
+    <tr><td>Archivar documentación y evidencias (AI-032)</td><td></td><td></td><td></td></tr>
+    <tr><td>Documentar lecciones aprendidas (TPL-018)</td><td></td><td></td><td></td></tr>
+  </tbody>
+</table>
+{% include "beaif/_firmas.html" %}

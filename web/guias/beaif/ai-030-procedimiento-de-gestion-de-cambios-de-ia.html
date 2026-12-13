@@ -1,0 +1,120 @@
+<!-- hoja -->
+<h2>Resumen ejecutivo</h2>
+<p class="entrada">En inteligencia artificial, un cambio pequeño puede alterar mucho el comportamiento: una nueva versión del modelo, una instrucción reescrita o un permiso adicional para un agente. Este procedimiento define cómo la organización propone, evalúa, aprueba, aplica y registra esos cambios.</p>
+<div class="tarjetas">
+  <div class="tarjeta"><h3>Propósito</h3><p>Cambiar rápido y con seguridad, sabiendo siempre qué cambió, por qué, quién lo aprobó y cómo volver atrás.</p></div>
+  <div class="tarjeta"><h3>Alcance</h3><p>Modelos, proveedores, instrucciones, agentes, permisos e integraciones de soluciones en producción.</p></div>
+</div>
+<h3 class="subtitulo">Objetivos de este procedimiento</h3>
+<ul class="lista">
+  <li>Clasificar los cambios según su riesgo.</li>
+  <li>Validar cada cambio antes de aplicarlo.</li>
+  <li>Mantener el control de versiones de todo lo que define el comportamiento.</li>
+  <li>Registrar los cambios en el REG-014.</li>
+</ul>
+<p class="nota"><b>Los cambios del proveedor también cuentan.</b> Un modelo que el proveedor actualiza o retira es un cambio que se gestiona con este procedimiento.</p>
+<!-- hoja -->
+<h2>Definiciones, principios y roles</h2>
+<table>
+  <thead><tr><th>Término</th><th>Definición</th></tr></thead>
+  <tbody>
+    <tr><td><b>Cambio</b></td><td>Toda modificación que puede alterar el comportamiento, el costo o el riesgo de una solución en producción.</td></tr>
+    <tr><td><b>Cambio estándar</b></td><td>Cambio frecuente, de bajo riesgo y con procedimiento preaprobado.</td></tr>
+    <tr><td><b>Cambio de emergencia</b></td><td>Cambio urgente para contener un incidente, aprobado después de aplicarlo.</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Principios</h3>
+<ul class="lista">
+  <li><b>Todo cambio se registra.</b> Sin registro, no se aplica.</li>
+  <li><b>Proporcionalidad.</b> Más revisión a mayor riesgo.</li>
+  <li><b>Probar antes.</b> Los cambios se validan fuera de producción.</li>
+  <li><b>Siempre reversible.</b> Hay una forma probada de volver atrás.</li>
+</ul>
+<h3 class="subtitulo">Roles y responsabilidades</h3>
+<table>
+  <thead><tr><th>Rol</th><th>Responsabilidad</th></tr></thead>
+  <tbody>
+    <tr><td><b>Solicitante</b></td><td>Describe el cambio, su motivo y su impacto.</td></tr>
+    <tr><td><b>Dueño de la solución</b></td><td>Aprueba cambios estándar y menores.</td></tr>
+    <tr><td><b>Comité de cambios o de IA</b></td><td>Aprueba cambios mayores.</td></tr>
+  </tbody>
+</table>
+<!-- hoja -->
+<h2>Tipos de cambio</h2>
+<table>
+  <thead><tr><th>Objeto</th><th>Ejemplos</th><th>Clasificación típica</th></tr></thead>
+  <tbody>
+    <tr><td><b>Modelos</b></td><td>Nueva versión, cambio de modelo, ajuste fino.</td><td>Mayor</td></tr>
+    <tr><td><b>Proveedores</b></td><td>Cambio de proveedor, de región de procesamiento o de condiciones.</td><td>Mayor</td></tr>
+    <tr><td><b>Instrucciones</b></td><td>Cambios de rol, reglas o formato de respuesta.</td><td>Menor o mayor según su efecto</td></tr>
+    <tr><td><b>Agentes</b></td><td>Nuevas herramientas, mayor autonomía, nuevos límites.</td><td>Mayor</td></tr>
+    <tr><td><b>Permisos</b></td><td>Nuevos accesos a datos o sistemas.</td><td>Mayor</td></tr>
+    <tr><td><b>Integraciones</b></td><td>Nuevas conexiones o cambios en sistemas conectados.</td><td>Menor o mayor</td></tr>
+    <tr><td><b>Conocimiento</b></td><td>Actualización periódica de fuentes del índice.</td><td>Estándar</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Clasificación</h3>
+<ul class="lista">
+  <li><b>Estándar:</b> procedimiento preaprobado; se registra y se aplica.</li>
+  <li><b>Menor:</b> evaluación y aprobación del dueño de la solución.</li>
+  <li><b>Mayor:</b> evaluación completa, aprobación del comité y comunicación a los usuarios.</li>
+  <li><b>Emergencia:</b> se aplica para contener, se registra y se revisa en las siguientes 72 horas.</li>
+</ul>
+<!-- hoja -->
+<h2>Flujo del cambio</h2>
+<ol class="pasos">
+  <li><div><h3>Solicitar</h3>Qué cambia, por qué, a qué solución afecta y cómo se revierte.</div></li>
+  <li><div><h3>Clasificar</h3>Estándar, menor, mayor o emergencia, según la tabla anterior.</div></li>
+  <li><div><h3>Evaluar el impacto</h3>Calidad, seguridad, privacidad, costo, usuarios y dependencias.</div></li>
+  <li><div><h3>Validar</h3>Ejecutar el conjunto de evaluación (AI-019) y comparar con la versión actual.</div></li>
+  <li><div><h3>Aprobar</h3>Según la clasificación, con registro en el REG-009 si es mayor.</div></li>
+  <li><div><h3>Aplicar</h3>Despliegue controlado, de preferencia gradual.</div></li>
+  <li><div><h3>Verificar y cerrar</h3>Monitorear después del cambio y registrar el resultado en el REG-014.</div></li>
+</ol>
+<p class="nota"><b>Si la validación empeora la calidad, el cambio no avanza,</b> aunque traiga otras ventajas, salvo que el comité lo acepte de forma explícita.</p>
+<!-- hoja -->
+<h2>Validación y control de versiones</h2>
+<h3 class="subtitulo">Validación de cambios</h3>
+<ul class="lista revisar">
+  <li>El conjunto de evaluación se ejecuta con la versión actual y la nueva.</li>
+  <li>Se repiten las pruebas de seguridad si cambian modelo, instrucciones o permisos.</li>
+  <li>Se revisa la clase de riesgo si cambian datos, usuarios o autonomía.</li>
+  <li>Se confirma que el procedimiento de reversión funciona.</li>
+</ul>
+<h3 class="subtitulo">Control de versiones</h3>
+<table>
+  <thead><tr><th>Elemento</th><th>Cómo se versiona</th></tr></thead>
+  <tbody>
+    <tr><td><b>Código e instrucciones</b></td><td>Repositorio con historial y revisión (AI-015).</td></tr>
+    <tr><td><b>Modelo</b></td><td>Identificador exacto en la configuración.</td></tr>
+    <tr><td><b>Permisos y herramientas de agentes</b></td><td>Configuración versionada y REG-008.</td></tr>
+    <tr><td><b>Documentación</b></td><td>Según el estándar documental (AI-032).</td></tr>
+  </tbody>
+</table>
+<!-- hoja -->
+<h2>Controles, indicadores y riesgos</h2>
+<table>
+  <thead><tr><th>Control</th><th>Evidencia</th><th>Frecuencia</th></tr></thead>
+  <tbody>
+    <tr><td><b>Registro de cambios</b></td><td>REG-014 completo.</td><td>Por cambio</td></tr>
+    <tr><td><b>Conciliación</b></td><td>Cambios en producción comparados con el REG-014.</td><td>Mensual</td></tr>
+    <tr><td><b>Revisión de emergencias</b></td><td>Cambios de emergencia revisados.</td><td>Por evento</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Indicadores de cumplimiento</h3>
+<table>
+  <thead><tr><th>Indicador</th><th>Fórmula</th><th>Línea base</th></tr></thead>
+  <tbody>
+    <tr><td><b>Cambios registrados</b></td><td>Cambios en el REG-014 ÷ cambios detectados en producción</td><td>Primera conciliación</td></tr>
+    <tr><td><b>Cambios con incidente</b></td><td>Cambios seguidos de un incidente ÷ cambios aplicados</td><td>Primer trimestre</td></tr>
+    <tr><td><b>Cambios revertidos</b></td><td>Cambios revertidos ÷ cambios aplicados</td><td>Primer trimestre</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Riesgos que mitiga</h3>
+<ul class="lista">
+  <li>Cambios silenciosos que degradan la calidad.</li>
+  <li>Permisos ampliados sin revisión.</li>
+  <li>Imposibilidad de explicar por qué cambió un comportamiento.</li>
+</ul>
+<!-- hoja -->
+{% include "beaif/_cierre.html" with aprueba="el comité de IA con operaciones de TI" rel="AI-009 AI-012 AI-015 AI-016 AI-019 AI-020 AI-032 REG-008 REG-009 REG-014" refs="ITIL|ISO/IEC 42001|COBIT|NIST AI RMF" revision="Se revisa una vez al año." %}

@@ -24,10 +24,7 @@ Reglas del tablero:
 
 | Ciclo | Tarjeta | Título | Depende de |
 | --- | --- | --- | --- |
-| 6 | BE-P7 | Pilar 07 · AI-025 a AI-028 | BE-T3 |
-| 6 | BE-P8 | Pilar 08 · AI-029 a AI-032 | BE-T3 |
-| 6 | BE-T4 | Plantillas y registros del ciclo 4 | BE-P7, BE-P8 |
-| 6 | BE-99 | Cierre: sitemap, llms.txt, enlaces cruzados y capturas | BE-T4 |
+| 7 | D-06 | Decidir si se publica BEAIF en inglés y con qué alcance | — |
 
 ### En progreso
 
@@ -69,6 +66,10 @@ Reglas del tablero:
 | BE-P5 | ciclo 5 | ver historial | 2026-12-13 |
 | BE-P6 | ciclo 5 | ver historial | 2026-12-13 |
 | BE-T3 | ciclo 5 | ver historial | 2026-12-13 |
+| BE-P7 | ciclo 6 | ver historial | 2026-12-13 |
+| BE-P8 | ciclo 6 | ver historial | 2026-12-13 |
+| BE-T4 | ciclo 6 | ver historial | 2026-12-13 |
+| BE-99 | ciclo 6 | ver historial | 2026-12-13 |
 
 ---
 
@@ -162,6 +163,13 @@ Antes de BE-02 y BE-05, comprobar en fuentes oficiales y registrar URL y fecha d
 | Ley 21.719 | Publicada el 13-12-2024. La fecha de entrada en vigencia tiene versiones contradictorias: **no se publica una fecha**. | [BCN](https://www.bcn.cl/leychile/navegar?i=1209272) |
 
 Si una afirmación no se confirma, se elimina o se reformula. No se publican iconos ni favicons de terceros copiados del texto fuente.
+
+### D-06 · Versión en inglés (ciclo 7)
+
+- Contexto: D-02 dejó BEAIF solo en español. Los 32 documentos, 20 plantillas y 15 registros están publicados desde el ciclo 6.
+- Opciones: (a) solo las páginas de `/beaif/` en inglés, con descargas en español; (b) páginas y guía 00 en inglés; (c) traducción completa de documentos, plantillas y registros.
+- Implicancia: (c) duplica las fuentes de `guias/beaif/` y los archivos de `static/beaif/`, y requiere revisar las referencias legales en cada idioma.
+- Decisión: pendiente del usuario. Sin decisión no se abre el ciclo 7.
 
 ---
 
@@ -385,12 +393,12 @@ Implementado así (ciclo 3):
 
 ### BE-99 · Cierre
 
-Adelantado en el ciclo 2: sitemap, `llms.txt`, enlace en el footer general y cobertura en `RUTAS_HTML_PUBLICAS` usan `apps.beaif.content.rutas()`. Queda pendiente para el cierre lo demás de la tarjeta.
+Terminada en el ciclo 6. Sitemap, `llms.txt`, enlace en el footer general y `RUTAS_HTML_PUBLICAS` usan `apps.beaif.content.rutas()` desde el ciclo 2. Todas las páginas BEAIF llevan JSON-LD de migas. El cierre agregó la tarjeta BEAIF en `_insights.html`, las capturas y el [README de mantenimiento](beaif/README.md), y la prueba `test_framework_completo_publicado`.
 
 - `sitemap.xml`, `llms.txt` y JSON-LD con todas las rutas BEAIF.
 - Enlace a BEAIF en el footer general (columna Empresa) y tarjeta en `_insights.html` con la guía 00.
 - Capturas en `docs/beaif/` y README de mantenimiento: cómo añadir un documento, regenerar y publicar.
-- Evaluar versión en inglés como nuevo ciclo.
+- Evaluar versión en inglés como nuevo ciclo: queda como decisión D-06 del ciclo 7.
 
 ---
 
