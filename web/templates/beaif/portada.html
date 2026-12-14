@@ -3,12 +3,12 @@
 {% block cabecera %}
 <div class="product-stage">
   <div class="wrap">
-    <p class="eyebrow">Liderazgo en IA · BEAIF</p>
+    <p class="eyebrow">{{ t.eyebrow }}</p>
     <h1>BLANDSKRON <span>Enterprise AI</span> Framework</h1>
     <p class="lead">{{ page_description }}</p>
     <div class="product-actions">
-      {% for etiqueta, ruta, nombre in guia.descargas %}{% if forloop.first %}<a class="btn btn-primary" href="{% static ruta %}" download="{{ nombre }}">Descargar la guía del framework<svg aria-hidden="true"><use href="{% static 'icons/sprite.svg' %}#descargar"/></svg></a>{% endif %}{% endfor %}
-      {% include "components/_boton.html" with href="#pilares" texto="Ver los pilares" variante="ghost" icono="flecha-abajo" %}
+      {% for etiqueta, ruta, nombre in guia.descargas %}{% if forloop.first %}<a class="btn btn-primary" href="{% static ruta %}" download="{{ nombre }}">{{ t.descargar_guia }}<svg aria-hidden="true"><use href="{% static 'icons/sprite.svg' %}#descargar"/></svg></a>{% endif %}{% endfor %}
+      {% include "components/_boton.html" with href="#pilares" texto=t.ver_pilares variante="ghost" icono="flecha-abajo" %}
     </div>
   </div>
 </div>
@@ -18,49 +18,49 @@
 <section class="wrap beaif-seccion" aria-labelledby="beaif-agnostico">
   <div class="beaif-dos">
     <div>
-      <p class="eyebrow">Un marco agnóstico</p>
-      <h2 id="beaif-agnostico">Implementar IA es una decisión de organización, no solo de tecnología.</h2>
+      <p class="eyebrow">{{ t.agnostico_eyebrow }}</p>
+      <h2 id="beaif-agnostico">{{ t.agnostico_h2 }}</h2>
     </div>
     <div>
-      <p>Incorporar herramientas, desarrollar agentes o automatizar procesos no basta. Una estrategia de IA identifica oportunidades, gestiona riesgos, asigna responsabilidades, desarrolla capacidades en las personas y mide el valor que genera.</p>
-      <p>BEAIF reúne esas decisiones en documentos transversales que puedes reutilizar en cada iniciativa, sin partir de cero. Es independiente de:</p>
+      <p>{{ t.agnostico_p1 }}</p>
+      <p>{{ t.agnostico_p2 }}</p>
       <ul class="beaif-chips">{% for item in independencia %}<li>{{ item }}</li>{% endfor %}</ul>
     </div>
   </div>
 </section>
 {% include "components/_separador.html" %}
 <section class="wrap beaif-seccion" id="pilares" aria-labelledby="beaif-pilares">
-  <p class="eyebrow">Ocho pilares</p>
-  <h2 id="beaif-pilares">{{ totales.documentos }} documentos corporativos en {{ totales.pilares }} pilares.</h2>
+  <p class="eyebrow">{{ t.pilares_eyebrow }}</p>
+  <h2 id="beaif-pilares">{{ t.pilares_h2 }}</h2>
   <ul class="beaif-pilares">
     {% for pilar in pilares %}
     <li>
       <a class="beaif-pilar" href="{{ pilar.url }}">
-        <span class="eyebrow" aria-hidden="true">Pilar {{ pilar.numero }}</span>
+        <span class="eyebrow" aria-hidden="true">{{ t.pilar }} {{ pilar.numero }}</span>
         <h3>{{ pilar.titulo }}</h3>
         <p>{{ pilar.proposito }}</p>
-        <span class="beaif-mas">{{ pilar.documentos|length }} documentos<svg aria-hidden="true"><use href="{% static 'icons/sprite.svg' %}#flecha-der"/></svg></span>
+        <span class="beaif-mas">{{ pilar.documentos|length }} {{ t.documentos_n }}<svg aria-hidden="true"><use href="{% static 'icons/sprite.svg' %}#flecha-der"/></svg></span>
       </a>
     </li>
     {% endfor %}
   </ul>
 </section>
-<section class="beaif-cifras" aria-label="El framework en cifras">
+<section class="beaif-cifras" aria-label="{{ t.cifras_aria }}">
   <dl class="wrap">
-    <div><dt>Pilares</dt><dd>{{ totales.pilares }}</dd></div>
-    <div><dt>Documentos</dt><dd>{{ totales.documentos }}</dd></div>
-    <div><dt>Plantillas</dt><dd>{{ totales.plantillas }}</dd></div>
-    <div><dt>Registros</dt><dd>{{ totales.registros }}</dd></div>
-    <div><dt>Instrumentos</dt><dd>{{ totales.instrumentos }}</dd></div>
+    <div><dt>{{ t.cifra_pilares }}</dt><dd>{{ totales.pilares }}</dd></div>
+    <div><dt>{{ t.cifra_documentos }}</dt><dd>{{ totales.documentos }}</dd></div>
+    <div><dt>{{ t.cifra_plantillas }}</dt><dd>{{ totales.plantillas }}</dd></div>
+    <div><dt>{{ t.cifra_registros }}</dt><dd>{{ totales.registros }}</dd></div>
+    <div><dt>{{ t.cifra_instrumentos }}</dt><dd>{{ totales.instrumentos }}</dd></div>
   </dl>
 </section>
 <section class="wrap beaif-seccion" aria-labelledby="beaif-principios-openai">
-  <p class="eyebrow">Cinco principios de liderazgo</p>
-  <h2 id="beaif-principios-openai">Cubre los principios de la guía de liderazgo de OpenAI.</h2>
-  <p class="beaif-entrada">La guía {% include "especial/_enlace.html" with href="https://openai.com/business/guides-and-resources/staying-ahead-in-the-age-of-ai" texto="Staying ahead in the age of AI" %} propone cinco principios para liderar la adopción de IA. Así los aborda BEAIF:</p>
+  <p class="eyebrow">{{ t.openai_eyebrow }}</p>
+  <h2 id="beaif-principios-openai">{{ t.openai_h2 }}</h2>
+  <p class="beaif-entrada">{{ t.openai_antes }} {% include "especial/_enlace.html" with href="https://openai.com/business/guides-and-resources/staying-ahead-in-the-age-of-ai" texto="Staying ahead in the age of AI" %} {{ t.openai_despues }}</p>
   <ul class="beaif-tarjetas">
     {% for p in principios_openai %}
-    <li><span class="eyebrow" lang="en">{{ p.nombre }}</span><h3>{{ p.traduccion }}</h3><p>{{ p.descripcion }}</p><p class="beaif-meta">{{ p.pilares }}</p></li>
+    <li>{% if english %}<h3>{{ p.nombre }}</h3>{% else %}<span class="eyebrow" lang="en">{{ p.nombre }}</span><h3>{{ p.traduccion }}</h3>{% endif %}<p>{{ p.descripcion }}</p><p class="beaif-meta">{{ p.pilares }}</p></li>
     {% endfor %}
   </ul>
 </section>
@@ -68,9 +68,9 @@
 <section class="wrap beaif-seccion" aria-labelledby="beaif-ciclo">
   <div class="beaif-dos">
     <div>
-      <p class="eyebrow">Ciclo de implementación</p>
-      <h2 id="beaif-ciclo">Diez pasos que se repiten mientras la organización usa IA.</h2>
-      {% include "especial/_enlace.html" with href="/beaif/ciclo/" texto="Ver el ciclo y el orden de construcción" %}
+      <p class="eyebrow">{{ t.ciclo_eyebrow }}</p>
+      <h2 id="beaif-ciclo">{{ t.ciclo_h2 }}</h2>
+      {% include "especial/_enlace.html" with href=rutas.ciclo texto=t.ciclo_enlace %}
     </div>
     <ol class="beaif-pasos">{% for paso in pasos %}<li><b>{{ paso.titulo }}</b> {{ paso.descripcion }}</li>{% endfor %}</ol>
   </div>
@@ -79,20 +79,20 @@
 <section class="wrap beaif-seccion" aria-labelledby="beaif-principios">
   <div class="beaif-dos">
     <div>
-      <p class="eyebrow">Principios de BEAIF</p>
-      <h2 id="beaif-principios">Diseñado para servir a cualquier organización.</h2>
+      <p class="eyebrow">{{ t.principios_eyebrow }}</p>
+      <h2 id="beaif-principios">{{ t.principios_h2 }}</h2>
     </div>
     <ul class="beaif-lista">{% for principio in principios %}<li>{{ principio }}</li>{% endfor %}</ul>
   </div>
-  <p class="product-note">Los {{ totales.instrumentos }} instrumentos son un catálogo, no una obligación. Una empresa pequeña puede consolidar varios en un solo documento; una organización grande puede necesitarlos por separado.</p>
+  <p class="product-note">{{ t.principios_nota }}</p>
 </section>
 <section class="wrap" aria-labelledby="beaif-contacto">
   <div class="beaif-banda">
   <div>
-    <h2 id="beaif-contacto">Te ayudamos a adaptar BEAIF a tu organización.</h2>
-    <p>La primera reunión dura 30 minutos. Revisamos tu punto de partida y te proponemos por dónde empezar.</p>
+    <h2 id="beaif-contacto">{{ t.contacto_h2 }}</h2>
+    <p>{{ t.contacto_p }}</p>
   </div>
-  {% include "components/_boton.html" with href="/contacto/?necesidad=consultoria" texto="Agenda una reunión" %}
+  {% include "components/_boton.html" with href="/contacto/?necesidad=consultoria" texto=t.contacto_boton %}
   </div>
 </section>
 {% endblock %}

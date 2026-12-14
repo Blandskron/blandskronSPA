@@ -1,75 +1,105 @@
-"""Vistas de BEAIF. Usan el layout especial compartido con KronCode (templates/especial/)."""
+"""Vistas de BEAIF en español (/beaif/) e inglés (/en/beaif/).
 
+Usan el layout especial compartido con KronCode (templates/especial/) y las mismas plantillas en ambos
+idiomas: los textos vienen de `content` o `content_en` según `lang`.
+"""
+
+from types import ModuleType
 from typing import Any
 
+from django.conf import settings
 from django.http import Http404, HttpRequest, HttpResponse
 from django.shortcuts import render
 from django.views.decorators.http import require_safe
 
-from apps.beaif import content as c
+from apps.beaif import content as es
+from apps.beaif import content_en as en
 from apps.core.seo import schema_pagina_interior
 
 NOMBRE = "BEAIF"
-DESCRIPCION = (
-    "Marco abierto de BLANDSKRON SpA para la estrategia, gobernanza, implementación, adopción y "
-    "mejora continua de la inteligencia artificial en las organizaciones."
-)
+IDIOMAS: dict[str, ModuleType] = {"es": es, "en": en}
 
 
-def especial_context() -> dict[str, Any]:
-    """Datos del header y footer especiales para BEAIF."""
-    r = c.RUTA
-    return {
+def _otro(lang: str) -> ModuleType:
+    return en if lang == "es" else es
+
+
+def especial_context(lang: str = "es", alterna: str | None = None) -> dict[str, Any]:
+    """Datos del header y footer especiales para BEAIF en el idioma pedido."""
+    c = IDIOMAS[lang]
+    r, s, e = c.RUTA, c.SECCIONES, c.ESPECIAL
+    nav = e["nav"]
+    enlaces = e["enlaces"]
+    contexto = {
         "nombre": NOMBRE,
         "inicio": r,
-        "descripcion": DESCRIPCION,
+        "descripcion": c.DESCRIPCION,
         "nav": [
-            (r + "plantillas/", "Plantillas"),
-            (r + "registros/", "Registros"),
-            (r + "ciclo/", "Ciclo"),
-            (r + "referencias/", "Referencias"),
+            (r + s["plantillas"], nav[0]),
+            (r + s["registros"], nav[1]),
+            (r + s["ciclo"], nav[2]),
+            (r + s["referencias"], nav[3]),
         ],
-        "cta": ("/contacto/?necesidad=consultoria", "Conversemos"),
+        "cta": ("/contacto/?necesidad=consultoria", e["cta"]),
         "columnas": [
             (
-                "Framework",
-                [("Pilares", r + "#pilares"), ("Ciclo", r + "ciclo/"), ("Estructura", r + "estructura/")],
-            ),
-            (
-                "Recursos",
+                e["columnas"][0],
                 [
-                    ("Plantillas", r + "plantillas/"),
-                    ("Registros", r + "registros/"),
-                    ("Referencias", r + "referencias/"),
+                    (enlaces["pilares"], r + "#pilares"),
+                    (enlaces["ciclo"], r + s["ciclo"]),
+                    (enlaces["estructura"], r + s["estructura"]),
                 ],
             ),
             (
-                "Legal",
+                e["columnas"][1],
                 [
-                    ("Licencia " + c.LICENCIA[0], c.LICENCIA[1]),
-                    ("Privacidad", "/privacidad/"),
-                    ("Términos", "/terminos/"),
+                    (enlaces["plantillas"], r + s["plantillas"]),
+                    (enlaces["registros"], r + s["registros"]),
+                    (enlaces["referencias"], r + s["referencias"]),
+                ],
+            ),
+            (
+                e["columnas"][2],
+                [
+                    (f"{enlaces['licencia']} {c.LICENCIA[0]}", c.LICENCIA[1]),
+                    (enlaces["privacidad"], "/privacidad/"),
+                    (enlaces["terminos"], "/terminos/"),
                 ],
             ),
         ],
-        "pie": f"{NOMBRE} es un marco abierto de BLANDSKRON SpA bajo licencia {c.LICENCIA[0]}.",
+        "pie": e["pie"].format(nombre=NOMBRE, licencia=c.LICENCIA[0]),
     }
+    if alterna:
+        codigo, etiqueta = e["idioma"]
+        contexto["idioma"] = {"url": alterna, "lang": codigo, "label": etiqueta}
+    return contexto
 
 
 def _render(
     request: HttpRequest,
+    lang: str,
     plantilla: str,
     titulo: str,
     descripcion: str,
     migas: tuple[tuple[str, str], ...],
+    alterna: str,
     **extra: Any,
 ) -> HttpResponse:
+    c = IDIOMAS[lang]
+    propia = request.path
+    alternativas = {lang: propia, _otro(lang).TEXTOS["lang"]: alterna}
     contexto = {
-        "especial": especial_context(),
+        "especial": especial_context(lang, alterna),
+        "t": c.TEXTOS,
+        "rutas": {k: c.RUTA + v for k, v in c.SECCIONES.items()},
+        "english": lang == "en",
+        "language": "en" if lang == "en" else "es-CL",
+        "canonical_url": settings.SITE_URL.rstrip("/") + propia,
+        "alternatives": {k: alternativas[k] for k in ("es", "en")},
         "titulo": titulo,
         "page_title": f"{titulo} · {NOMBRE} | BLANDSKRON SpA",
         "page_description": descripcion,
-        "structured_data": schema_pagina_interior((("Inicio", "/"), (NOMBRE, c.RUTA), *migas)),
+        "structured_data": schema_pagina_interior(((c.TEXTOS["inicio"], "/"), (NOMBRE, c.RUTA), *migas)),
         "aviso": c.AVISO_INDEPENDENCIA,
         "licencia": c.LICENCIA,
         "guia": c.GUIA,
@@ -79,13 +109,16 @@ def _render(
 
 
 @require_safe
-def portada(request: HttpRequest) -> HttpResponse:
+def portada(request: HttpRequest, lang: str = "es") -> HttpResponse:
+    c = IDIOMAS[lang]
     return _render(
         request,
+        lang,
         "beaif/portada.html",
         "BLANDSKRON Enterprise AI Framework",
-        DESCRIPCION,
+        c.DESCRIPCION,
         (),
+        _otro(lang).RUTA,
         pilares=c.PILARES,
         independencia=c.INDEPENDENCIA,
         principios_openai=c.PRINCIPIOS_OPENAI,
@@ -96,7 +129,8 @@ def portada(request: HttpRequest) -> HttpResponse:
 
 
 @require_safe
-def pilar(request: HttpRequest, slug: str) -> HttpResponse:
+def pilar(request: HttpRequest, slug: str, lang: str = "es") -> HttpResponse:
+    c = IDIOMAS[lang]
     actual = c.pilar_por_slug(slug)
     if actual is None:
         raise Http404("Pilar inexistente")
@@ -104,10 +138,12 @@ def pilar(request: HttpRequest, slug: str) -> HttpResponse:
     plantillas, registros = c.relacionados(actual)
     return _render(
         request,
+        lang,
         "beaif/pilar.html",
-        f"Pilar {actual.numero} · {actual.titulo}",
+        f"{c.TEXTOS['pilar']} {actual.numero} · {actual.titulo}",
         actual.proposito,
         ((actual.titulo, actual.url),),
+        _otro(lang).PILARES[indice].url,
         pilar=actual,
         plantillas=plantillas,
         registros=registros,
@@ -116,73 +152,66 @@ def pilar(request: HttpRequest, slug: str) -> HttpResponse:
     )
 
 
-@require_safe
-def plantillas(request: HttpRequest) -> HttpResponse:
+def _seccion(request: HttpRequest, lang: str, clave: str, plantilla: str, **extra: Any) -> HttpResponse:
+    c = IDIOMAS[lang]
+    otro = _otro(lang)
+    titulo, descripcion = c.PAGINAS[clave]
+    ruta = c.RUTA + c.SECCIONES[clave]
     return _render(
         request,
+        lang,
+        plantilla,
+        titulo,
+        descripcion,
+        ((titulo, ruta),),
+        otro.RUTA + otro.SECCIONES[clave],
+        **extra,
+    )
+
+
+@require_safe
+def plantillas(request: HttpRequest, lang: str = "es") -> HttpResponse:
+    c = IDIOMAS[lang]
+    return _seccion(
+        request,
+        lang,
+        "plantillas",
         "beaif/catalogo.html",
-        "Plantillas",
-        "Veinte plantillas para aplicar el framework de forma consistente en cada iniciativa de IA.",
-        (("Plantillas", c.RUTA + "plantillas/"),),
         elementos=c.PLANTILLAS,
         etapas=c.ETAPAS,
-        entrada=(
-            "Los documentos corporativos definen cómo actúa la organización. Las plantillas aplican esas "
-            "definiciones a cada iniciativa, siempre con la misma estructura."
-        ),
+        entrada=c.ENTRADAS["plantillas"],
     )
 
 
 @require_safe
-def registros(request: HttpRequest) -> HttpResponse:
-    return _render(
+def registros(request: HttpRequest, lang: str = "es") -> HttpResponse:
+    c = IDIOMAS[lang]
+    return _seccion(
         request,
+        lang,
+        "registros",
         "beaif/catalogo.html",
-        "Registros",
-        "Quince registros permanentes para mantener visibilidad sobre la IA en tu organización.",
-        (("Registros", c.RUTA + "registros/"),),
         elementos=c.REGISTROS,
         etapas=c.ETAPAS,
-        entrada=(
-            "Los registros se mantienen vivos mientras la organización usa IA. Puedes llevarlos en una "
-            "planilla, una plataforma de gobierno, una base de datos o una aplicación interna."
-        ),
+        entrada=c.ENTRADAS["registros"],
     )
 
 
 @require_safe
-def ciclo(request: HttpRequest) -> HttpResponse:
-    return _render(
-        request,
-        "beaif/ciclo.html",
-        "Ciclo de implementación",
-        "Diez pasos permanentes para implementar IA y cuatro etapas para construir la documentación.",
-        (("Ciclo", c.RUTA + "ciclo/"),),
-        pasos=c.PASOS,
-        etapas=c.ETAPAS,
-        pilares=c.PILARES,
+def ciclo(request: HttpRequest, lang: str = "es") -> HttpResponse:
+    c = IDIOMAS[lang]
+    return _seccion(
+        request, lang, "ciclo", "beaif/ciclo.html", pasos=c.PASOS, etapas=c.ETAPAS, pilares=c.PILARES
     )
 
 
 @require_safe
-def estructura(request: HttpRequest) -> HttpResponse:
-    return _render(
-        request,
-        "beaif/estructura.html",
-        "Estructura de cada documento",
-        "Las veinte secciones que comparten los documentos del framework.",
-        (("Estructura", c.RUTA + "estructura/"),),
-        secciones=c.ESTRUCTURA,
-    )
+def estructura(request: HttpRequest, lang: str = "es") -> HttpResponse:
+    return _seccion(request, lang, "estructura", "beaif/estructura.html", secciones=IDIOMAS[lang].ESTRUCTURA)
 
 
 @require_safe
-def referencias(request: HttpRequest) -> HttpResponse:
-    return _render(
-        request,
-        "beaif/referencias.html",
-        "Referencias",
-        "Estándares y marcos internacionales que complementan BEAIF.",
-        (("Referencias", c.RUTA + "referencias/"),),
-        referencias=c.REFERENCIAS,
+def referencias(request: HttpRequest, lang: str = "es") -> HttpResponse:
+    return _seccion(
+        request, lang, "referencias", "beaif/referencias.html", referencias=IDIOMAS[lang].REFERENCIAS
     )

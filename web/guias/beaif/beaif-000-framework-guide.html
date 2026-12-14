@@ -1,0 +1,83 @@
+<!-- hoja -->
+<h2>The essentials on one page</h2>
+<p class="entrada">Implementing AI is not only about adding tools, building agents or automating processes. It requires a strategy that identifies opportunities, manages risks, assigns responsibilities, builds people's skills and measures the value created.</p>
+<div class="tarjetas">
+  <div class="tarjeta"><h3>What it is</h3><p>A catalog of {{ TOTALES.instrumentos }} documentary instruments: {{ TOTALES.documentos }} corporate documents, {{ TOTALES.plantillas }} templates and {{ TOTALES.registros }} registers, organized into {{ TOTALES.pilares }} pillars.</p></div>
+  <div class="tarjeta"><h3>Who it is for</h3><p>Boards, executive teams and the teams leading AI adoption in private companies and public institutions.</p></div>
+  <div class="tarjeta"><h3>How to use it</h3><p>Download the base document, adapt it to your organization and approve it through your own governance model.</p></div>
+  <div class="tarjeta"><h3>What it is not</h3><p>It is not a certification, nor an obligation to produce every document. A small company can combine several into one.</p></div>
+</div>
+<h3 class="subtitulo">What you will find in this guide</h3>
+<ul class="lista">
+  <li><b>The eight pillars</b> and the documents in each one.</li>
+  <li><b>The templates and registers</b> that apply the framework to each initiative.</li>
+  <li><b>The implementation cycle</b> and the recommended order to build the documentation.</li>
+  <li><b>The common structure</b> shared by all documents.</li>
+  <li><b>The international references</b> it is checked against.</li>
+</ul>
+<p class="nota"><b>About languages.</b> This guide is available in English and Spanish. The documents, templates and registers are published in Spanish.</p>
+<!-- hoja -->
+<h2>An agnostic framework</h2>
+<p class="entrada">BEAIF brings together decisions that recur in any organization. That is why it does not depend on who you are or which technology you use.</p>
+<h3 class="subtitulo">It is independent of</h3>
+<ul class="lista">{% for item in INDEPENDENCIA %}<li>{{ item }}.</li>{% endfor %}</ul>
+<h3 class="subtitulo">Framework principles</h3>
+<ul class="lista">{% for principio in PRINCIPIOS_BEAIF %}<li>{{ principio }}</li>{% endfor %}</ul>
+<p class="nota"><b>Documents, templates and registers serve different purposes.</b> Documents set out how the organization acts. Templates apply those definitions to each initiative. Registers keep what happens with AI visible over time.</p>
+<!-- hoja -->
+<h2>Eight pillars</h2>
+<p class="entrada">Each pillar groups four documents and has natural owners within the organization.</p>
+<table>
+  <thead><tr><th>Pillar</th><th>Purpose</th><th>Owners</th></tr></thead>
+  <tbody>{% for pilar in PILARES %}<tr><td><b>{{ pilar.numero }} · {{ pilar.titulo }}</b></td><td>{{ pilar.proposito }}</td><td>{{ pilar.responsables }}</td></tr>{% endfor %}</tbody>
+</table>
+<!-- hoja -->
+<h2>Corporate documents, pillars 01 to 04</h2>
+<p class="entrada">Each document is downloaded separately, in PDF and Word, from blandskron.cl/en/beaif.</p>
+<div class="tarjetas">{% for pilar in PILARES|slice:":4" %}
+  <div class="tarjeta"><h3>{{ pilar.numero }} · {{ pilar.titulo }}</h3><ul class="lista">{% for doc in pilar.documentos %}<li><b>{{ doc.codigo }}</b> {{ doc.titulo }}</li>{% endfor %}</ul></div>{% endfor %}
+</div>
+<!-- hoja -->
+<h2>Corporate documents, pillars 05 to 08</h2>
+<p class="entrada">The topics of each document are listed on its pillar's page.</p>
+<div class="tarjetas">{% for pilar in PILARES|slice:"4:" %}
+  <div class="tarjeta"><h3>{{ pilar.numero }} · {{ pilar.titulo }}</h3><ul class="lista">{% for doc in pilar.documentos %}<li><b>{{ doc.codigo }}</b> {{ doc.titulo }}</li>{% endfor %}</ul></div>{% endfor %}
+</div>
+<!-- hoja -->
+<h2>Twenty templates</h2>
+<p class="entrada">They remain independent of any project until an initiative needs them.</p>
+{% for etapa in ETAPAS %}<h3 class="subtitulo">Stage {{ etapa.numero }} · {{ etapa.titulo }}</h3>
+<ul class="fuentes">{% for t in PLANTILLAS %}{% if t.etapa == etapa.numero %}<li><b>{{ t.codigo }} · {{ t.titulo }}.</b> {{ t.finalidad }}</li>{% endif %}{% endfor %}</ul>
+{% endfor %}
+<!-- hoja -->
+<h2>Fifteen permanent registers</h2>
+<p class="entrada">They provide visibility over everything that happens with AI within the organization.</p>
+<table>
+  <thead><tr><th>Code</th><th>Register</th></tr></thead>
+  <tbody>{% for r in REGISTROS %}<tr><td><b>{{ r.codigo }}</b></td><td>{{ r.titulo }}</td></tr>{% endfor %}</tbody>
+</table>
+<p class="nota"><b>Choose the simplest medium that works.</b> A spreadsheet, a governance platform, a database or an internal application. What matters is that it has an owner and stays up to date.</p>
+<!-- hoja -->
+<h2>Implementation cycle</h2>
+<p class="entrada">All documents support the same cycle. At the end, the organization diagnoses again with what it has learned.</p>
+<ol class="pasos">{% for paso in PASOS %}<li><div><h3>{{ paso.titulo }}</h3>{{ paso.descripcion }}</div></li>{% endfor %}</ol>
+<!-- hoja -->
+<h2>Build order</h2>
+<p class="entrada">It is best not to write all {{ TOTALES.documentos }} documents at once. Each stage adds eight and leaves the organization at a stable point.</p>
+<div class="tarjetas">{% for etapa in ETAPAS %}
+  <div class="tarjeta"><h3>Stage {{ etapa.numero }} · {{ etapa.titulo }}</h3><p>{{ etapa.descripcion }}</p><p class="medir">{% widthratio etapa.numero 1 8 %} of {{ TOTALES.documentos }} documents in total.</p></div>{% endfor %}
+</div>
+<h3 class="subtitulo">OpenAI leadership principles</h3>
+<table>
+  <thead><tr><th>Principle</th><th>How BEAIF addresses it</th><th>Pillars</th></tr></thead>
+  <tbody>{% for p in PRINCIPIOS_OPENAI %}<tr><td><b>{{ p.nombre }}</b></td><td>{{ p.descripcion }}</td><td>{{ p.pilares }}</td></tr>{% endfor %}</tbody>
+</table>
+<!-- hoja -->
+<h2>Structure of each document</h2>
+<p class="entrada">All documents share this base. A policy, a methodology and a technical standard develop it in different depth.</p>
+<ol class="lista">{% for seccion in ESTRUCTURA %}<li>{{ seccion }}.</li>{% endfor %}</ol>
+<!-- hoja -->
+<h2>References</h2>
+<p class="entrada">We check each document against international standards and frameworks. Always review their current version.</p>
+<ul class="fuentes">{% for ref in REFERENCIAS %}<li><b>{{ ref.nombre }}:</b> {{ ref.aplicacion }} <a href="{{ ref.url }}">Official source</a>.</li>{% endfor %}</ul>
+<p class="nota"><b>About the independence of this framework.</b> {{ AVISO_INDEPENDENCIA }} License {{ LICENCIA.0 }}: you may adapt and share these documents with attribution to BLANDSKRON SpA.</p>

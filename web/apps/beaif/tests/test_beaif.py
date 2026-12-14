@@ -1,4 +1,4 @@
-"""BEAIF: consistencia del catálogo, rutas, descargas y avisos (roadmap BE-01 a BE-06)."""
+"""BEAIF: consistencia del catálogo, rutas, descargas y avisos en español e inglés."""
 
 import re
 
@@ -6,6 +6,7 @@ from django.conf import settings
 from django.test import TestCase
 
 from apps.beaif import content as c
+from apps.beaif import content_en as en
 
 SCRIPT_RE = re.compile(r"<script\b.*?</script>", re.DOTALL)
 PLACEHOLDER_RE = re.compile(r"\[[^\]]{3,}\]|\bPENDIENTE\b|\bPOR CONFIRMAR\b", re.IGNORECASE)
@@ -41,7 +42,9 @@ class CatalogoTests(TestCase):
 class DescargasTests(TestCase):
     def test_todo_archivo_publicado_esta_referenciado(self) -> None:
         carpeta = settings.BASE_DIR / "static" / c.CARPETA_ESTATICA
-        esperados = {f"{i.archivo_base}.{ext}" for i in c.todos_los_descargables() for ext, _ in c.FORMATOS}
+        esperados = {
+            f"{i.archivo_base}.{ext}" for i in (*c.todos_los_descargables(), en.GUIA) for ext, _ in c.FORMATOS
+        }
         sobrantes = {p.name for p in carpeta.iterdir()} - esperados
         self.assertFalse(sobrantes, f"Archivos sin referencia en content.py: {sobrantes}")
 
@@ -68,7 +71,12 @@ class RutasTests(TestCase):
                 self.assertEqual(html.count("<h1"), 1)
                 self.assertIn('class="especial-header"', html)
                 self.assertIn('class="sep"', html)
-                self.assertIn("No está afiliado ni respaldado por OpenAI", html)
+                aviso = (
+                    "not affiliated with or endorsed by OpenAI"
+                    if ruta.startswith("/en/")
+                    else ("No está afiliado ni respaldado por OpenAI")
+                )
+                self.assertIn(aviso, html)
                 self.assertIn(f'rel="canonical" href="{settings.SITE_URL}{ruta}"', html)
                 self.assertIsNone(PLACEHOLDER_RE.search(SCRIPT_RE.sub("", html)), ruta)
                 self.assertNotIn("AI Strategy Brief", html)
@@ -100,7 +108,7 @@ class FuentesTests(TestCase):
                 self.assertIsNone(PLACEHOLDER_RE.search(fuente.read_text(encoding="utf-8")))
 
     def test_cada_fuente_corresponde_a_un_descargable(self) -> None:
-        esperados = {i.archivo_base for i in c.todos_los_descargables()}
+        esperados = {i.archivo_base for i in (*c.todos_los_descargables(), en.GUIA)}
         for fuente in (settings.BASE_DIR / "guias" / "beaif").glob("*.html"):
             if not fuente.name.startswith("_") and fuente.stem != "base":
                 self.assertIn(fuente.stem, esperados, fuente.name)
@@ -151,3 +159,47 @@ class FuentesTests(TestCase):
                 esperados = {"xlsx"} if isinstance(item, c.Registro) else {"pdf", "docx"}
                 publicados = {nombre.rsplit(".", 1)[1] for _, _, nombre in item.descargas}
                 self.assertTrue(esperados <= publicados, publicados)
+
+
+class InglesTests(TestCase):
+    """Versión en inglés: páginas y guía 00 en inglés; documentos descargables en español (D-06)."""
+
+    def test_rutas_espejo(self) -> None:
+        self.assertEqual(len(en.rutas_idioma()), len(c.rutas_idioma()))
+        self.assertEqual(set(c.rutas()), {*c.rutas_idioma(), *en.rutas_idioma()})
+
+    def test_idioma_alternativas_y_selector(self) -> None:
+        for ruta_es, ruta_en in zip(c.rutas_idioma(), en.rutas_idioma(), strict=True):
+            for ruta, otra, lang in ((ruta_es, ruta_en, "es-CL"), (ruta_en, ruta_es, "en")):
+                with self.subTest(ruta=ruta):
+                    html = self.client.get(ruta, secure=True).content.decode()
+                    self.assertIn(f'<html lang="{lang}"', html)
+                    self.assertIn(f'hreflang="es" href="{settings.SITE_URL}{ruta_es}"', html)
+                    self.assertIn(f'hreflang="en" href="{settings.SITE_URL}{ruta_en}"', html)
+                    self.assertIn(f'class="especial-idioma especial-idioma-bar" href="{otra}"', html)
+
+    def test_traducciones_completas(self) -> None:
+        self.assertEqual([d.codigo for d in en.DOCUMENTOS], [d.codigo for d in c.DOCUMENTOS])
+        self.assertEqual([d.etapa for d in en.DOCUMENTOS], [d.etapa for d in c.DOCUMENTOS])
+        self.assertEqual(len(en.ESTRUCTURA), len(c.ESTRUCTURA))
+        self.assertEqual(set(en.TEXTOS), set(c.TEXTOS))
+        self.assertEqual(set(en.PAGINAS), set(c.PAGINAS))
+        for es_item, en_item in zip(
+            c.todos_los_descargables()[1:], en.todos_los_descargables()[1:], strict=True
+        ):
+            with self.subTest(codigo=es_item.codigo):
+                self.assertNotEqual(en_item.titulo, es_item.titulo)
+                self.assertEqual(en_item.archivo_base, es_item.archivo_base)
+
+    def test_paginas_en_ingles_descargan_archivos_en_espanol(self) -> None:
+        pilar = en.PILARES[0]
+        html = self.client.get(pilar.url, secure=True).content.decode()
+        self.assertIn(c.DOCUMENTOS[0].archivo_base + ".pdf", html)
+        self.assertIn("downloaded in Spanish", html)
+        self.assertNotIn("Qué aborda", html)
+
+    def test_guia_en_ingles_publicada(self) -> None:
+        self.assertEqual(en.GUIA.archivo_base, "beaif-000-framework-guide")
+        self.assertEqual({e for e, _, _ in en.GUIA.descargas}, {"PDF", "Word"})
+        html = self.client.get(en.RUTA, secure=True).content.decode()
+        self.assertIn("beaif-000-framework-guide.pdf", html)

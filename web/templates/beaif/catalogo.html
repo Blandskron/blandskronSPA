@@ -3,7 +3,7 @@
 <div class="wrap product-copy beaif-ancho">
   <p>{{ entrada }}</p>
   {% for etapa in etapas %}
-  <h2><span class="beaif-num">Etapa {{ etapa.numero }}</span> {{ etapa.titulo }}</h2>
+  <h2><span class="beaif-num">{{ t.etapa }} {{ etapa.numero }}</span> {{ etapa.titulo }}</h2>
   <ul class="beaif-filas">
     {% for item in elementos %}{% if item.etapa == etapa.numero %}
     <li><span class="eyebrow">{{ item.codigo }}</span><span><b>{{ item.titulo }}</b>{% if item.finalidad %} · {{ item.finalidad }}{% endif %}</span>{% include "beaif/_descargas.html" %}</li>

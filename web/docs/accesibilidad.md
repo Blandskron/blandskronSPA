@@ -2,7 +2,7 @@
 
 - **Sitio evaluado:** `blandskron.cl` (proyecto Django en `web/`)
 - **Estándar objetivo:** WCAG 2.2 niveles A y AA
-- **Fecha de verificación:** 2026-12-10
+- **Fecha de verificación:** 2026-12-10; alcance ampliado a KronCode y BEAIF el 2026-12-13
 - **Resultado:** 0 hallazgos abiertos de nivel A o AA · 0 violaciones *serious* o *critical* en `axe-core`
 
 ## Alcance revisado
@@ -12,6 +12,7 @@
 - Tecnología propia (`/tecnologia-propia/`) y Empresa (`/empresa/`)
 - Contacto y confirmación (`/contacto/`, `/contacto/gracias/`)
 - Páginas legales (`/privacidad/`, `/terminos/`, `/accesibilidad/`)
+- KronCode (`/kroncode`, `/en/kroncode` y sus 7 secciones en cada idioma) y BEAIF (`/beaif/`, `/en/beaif/` y sus 13 páginas interiores en cada idioma)
 - Guía visual de componentes (`/_cota/` en `DEBUG=True`) y páginas de error (`403`, `404`, `500`, `503`)
 
 ## Criterios verificados
@@ -28,7 +29,7 @@
 | 2.4.2 Titulado de páginas | A | Cumple | Cada ruta (incluidas las 8 soluciones) define `<title>` y `<meta name="description">` únicos y descriptivos. |
 | 2.4.7 Foco visible | AA | Cumple | `:focus-visible` global con `outline: 2px solid var(--accent-text)` y `outline-offset` en `base.css` y `components.css`. |
 | 2.5.8 Tamaño del objetivo | AA | Cumple | Botones (`min-height: 3.25rem`), chips (`min-height: 2.75rem`), conmutador de tema (`44×44 px`) y enlace flotante de WhatsApp (`48×48 px`) superan el mínimo de `24×24 px`. |
-| 3.1.1 Idioma de la página | A | Cumple | `<html lang="es-CL">` en todas las plantillas base y autónomas (`500`, `503`). |
+| 3.1.1 Idioma de la página | A | Cumple | `<html lang="es-CL">` en las plantillas base y autónomas (`500`, `503`). Las páginas en inglés de KronCode y BEAIF declaran `lang="en"`, y sus selectores de idioma declaran `lang` y `hreflang`. |
 | 3.3.1 / 3.3.2 / 3.3.3 Errores y etiquetas | A/AA | Cumple | `core_forms.widget_accesible` inyecta `aria-invalid="true"` y `aria-describedby`; `#form-error-summary` con `role="alert"` y foco automático en `form.js`; validación funcional sin JS. |
 | 2.3.3 Animación por interacciones | AAA (buena práctica) | Cumple | `prefers-reduced-motion: reduce` pausa el rotador del hero, el marquee de tecnologías, las transiciones y la aparición `.reveal`. |
 
@@ -38,4 +39,4 @@ Esta matriz resume una evaluación propia y no equivale a una certificación WCA
 
 ## Verificación automatizada continua
 
-La suite [`web/tests/e2e/test_e2e_sitio.py`](../tests/e2e/test_e2e_sitio.py) ejecuta **Playwright Chromium** junto a `axe-playwright-python` sobre los 5 anchos (`320`, `390`, `768`, `1024`, `1440` px) × 2 temas (`light`, `dark`), tanto localmente (`python -m pytest tests/e2e`) como en CI ([`.github/workflows/django.yml`](../../.github/workflows/django.yml)).
+Las suites [`test_e2e_sitio.py`](../tests/e2e/test_e2e_sitio.py), [`test_products.py`](../tests/e2e/test_products.py) y [`test_beaif.py`](../tests/e2e/test_beaif.py) ejecutan **Playwright Chromium** junto a `axe-playwright-python` sobre los 5 anchos (`320`, `390`, `768`, `1024`, `1440` px) × 2 temas (`light`, `dark`), tanto localmente (`python -m pytest tests/e2e`) como en CI ([`.github/workflows/django.yml`](../../.github/workflows/django.yml)).

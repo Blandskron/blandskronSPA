@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es-CL" data-theme="dark">
+<html lang="{{ doc.ui.lang|default:'es-CL' }}" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <title>{{ doc.codigo }} · {{ doc.titulo }} | BEAIF · BLANDSKRON SpA</title>
@@ -16,7 +16,7 @@
         <p class="bajada">{{ doc.bajada }}</p>
       </div>
       {% include "components/_separador.html" %}
-      <p class="portada-pie"><span>BEAIF · {{ doc.tipo }} {{ doc.version }} · Licencia {{ doc.licencia }}</span><span>Edición {{ doc.edicion }}</span></p>
+      <p class="portada-pie"><span>BEAIF · {{ doc.tipo }} {{ doc.version }} · {{ doc.ui.licencia }} {{ doc.licencia }}</span><span>{{ doc.ui.edicion }} {{ doc.edicion }}</span></p>
     </div>
   </section>
   {% for hoja in hojas %}
@@ -27,14 +27,14 @@
       {% if forloop.last %}
       <div class="banda">
         <div>
-          <h2>Te ayudamos a adaptarlo a tu organización.</h2>
-          <p>La primera reunión dura 30 minutos. Revisamos tu punto de partida y te proponemos por dónde empezar.</p>
+          <h2>{{ doc.ui.banda_h2 }}</h2>
+          <p>{{ doc.ui.banda_p }}</p>
         </div>
-        <a class="boton" href="https://blandskron.cl/contacto/?necesidad=consultoria">Agendar una reunión</a>
+        <a class="boton" href="https://blandskron.cl/contacto/?necesidad=consultoria">{{ doc.ui.banda_boton }}</a>
       </div>
       {% endif %}
     </div>
-    <p class="pie"><a href="https://blandskron.cl/beaif/">blandskron.cl/beaif</a><span class="folio"></span></p>
+    <p class="pie"><a href="https://blandskron.cl{{ doc.ui.ruta }}">blandskron.cl{{ doc.ui.ruta|slice:":-1" }}</a><span class="folio"></span></p>
   </section>
   {% endfor %}
 </body>

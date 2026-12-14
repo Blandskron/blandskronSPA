@@ -217,7 +217,7 @@ class Exportador:
         nucleo.title = meta["titulo"]
         nucleo.author = "BLANDSKRON SpA"
         nucleo.subject = meta["codigo"]
-        nucleo.keywords = "BEAIF, inteligencia artificial, gobernanza"
+        nucleo.keywords = meta.get("ui", {}).get("palabras", "BEAIF, inteligencia artificial, gobernanza")
         pie = self.doc.sections[0].footer.paragraphs[0]
         pie.text = f"{meta['codigo']} · {meta['titulo']} · BEAIF · {meta['licencia']} · blandskron.cl"
         pie.runs[0].font.size = Pt(8)
