@@ -155,6 +155,7 @@ def generar_beaif(navegador, motor, codigos: tuple[str, ...] = ()) -> list[str]:
             "version": EDICION_BEAIF["version"],
             "edicion": EDICION_BEAIF["edicion"],
             "licencia": c.LICENCIA[0],
+            "ui": UI_BEAIF["es"],
             "pie": (
                 f"BEAIF · {tipo} {EDICION_BEAIF['version']} · Edición {EDICION_BEAIF['edicion']}",
                 f"BLANDSKRON SpA · Licencia {c.LICENCIA[0]} ({c.LICENCIA[1]})",
@@ -171,11 +172,72 @@ def generar_beaif(navegador, motor, codigos: tuple[str, ...] = ()) -> list[str]:
         html = motor.get_template("beaif/base.html").render(Context({"doc": doc, "hojas": hojas}))
         errores += _pdf(navegador, html, item.archivo_base, salida / f"{item.archivo_base}.pdf")
         exportar(doc, hojas, salida / f"{item.archivo_base}.docx", tokens)
+    if not codigos or c.GUIA.codigo in codigos:
+        errores += _guia_en(navegador, motor, salida, tokens, exportar)
+    return errores
+
+
+def _guia_en(navegador, motor, salida: Path, tokens: Path, exportar) -> list[str]:
+    """Guía 00 en inglés (D-06, opción b): mismo diseño con el contexto de content_en."""
+    from apps.beaif import content_en as en
+
+    item = en.GUIA
+    fuente = FUENTES / "beaif" / f"{item.archivo_base}.html"
+    edicion = EDICION_BEAIF["edicion_en"]
+    doc = {
+        "codigo": item.codigo,
+        "titulo": item.titulo,
+        "corto": item.titulo,
+        "eyebrow": "BLANDSKRON Enterprise AI Framework",
+        "bajada": item.finalidad,
+        "tipo": "Guide",
+        "version": EDICION_BEAIF["version"],
+        "edicion": edicion,
+        "licencia": en.LICENCIA[0],
+        "ui": UI_BEAIF["en"],
+        "pie": (
+            f"BEAIF · Guide {EDICION_BEAIF['version']} · {edicion} edition",
+            f"BLANDSKRON SpA · License {en.LICENCIA[0]} ({en.LICENCIA[1]})",
+            en.AVISO_INDEPENDENCIA,
+        ),
+    }
+    base = {k: getattr(en, k) for k in dir(en) if k.isupper()}
+    contexto = Context({**base, "item": item, "doc": doc})
+    hojas = _hojas(motor.from_string(fuente.read_text(encoding="utf-8")).render(contexto))
+    html = motor.get_template("beaif/base.html").render(Context({"doc": doc, "hojas": hojas}))
+    errores = _pdf(navegador, html, item.archivo_base, salida / f"{item.archivo_base}.pdf")
+    exportar(doc, hojas, salida / f"{item.archivo_base}.docx", tokens)
     return errores
 
 
 COLECCIONES = {"guias": generar_guias, "beaif": generar_beaif}
-EDICION_BEAIF = {"version": "1.0", "edicion": "diciembre 2026"}
+EDICION_BEAIF = {"version": "1.0", "edicion": "diciembre 2026", "edicion_en": "December 2026"}
+UI_BEAIF = {
+    "es": {
+        "lang": "es-CL",
+        "licencia": "Licencia",
+        "edicion": "Edición",
+        "banda_h2": "Te ayudamos a adaptarlo a tu organización.",
+        "banda_p": (
+            "La primera reunión dura 30 minutos. Revisamos tu punto de partida y te proponemos "
+            "por dónde empezar."
+        ),
+        "banda_boton": "Agendar una reunión",
+        "ruta": "/beaif/",
+    },
+    "en": {
+        "lang": "en",
+        "licencia": "License",
+        "edicion": "Edition",
+        "banda_h2": "We help you adapt it to your organization.",
+        "banda_p": (
+            "The first meeting takes 30 minutes. We review your starting point and suggest where to begin."
+        ),
+        "banda_boton": "Book a meeting",
+        "ruta": "/en/beaif/",
+        "palabras": "BEAIF, artificial intelligence, governance",
+    },
+}
 
 
 def generar(colecciones: list[str]) -> int:

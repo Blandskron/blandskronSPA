@@ -26,16 +26,12 @@ class DocumentacionYEnlacesMarkdownTests(SimpleTestCase):
 
     def test_enlaces_de_toda_la_documentacion_resuelven(self) -> None:
         repo_root = settings.BASE_DIR.parent
-        docs = (
-            repo_root / "README.md",
-            repo_root / "AGENTS.md",
-            settings.BASE_DIR / "README.md",
-            settings.BASE_DIR / "docs" / "accesibilidad.md",
-            settings.BASE_DIR / "docs" / "despliegue.md",
-            settings.BASE_DIR / "docs" / "roadmap-kroncode-beaif.md",
-        )
+        ignorar = {".git", ".venv", "node_modules", "staticfiles", "test-results", ".claude"}
+        docs = [p for p in repo_root.rglob("*.md") if not ignorar & set(p.relative_to(repo_root).parts)]
+        self.assertGreaterEqual(len(docs), 9)
         for doc in docs:
-            self._assert_markdown_links_resolve(doc)
+            with self.subTest(doc=str(doc.relative_to(repo_root))):
+                self._assert_markdown_links_resolve(doc)
 
     def test_skill_sistema_visual_v2_bajo_120_lineas_y_enlaces_validos(self) -> None:
         repo_root = settings.BASE_DIR.parent

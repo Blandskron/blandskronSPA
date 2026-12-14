@@ -1,28 +1,28 @@
 {% extends "beaif/_base.html" %}
-{% block titulo %}<span class="beaif-num">Pilar {{ pilar.numero }}</span> {{ pilar.titulo }}{% endblock %}
+{% block titulo %}<span class="beaif-num">{{ t.pilar }} {{ pilar.numero }}</span> {{ pilar.titulo }}{% endblock %}
 {% block cuerpo %}
 <div class="wrap product-copy beaif-ancho">
-  <p class="beaif-meta"><b>Responsables:</b> {{ pilar.responsables }}</p>
-  <h2>Documentos corporativos</h2>
+  <p class="beaif-meta"><b>{{ t.responsables }}</b> {{ pilar.responsables }}</p>
+  <h2>{{ t.documentos_h2 }}</h2>
   <ul class="beaif-docs">
     {% for doc in pilar.documentos %}
     <li class="beaif-doc">
       <span class="eyebrow">{{ doc.codigo }}</span>
       <h3>{{ doc.titulo }}</h3>
-      <p class="beaif-meta">Qué aborda</p>
+      <p class="beaif-meta">{{ t.aborda }}</p>
       <ul class="beaif-chips">{% for tema in doc.temas %}<li>{{ tema|capfirst }}</li>{% endfor %}</ul>
       {% include "beaif/_descargas.html" with item=doc %}
     </li>
     {% endfor %}
   </ul>
-  <h2>Plantillas y registros de la misma etapa</h2>
+  <h2>{{ t.relacionados_h2 }}</h2>
   <ul class="beaif-filas">
     {% for item in plantillas %}<li><span class="eyebrow">{{ item.codigo }}</span><span>{{ item.titulo }}</span>{% include "beaif/_descargas.html" %}</li>{% endfor %}
     {% for item in registros %}<li><span class="eyebrow">{{ item.codigo }}</span><span>{{ item.titulo }}</span>{% include "beaif/_descargas.html" %}</li>{% endfor %}
   </ul>
-  <nav class="beaif-paginacion" aria-label="Pilares">
-    {% if anterior %}{% include "especial/_enlace.html" with href=anterior.url texto="← Pilar "|add:anterior.numero|add:" · "|add:anterior.titulo %}{% else %}<span></span>{% endif %}
-    {% if siguiente %}{% include "especial/_enlace.html" with href=siguiente.url texto="Pilar "|add:siguiente.numero|add:" · "|add:siguiente.titulo|add:" →" %}{% endif %}
+  <nav class="beaif-paginacion" aria-label="{{ t.paginacion_aria }}">
+    {% if anterior %}{% include "especial/_enlace.html" with href=anterior.url texto="← "|add:t.pilar|add:" "|add:anterior.numero|add:" · "|add:anterior.titulo %}{% else %}<span></span>{% endif %}
+    {% if siguiente %}{% include "especial/_enlace.html" with href=siguiente.url texto=t.pilar|add:" "|add:siguiente.numero|add:" · "|add:siguiente.titulo|add:" →" %}{% endif %}
   </nav>
 </div>
 {% endblock %}

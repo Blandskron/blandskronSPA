@@ -1,0 +1,120 @@
+<!-- hoja -->
+<h2>Resumen ejecutivo</h2>
+<p class="entrada">Una solución de inteligencia artificial pasa por etapas: de una idea a un experimento, de un piloto a la operación y, algún día, al retiro. Esta metodología define esas etapas, qué se entrega en cada una y quién decide si se avanza.</p>
+<div class="tarjetas">
+  <div class="tarjeta"><h3>Propósito</h3><p>Avanzar rápido donde el riesgo es bajo y con cuidado donde es alto, sin saltarse las decisiones que importan.</p></div>
+  <div class="tarjeta"><h3>Alcance</h3><p>Toda solución priorizada según el AI-017, sea desarrollo propio, adaptación de una herramienta o servicio de un proveedor.</p></div>
+</div>
+<h3 class="subtitulo">Objetivos de esta metodología</h3>
+<ul class="lista">
+  <li>Definir diez etapas, desde el descubrimiento hasta el retiro.</li>
+  <li>Fijar entregables y puntos de decisión entre etapas.</li>
+  <li>Ajustar el rigor a la clase de riesgo (AI-006).</li>
+  <li>Dejar trazabilidad de cada decisión en el REG-009.</li>
+</ul>
+<p class="nota"><b>Detener también es un buen resultado.</b> Una solución que no supera una etapa se detiene y deja sus aprendizajes en el TPL-018.</p>
+<!-- hoja -->
+<h2>Definiciones, principios y roles</h2>
+<table>
+  <thead><tr><th>Término</th><th>Definición</th></tr></thead>
+  <tbody>
+    <tr><td><b>Prueba de concepto</b></td><td>Experimento acotado que demuestra si la técnica funciona con datos reales.</td></tr>
+    <tr><td><b>Producto mínimo viable</b></td><td>Primera versión usable que entrega valor a un grupo reducido.</td></tr>
+    <tr><td><b>Piloto</b></td><td>Uso real controlado, con usuarios y procesos reales, medido contra una línea base.</td></tr>
+    <tr><td><b>Punto de decisión</b></td><td>Momento en que el nivel que autoriza decide continuar, ajustar o detener.</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Principios</h3>
+<ul class="lista">
+  <li><b>Aprender barato.</b> Las preguntas más inciertas se responden en las etapas más tempranas.</li>
+  <li><b>Rigor proporcional.</b> Más controles a mayor riesgo, no a mayor tamaño.</li>
+  <li><b>Decisiones explícitas.</b> Ninguna solución avanza por inercia.</li>
+  <li><b>Retiro planificado.</b> Toda solución tiene un final previsto.</li>
+</ul>
+<h3 class="subtitulo">Roles y responsabilidades</h3>
+<table>
+  <thead><tr><th>Rol</th><th>Responsabilidad</th></tr></thead>
+  <tbody>
+    <tr><td><b>Dueño de producto</b></td><td>Conduce la solución y presenta en cada punto de decisión.</td></tr>
+    <tr><td><b>Equipo de solución</b></td><td>Construye, prueba y documenta.</td></tr>
+    <tr><td><b>Nivel que autoriza</b></td><td>Decide en cada punto según el AI-006.</td></tr>
+  </tbody>
+</table>
+<!-- hoja -->
+<h2>Etapas: del descubrimiento al piloto</h2>
+<table>
+  <thead><tr><th>Etapa</th><th>Pregunta que responde</th><th>Entregables</th></tr></thead>
+  <tbody>
+    <tr><td><b>1 · Descubrimiento</b></td><td>¿Cuál es el problema y vale la pena resolverlo?</td><td>Lienzo de caso de uso (TPL-001).</td></tr>
+    <tr><td><b>2 · Diseño</b></td><td>¿Cómo sería la solución y qué riesgos tiene?</td><td>Acta de constitución (TPL-009), evaluación de riesgos (TPL-004) e impacto (TPL-005).</td></tr>
+    <tr><td><b>3 · Experimentación</b></td><td>¿Qué enfoque técnico funciona mejor?</td><td>Comparación de alternativas y de modelos (TPL-008).</td></tr>
+    <tr><td><b>4 · Prueba de concepto</b></td><td>¿Funciona con datos reales?</td><td>Resultados frente al plan de evaluación (TPL-011).</td></tr>
+    <tr><td><b>5 · Producto mínimo viable</b></td><td>¿Lo pueden usar personas reales?</td><td>Versión usable, supervisión humana definida (TPL-012).</td></tr>
+    <tr><td><b>6 · Piloto</b></td><td>¿Entrega el valor esperado en condiciones reales?</td><td>Plan de piloto (TPL-010) y resultados contra la línea base.</td></tr>
+  </tbody>
+</table>
+<p>En soluciones de riesgo bajo, las etapas 3 a 5 pueden combinarse. En riesgo alto, cada etapa tiene su propio punto de decisión.</p>
+<!-- hoja -->
+<h2>Etapas: de la validación al retiro</h2>
+<table>
+  <thead><tr><th>Etapa</th><th>Pregunta que responde</th><th>Entregables</th></tr></thead>
+  <tbody>
+    <tr><td><b>7 · Validación</b></td><td>¿Cumple los criterios de aceptación y los controles?</td><td>Informe de evaluación (AI-019) y caso de negocio actualizado (TPL-002).</td></tr>
+    <tr><td><b>8 · Producción</b></td><td>¿Está lista para operar?</td><td>Lista de verificación de despliegue (TPL-013), plan de adopción (TPL-015), alta en el REG-001.</td></tr>
+    <tr><td><b>9 · Escalamiento</b></td><td>¿Conviene extenderla a otras áreas o volúmenes?</td><td>Informe de retorno (TPL-016) y análisis de capacidad (AI-028).</td></tr>
+    <tr><td><b>10 · Retiro</b></td><td>¿Ya no aporta valor o hay una mejor alternativa?</td><td>Plan de retiro (TPL-020) y lecciones aprendidas (TPL-018).</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Señales para considerar el retiro</h3>
+<ul class="lista">
+  <li>El valor medido cae bajo lo comprometido de forma sostenida.</li>
+  <li>El proveedor o el modelo dejarán de tener soporte.</li>
+  <li>El proceso de negocio cambió y la solución ya no encaja.</li>
+  <li>Aparece un riesgo que no se puede controlar a un costo razonable.</li>
+</ul>
+<!-- hoja -->
+<h2>Puntos de decisión</h2>
+<table>
+  <thead><tr><th>Punto</th><th>Entre etapas</th><th>Decide</th></tr></thead>
+  <tbody>
+    <tr><td><b>Iniciar</b></td><td>Descubrimiento → Diseño</td><td>Liderazgo de IA con el área dueña.</td></tr>
+    <tr><td><b>Invertir</b></td><td>Diseño → Experimentación</td><td>Según monto y clase de riesgo (AI-006).</td></tr>
+    <tr><td><b>Pilotear</b></td><td>Producto mínimo viable → Piloto</td><td>Comité de IA en riesgo medio o alto.</td></tr>
+    <tr><td><b>Operar</b></td><td>Validación → Producción</td><td>Comité de IA, con seguridad y privacidad conformes.</td></tr>
+    <tr><td><b>Escalar</b></td><td>Producción → Escalamiento</td><td>Comité de IA con finanzas.</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Resultado de cada punto</h3>
+<ul class="lista revisar">
+  <li>Continuar: se cumple lo esperado.</li>
+  <li>Ajustar: continúa con cambios y plazo para revisarlos.</li>
+  <li>Detener: se cierra y se documentan los aprendizajes.</li>
+</ul>
+<p>Cada decisión se registra en el REG-009 y el estado se actualiza en el REG-007.</p>
+<!-- hoja -->
+<h2>Controles, indicadores y riesgos</h2>
+<table>
+  <thead><tr><th>Control</th><th>Evidencia</th><th>Frecuencia</th></tr></thead>
+  <tbody>
+    <tr><td><b>Entregables por etapa</b></td><td>Plantillas completas y archivadas.</td><td>Por etapa</td></tr>
+    <tr><td><b>Decisiones registradas</b></td><td>REG-009 con cada punto de decisión.</td><td>Por punto</td></tr>
+    <tr><td><b>Estado del portafolio</b></td><td>REG-007 conciliado con las soluciones en curso.</td><td>Mensual</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Indicadores de cumplimiento</h3>
+<table>
+  <thead><tr><th>Indicador</th><th>Fórmula</th><th>Línea base</th></tr></thead>
+  <tbody>
+    <tr><td><b>Paso a producción</b></td><td>Pilotos que llegan a producción ÷ pilotos terminados</td><td>Primer año</td></tr>
+    <tr><td><b>Tiempo de ciclo</b></td><td>Días entre el inicio y la producción, por clase de riesgo</td><td>Primer año</td></tr>
+    <tr><td><b>Decisiones a tiempo</b></td><td>Puntos de decisión realizados en la fecha prevista ÷ puntos previstos</td><td>Primer semestre</td></tr>
+  </tbody>
+</table>
+<h3 class="subtitulo">Riesgos que mitiga</h3>
+<ul class="lista">
+  <li>Pilotos eternos que nunca llegan a producción ni se cierran.</li>
+  <li>Soluciones en operación sin controles ni dueño.</li>
+  <li>Sistemas que nadie retira cuando dejan de servir.</li>
+</ul>
+<!-- hoja -->
+{% include "beaif/_cierre.html" with aprueba="el comité de IA" rel="AI-006 AI-017 AI-019 AI-020 AI-028 TPL-001 TPL-009 TPL-010 TPL-011 TPL-013 TPL-018 TPL-020 REG-007 REG-009" refs="ISO/IEC 42001|NIST AI RMF|ITIL" revision="Se revisa una vez al año." %}

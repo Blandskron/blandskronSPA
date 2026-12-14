@@ -61,4 +61,6 @@ Estado comprobado con peticiones HTTP el 12 de diciembre de 2026. Repite la list
 - [x] `/_cota/` responde `404` con `DJANGO_DEBUG=false`.
 - [ ] Envío de prueba en `/contacto/` crea `Lead` en `/panel-bsk/` y entrega acuse + notificación por SMTP. Revisa el acuse en Gmail y Outlook.
 - [ ] El cron mensual de `purgar_leads` está programado. La política de privacidad compromete esta anonimización.
+- [ ] `/kroncode`, `/en/kroncode`, `/beaif/` y `/en/beaif/` responden `200`, sin sesión, con `canonical` y `hreflang` correctos. KronCode tiene pasos adicionales en [su guía](kroncode/README.md#mantenimiento-y-validación).
+- [ ] Las descargas de `/static/beaif/` responden `200`: guía 00 en español y en inglés, un PDF, un DOCX y un XLSX.
 - [ ] Enviar `https://blandskron.cl/sitemap.xml` en Google Search Console.

@@ -66,7 +66,7 @@ class CoberturaRutasPublicasTests(TestCase):
                 self._verificar_cabeceras_seguridad(resp, ruta)
 
                 html = resp.content.decode("utf-8")
-                self.assertIn('<html lang="es-CL"', html)
+                self.assertIn('<html lang="en"' if ruta.startswith("/en/") else '<html lang="es-CL"', html)
                 self.assertRegex(html, r"<title>[^<]+</title>")
                 self.assertRegex(html, r'<meta name="description" content="[^"]+">')
                 self.assertRegex(html, r'<link rel="canonical" href="https://blandskron\.cl/[^"]*">')

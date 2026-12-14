@@ -1,0 +1,45 @@
+<!-- hoja -->
+{% include "beaif/_ficha.html" with origen="AI-007 Marco ético y de IA responsable y el AI-016 Estándar de automatización y sistemas agénticos" %}
+<h3 class="subtitulo">1. Solución</h3>
+<div class="campos">
+  <p class="campo">Solución o agente</p>
+  <p class="campo">Decisiones o acciones que produce</p>
+  <p class="campo">Personas afectadas por esas decisiones</p>
+</div>
+<!-- hoja -->
+<h2>Modelo de supervisión</h2>
+<h3 class="subtitulo">2. Tipo de supervisión</h3>
+<ul class="lista revisar">
+  <li>Revisión previa: una persona aprueba cada resultado antes de usarlo.</li>
+  <li>Revisión por excepción: una persona revisa los casos marcados o dudosos.</li>
+  <li>Revisión posterior: una persona revisa una muestra de lo ejecutado.</li>
+</ul>
+<h3 class="subtitulo">3. Puntos de control</h3>
+<table class="control">
+  <thead><tr><th>Decisión o acción</th><th>Quién supervisa</th><th>Cuándo</th><th>Puede revertir</th></tr></thead>
+  <tbody><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr></tbody>
+</table>
+<h3 class="subtitulo">4. Condiciones para que la supervisión sea real</h3>
+<ul class="lista revisar">
+  <li>La persona supervisora tiene la competencia y el tiempo para revisar.</li>
+  <li>Ve la información necesaria para entender el resultado.</li>
+  <li>Puede rechazar o corregir sin consecuencias negativas.</li>
+  <li>Se mide la tasa de rechazos para detectar aprobaciones automáticas.</li>
+</ul>
+<!-- hoja -->
+<h2>Escalamiento y seguimiento</h2>
+<div class="campos">
+  <p class="campo">Cuándo se escala un caso y a quién</p>
+  <p class="campo">Cómo puede una persona afectada pedir revisión humana</p>
+  <p class="campo">Cómo se detiene la solución (AI-016)</p>
+</div>
+<h3 class="subtitulo">5. Indicadores de supervisión</h3>
+<table class="control">
+  <thead><tr><th>Indicador</th><th>Valor esperado</th><th>Frecuencia de revisión</th></tr></thead>
+  <tbody>
+    <tr><td>Tasa de rechazo o corrección</td><td></td><td></td></tr>
+    <tr><td>Tiempo de revisión por caso</td><td></td><td></td></tr>
+    <tr><td>Casos escalados</td><td></td><td></td></tr>
+  </tbody>
+</table>
+{% include "beaif/_firmas.html" %}

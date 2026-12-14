@@ -25,6 +25,8 @@ Capturas del sitio en Docker a 1440 px, en los temas claro y oscuro. Abre cada i
 - **Portada corporativa (`/`):** hero con diagrama de arquitectura *Agente + RAG*, 8 líneas de solución, pilares y ciclo de vida de IA agéntica, 6 industrias con pestañas accesibles WAI-ARIA, 4 modelos de prestación TI, plataformas de Blandskron Lab, certificaciones verificables, tres guías gratuitas en PDF, talento y formulario de contacto real.
 - **Catálogo de soluciones (`/servicios/` y `/servicios/<slug>/`):** 8 páginas dedicadas con alcance técnico, entregables, etapas de ejecución, preguntas frecuentes y llamado a la acción con preselección en `/contacto/?necesidad=<clave>`.
 - **Blandskron Lab (`/tecnologia-propia/`):** catálogo de los 7 proyectos propios y abiertos (**Agnara**, **KronDocs**, **KronFlow**, **KronShield**, **KronForge**, **KronLearn** y **KronPlan**).
+- **KronCode (`/kroncode` y `/en/kroncode`):** sección de producto bilingüe con descargas sincronizadas desde GitHub Releases, documentación, soporte, seguridad y textos legales. Mantenimiento en [`web/docs/kroncode/README.md`](web/docs/kroncode/README.md).
+- **BEAIF (`/beaif/` y `/en/beaif/`):** BLANDSKRON Enterprise AI Framework, con 8 pilares, 32 documentos base, 20 plantillas y 15 registros descargables en PDF, Word y Excel, bajo licencia CC BY 4.0. Las páginas y la guía 00 también están en inglés. Mantenimiento en [`web/docs/beaif/README.md`](web/docs/beaif/README.md).
 - **Casos de clientes (`/casos/`):** gestionados en el admin de Django con restricción de integridad (`publicado ⇒ autorizado_por_cliente`); la sección y sus rutas permanecen ocultas mientras haya menos de 2 casos publicados y autorizados.
 - **Empresa y páginas legales:** `/empresa/`, `/privacidad/`, `/terminos/`, `/accesibilidad/` y páginas de error `403`, `404`, `500` (autónoma sin BD) y `503`.
 - **Captación comercial (`/contacto/`):** modelo `Lead` con exportación CSV segura en admin, flujo PRG (`/contacto/gracias/`), protecciones anti-spam (CSRF, honeypot, marca temporal firmada ≥ 3 s, límite 5/hora por hash HMAC de IP), correos SMTP tolerantes a fallos (acuse con identidad de marca y notificación interna), botón de WhatsApp configurable por entorno y comando de retención `purgar_leads` (24 meses).
@@ -41,7 +43,7 @@ Usa `develop` como base para el trabajo diario. Integra los cambios en `main` me
 
 | Ruta | Contenido |
 | --- | --- |
-| [`web/`](web/README.md) | Aplicación Django: `config/`, `apps/` (`core`, `servicios`, `casos`, `contacto`), `templates/`, `static/`, `tests/e2e/` y `docs/`. |
+| [`web/`](web/README.md) | Aplicación Django: `config/`, `apps/` (`core`, `servicios`, `products`, `beaif`, `casos`, `contacto`), `guias/`, `templates/`, `static/`, `tests/e2e/` y `docs/`. |
 | [`AGENTS.md`](AGENTS.md) | Guía principal para agentes de código: arquitectura, reglas firmes, comandos y definición de hecho. |
 | [`.agents/skills/blandskron-cl-v2/SKILL.md`](.agents/skills/blandskron-cl-v2/SKILL.md) | Skill compacto del sistema de diseño, tokens CSS, componentes y reglas CSP. |
 | [`web/docs/despliegue.md`](web/docs/despliegue.md) | Checklist paso a paso para Docker, cPanel / Phusion Passenger y verificación postlanzamiento. |
@@ -80,17 +82,7 @@ npm ci --ignore-scripts
 npm test
 ```
 
-Desde `web/` (en Windows 11 invoca siempre a través de `.\.venv\Scripts\python.exe -m <módulo>`):
-
-```sh
-python -m ruff check .
-python -m ruff format --check .
-python manage.py check --deploy
-python manage.py makemigrations --check --dry-run
-python manage.py collectstatic --noinput
-python -m pytest apps
-python -m pytest tests/e2e
-```
+Los controles de Django (Ruff, `check --deploy`, migraciones, `collectstatic`, `pytest apps` y `pytest tests/e2e`) se ejecutan desde `web/`, como indica [`web/README.md`](web/README.md#calidad-y-pruebas).
 
 ---
 
