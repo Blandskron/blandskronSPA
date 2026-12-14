@@ -2,14 +2,16 @@
 
 Aplicación web comercial de **BLANDSKRON SpA** (`https://blandskron.cl`), construida con **Python 3.13** y **Django 6.0.11**.
 
-Consulta la [guía de KronCode](docs/kroncode/README.md) para la auditoría de privacidad, los enlaces de las tiendas y la sincronización de versiones.
+Secciones especiales: la [guía de KronCode](docs/kroncode/README.md) cubre la auditoría de privacidad, los enlaces de las tiendas y la sincronización de versiones. La [guía de BEAIF](docs/beaif/README.md) cubre las decisiones, la versión en inglés y la generación de documentos.
 
 ## Estructura
 
 - [`config/`](config/settings.py): configuración por entorno, rutas raíz, middleware CSP estricta y redirección `www` → canónico ([`config/security.py`](config/security.py)), validación E.164 de WhatsApp ([`config/whatsapp.py`](config/whatsapp.py)), context processor `SITIO` ([`config/context_processors.py`](config/context_processors.py)) y WSGI/ASGI.
 - `apps/core/`: portada (`/`), `/empresa/`, páginas legales (`/privacidad/`, `/terminos/`, `/accesibilidad/`), manejadores `403`/`404`/`500` (autónoma sin BD) y `503`, SEO JSON-LD ([`apps/core/seo.py`](apps/core/seo.py)), archivos técnicos (`/sitemap.xml`, `/robots.txt`, `/llms.txt`, `/humans.txt`, `/.well-known/security.txt`), redirecciones `301` de rutas `.html` legadas y guía visual `/_cota/` (solo con `DEBUG=True`).
 - `apps/servicios/`: contenido estructurado ([`apps/servicios/content.py`](apps/servicios/content.py)) con las 8 soluciones, arquitectura Agente + RAG, 6 industrias, 4 modelos TI y 7 plataformas de Blandskron Lab; vistas `/servicios/`, `/servicios/<slug>/` y `/tecnologia-propia/`.
-- `guias/`: fuentes HTML y CSS de las tres guías descargables de la portada. [`guias/generar.py`](guias/generar.py) las convierte en PDF con los tokens del sitio y los guarda en `static/guias/`.
+- `apps/products/`: KronCode bilingüe en `/kroncode` y `/en/kroncode`, con el catálogo de productos y la sincronización de versiones (`python -m apps.products.releases`).
+- `apps/beaif/`: BEAIF en `/beaif/` y `/en/beaif/`, con contenido en `content.py` y `content_en.py`.
+- `guias/`: fuentes HTML y CSS de las tres guías descargables de la portada y de los documentos de BEAIF (`guias/beaif/`). [`guias/generar.py`](guias/generar.py) produce los archivos con los tokens del sitio: genera en `static/guias/` los PDF de las guías y en `static/beaif/` los PDF, DOCX y XLSX de BEAIF.
 - `apps/casos/`: modelo `Caso` con restricción `publicado ⇒ autorizado_por_cliente`, admin y vistas `/casos/` y `/casos/<slug>/` (`404` y sección oculta en portada mientras haya `< 2` casos publicados).
 - `apps/contacto/`: modelo `Lead` con admin y exportación CSV UTF-8 con BOM sanitizada, `ContactoForm` con anti-spam ([`services.py`](apps/contacto/services.py)), vistas PRG `/contacto/` y `/contacto/gracias/`, correos SMTP tolerantes a fallos ([`emails.py`](apps/contacto/emails.py); el acuse integra el logo y el separador de `apps/contacto/assets/` y toma los colores de `tokens.css`) y comando `purgar_leads` (retención 24 meses).
 - `templates/`, `static/`, `tests/e2e/` y `docs/`: plantillas HTML semánticas, CSS por capas ([`static/css/tokens.css`](static/css/tokens.css), [`static/css/base.css`](static/css/base.css), [`static/css/components.css`](static/css/components.css), [`static/css/pages.css`](static/css/pages.css)), fuentes WOFF2 autohospedadas ([`static/fonts/README.md`](static/fonts/README.md)), sprite SVG ([`static/icons/sprite.svg`](static/icons/sprite.svg)), activos de marca (incluida `static/brand/social.png`), suite Playwright + axe-core, auditoría [`docs/accesibilidad.md`](docs/accesibilidad.md) y checklist [`docs/despliegue.md`](docs/despliegue.md).
@@ -90,8 +92,10 @@ $py = ".\.venv\Scripts\python.exe"
 Los textos viven en [`guias/`](guias/generar.py) y los PDF se versionan en `static/guias/`. Después de editar una guía, `tokens.css` o las fuentes, vuelve a generarlas y revisa el resultado:
 
 ```powershell
-.\.venv\Scripts\python.exe guias\generar.py
+.\.venv\Scripts\python.exe guias\generar.py guias
 ```
+
+Para BEAIF usa `guias\generar.py beaif [códigos]`. El procedimiento está en la [guía de BEAIF](docs/beaif/README.md#generar-y-revisar).
 
 El comando avisa si el contenido de una hoja no cabe. La guía de adopción menciona productos y fechas de Anthropic, OpenAI y Google: revísala cada trimestre y actualiza la edición de la portada en `guias/base.html`.
 

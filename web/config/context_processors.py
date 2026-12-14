@@ -8,7 +8,7 @@ from django.http import HttpRequest
 from django.utils import timezone
 from django.utils.functional import SimpleLazyObject
 
-# Domicilio comercial confirmado por la empresa (roadmap D-01, 13-12-2026).
+# Domicilio comercial confirmado por la empresa (decisión del 13-12-2026).
 DIRECCION = "Morandé 835, piso 11, oficina 1107"
 COMUNA = "Santiago"
 

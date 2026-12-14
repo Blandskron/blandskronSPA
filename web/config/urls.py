@@ -14,6 +14,7 @@ urlpatterns = [
     path("casos/", include("apps.casos.urls")),
     path("contacto/", include("apps.contacto.urls")),
     path("beaif/", include("apps.beaif.urls")),
+    path("en/beaif/", include("apps.beaif.urls_en")),
 ]
 
 handler403 = "apps.core.views.error_403"

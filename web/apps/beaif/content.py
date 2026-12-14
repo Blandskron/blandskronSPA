@@ -1,10 +1,10 @@
 """Contenido de BLANDSKRON Enterprise AI Framework (BEAIF).
 
-Fuentes verificadas el 13 de diciembre de 2026 (roadmap D-05). Las descripciones son propias de
-BLANDSKRON SpA; los nombres de terceros se citan solo como referencia.
+Fuentes verificadas el 13 de diciembre de 2026 (decisión D-05 en docs/beaif/README.md).
+Las descripciones son propias de BLANDSKRON SpA; los nombres de terceros se citan solo como referencia.
 """
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from functools import cache
 
 from django.conf import settings
@@ -33,10 +33,12 @@ def archivos_publicados() -> frozenset[str]:
 class _Descargable:
     codigo: str
     titulo: str
+    original: str
 
     @property
     def archivo_base(self) -> str:
-        return slugify(f"{self.codigo} {self.titulo}")
+        """Nombre de archivo. Las traducciones guardan en `original` el título español del archivo."""
+        return slugify(f"{self.codigo} {self.original or self.titulo}")
 
     @property
     def descargas(self) -> tuple[tuple[str, str, str], ...]:
@@ -56,6 +58,7 @@ class Documento(_Descargable):
     titulo: str
     temas: tuple[str, ...]
     etapa: int
+    original: str = field(default="", compare=False)
 
 
 @dataclass(frozen=True)
@@ -64,6 +67,7 @@ class Plantilla(_Descargable):
     titulo: str
     finalidad: str
     etapa: int
+    original: str = field(default="", compare=False)
 
 
 @dataclass(frozen=True)
@@ -71,6 +75,7 @@ class Registro(_Descargable):
     codigo: str
     titulo: str
     etapa: int
+    original: str = field(default="", compare=False)
 
 
 @dataclass(frozen=True)
@@ -81,10 +86,11 @@ class Pilar:
     proposito: str
     responsables: str
     documentos: tuple[Documento, ...]
+    prefijo: str = field(default=RUTA + "pilares/", compare=False)
 
     @property
     def url(self) -> str:
-        return f"{RUTA}pilares/{self.slug}/"
+        return f"{self.prefijo}{self.slug}/"
 
 
 @dataclass(frozen=True)
@@ -670,11 +676,175 @@ def relacionados(pilar: Pilar) -> tuple[tuple[Plantilla, ...], tuple[Registro, .
     )
 
 
+SECCIONES = {
+    "plantillas": "plantillas/",
+    "registros": "registros/",
+    "ciclo": "ciclo/",
+    "estructura": "estructura/",
+    "referencias": "referencias/",
+}
+
+
+def rutas_idioma() -> tuple[str, ...]:
+    return (RUTA, *(p.url for p in PILARES), *(RUTA + s for s in SECCIONES.values()))
+
+
 def rutas() -> tuple[str, ...]:
-    """Rutas públicas de BEAIF para sitemap, pruebas y llms.txt."""
-    secciones = ("plantillas/", "registros/", "ciclo/", "estructura/", "referencias/")
-    return (RUTA, *(p.url for p in PILARES), *(RUTA + s for s in secciones))
+    """Rutas públicas de BEAIF en español e inglés para sitemap, pruebas y llms.txt."""
+    from apps.beaif import content_en
+
+    return (*rutas_idioma(), *content_en.rutas_idioma())
 
 
 def todos_los_descargables():
     return (GUIA, *DOCUMENTOS, *PLANTILLAS, *REGISTROS)
+
+
+TEXTOS: dict[str, str] = {
+    "lang": "es",
+    "inicio": "Inicio",
+    "volver": "← BEAIF",
+    "pilar": "Pilar",
+    "etapa": "Etapa",
+    "aviso_aria": "Aviso de independencia",
+    "licencia_antes": "Documentos bajo licencia",
+    "licencia_despues": ". Puedes adaptarlos y compartirlos citando a BLANDSKRON SpA.",
+    "nota_idioma": "",
+    # Portada
+    "eyebrow": "Liderazgo en IA · BEAIF",
+    "descargar_guia": "Descargar la guía del framework",
+    "ver_pilares": "Ver los pilares",
+    "agnostico_eyebrow": "Un marco agnóstico",
+    "agnostico_h2": "Implementar IA es una decisión de organización, no solo de tecnología.",
+    "agnostico_p1": (
+        "Incorporar herramientas, desarrollar agentes o automatizar procesos no basta. Una estrategia de IA "
+        "identifica oportunidades, gestiona riesgos, asigna responsabilidades, desarrolla capacidades en las "
+        "personas y mide el valor que genera."
+    ),
+    "agnostico_p2": (
+        "BEAIF reúne esas decisiones en documentos transversales que puedes reutilizar en cada iniciativa, "
+        "sin partir de cero. Es independiente de:"
+    ),
+    "pilares_eyebrow": "Ocho pilares",
+    "pilares_h2": f"{TOTALES['documentos']} documentos corporativos en {TOTALES['pilares']} pilares.",
+    "documentos_n": "documentos",
+    "cifras_aria": "El framework en cifras",
+    "cifra_pilares": "Pilares",
+    "cifra_documentos": "Documentos",
+    "cifra_plantillas": "Plantillas",
+    "cifra_registros": "Registros",
+    "cifra_instrumentos": "Instrumentos",
+    "openai_eyebrow": "Cinco principios de liderazgo",
+    "openai_h2": "Cubre los principios de la guía de liderazgo de OpenAI.",
+    "openai_antes": "La guía",
+    "openai_despues": "propone cinco principios para liderar la adopción de IA. Así los aborda BEAIF:",
+    "ciclo_eyebrow": "Ciclo de implementación",
+    "ciclo_h2": "Diez pasos que se repiten mientras la organización usa IA.",
+    "ciclo_enlace": "Ver el ciclo y el orden de construcción",
+    "principios_eyebrow": "Principios de BEAIF",
+    "principios_h2": "Diseñado para servir a cualquier organización.",
+    "principios_nota": (
+        f"Los {TOTALES['instrumentos']} instrumentos son un catálogo, no una obligación. Una empresa "
+        "pequeña puede consolidar varios en un solo documento; una organización grande puede necesitarlos "
+        "por separado."
+    ),
+    "contacto_h2": "Te ayudamos a adaptar BEAIF a tu organización.",
+    "contacto_p": (
+        "La primera reunión dura 30 minutos. Revisamos tu punto de partida y te proponemos por dónde empezar."
+    ),
+    "contacto_boton": "Agenda una reunión",
+    # Pilar
+    "responsables": "Responsables:",
+    "documentos_h2": "Documentos corporativos",
+    "aborda": "Qué aborda",
+    "relacionados_h2": "Plantillas y registros de la misma etapa",
+    "paginacion_aria": "Pilares",
+    # Ciclo
+    "pasos_h2": "Diez pasos permanentes",
+    "pasos_p": (
+        "Todos los documentos respaldan un mismo ciclo. Al terminar el paso 10, la organización vuelve a "
+        "diagnosticar con lo aprendido."
+    ),
+    "etapas_h2": "Cuatro etapas para construir la documentación",
+    "etapas_p": (
+        f"No recomendamos redactar los {TOTALES['pilares']} pilares al mismo tiempo. Cada etapa suma ocho "
+        "documentos y deja a la organización en un punto estable."
+    ),
+    "acumulados": f"de {TOTALES['documentos']} documentos acumulados",
+    # Estructura
+    "estructura_p": (
+        "Todos los documentos comparten esta base para que se lean y se mantengan de la misma forma. Cada "
+        "uno la adapta a su naturaleza: una política, una metodología y un estándar técnico cumplen "
+        "funciones distintas y no necesitan la misma profundidad en cada sección."
+    ),
+    "estructura_nota": (
+        "Los campos que debe completar tu organización (nombre, responsables, fechas y aprobaciones) "
+        "aparecen como líneas para completar, nunca como texto entre corchetes."
+    ),
+    # Referencias
+    "referencias_p": (
+        "BEAIF no depende de un solo proveedor. Usamos estas referencias para contrastar cada documento. "
+        "Consultamos las fuentes en diciembre de 2026; revisa siempre la versión vigente antes de aplicarlas."
+    ),
+    "referencias_h2": "Sobre el uso de estas referencias",
+    "referencias_p2": (
+        "Seguir un estándar como referencia no equivale a certificarse. ISO no certifica organizaciones: lo "
+        "hacen entidades independientes acreditadas. Los principios de OpenAI se citan por su nombre; las "
+        "descripciones de esta página son nuestras."
+    ),
+}
+
+PAGINAS: dict[str, tuple[str, str]] = {
+    "plantillas": (
+        "Plantillas",
+        "Veinte plantillas para aplicar el framework de forma consistente en cada iniciativa de IA.",
+    ),
+    "registros": (
+        "Registros",
+        "Quince registros permanentes para mantener visibilidad sobre la IA en tu organización.",
+    ),
+    "ciclo": (
+        "Ciclo de implementación",
+        "Diez pasos permanentes para implementar IA y cuatro etapas para construir la documentación.",
+    ),
+    "estructura": (
+        "Estructura de cada documento",
+        "Las veinte secciones que comparten los documentos del framework.",
+    ),
+    "referencias": ("Referencias", "Estándares y marcos internacionales que complementan BEAIF."),
+}
+
+ENTRADAS: dict[str, str] = {
+    "plantillas": (
+        "Los documentos corporativos definen cómo actúa la organización. Las plantillas aplican esas "
+        "definiciones a cada iniciativa, siempre con la misma estructura."
+    ),
+    "registros": (
+        "Los registros se mantienen vivos mientras la organización usa IA. Puedes llevarlos en una "
+        "planilla, una plataforma de gobierno, una base de datos o una aplicación interna."
+    ),
+}
+
+DESCRIPCION = (
+    "Marco abierto de BLANDSKRON SpA para la estrategia, gobernanza, implementación, adopción y "
+    "mejora continua de la inteligencia artificial en las organizaciones."
+)
+
+ESPECIAL: dict = {
+    "nav": ("Plantillas", "Registros", "Ciclo", "Referencias"),
+    "cta": "Conversemos",
+    "columnas": ("Framework", "Recursos", "Legal"),
+    "enlaces": {
+        "pilares": "Pilares",
+        "ciclo": "Ciclo",
+        "estructura": "Estructura",
+        "plantillas": "Plantillas",
+        "registros": "Registros",
+        "referencias": "Referencias",
+        "licencia": "Licencia",
+        "privacidad": "Privacidad",
+        "terminos": "Términos",
+    },
+    "pie": "{nombre} es un marco abierto de BLANDSKRON SpA bajo licencia {licencia}.",
+    "idioma": ("en", "English"),
+}

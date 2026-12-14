@@ -32,7 +32,7 @@
 </table>
 <!-- hoja -->
 <h2>Documentos corporativos, pilares 01 a 04</h2>
-<p class="entrada">Cada documento se descarga por separado desde blandskron.cl/beaif a medida que se publica.</p>
+<p class="entrada">Cada documento se descarga por separado, en PDF y Word, desde blandskron.cl/beaif.</p>
 <div class="tarjetas">{% for pilar in PILARES|slice:":4" %}
   <div class="tarjeta"><h3>{{ pilar.numero }} · {{ pilar.titulo }}</h3><ul class="lista">{% for doc in pilar.documentos %}<li><b>{{ doc.codigo }}</b> {{ doc.titulo }}</li>{% endfor %}</ul></div>{% endfor %}
 </div>
