@@ -1,4 +1,5 @@
 from .kroncode import content
+from .kronflow import content as kronflow_content
 
 PRODUCTS = {
     "kroncode": {
@@ -7,7 +8,13 @@ PRODUCTS = {
         "content": content,
         # Añadir únicamente fichas oficiales verificadas (nombre y URL HTTPS).
         "stores": {},
-    }
+    },
+    "kronflow": {
+        "name": "KronFlow",
+        "repo": "Blandskron/KronFlow",
+        "content": kronflow_content,
+        "stores": {},
+    },
 }
 LANGUAGES = {"es": "", "en": "en/"}
 

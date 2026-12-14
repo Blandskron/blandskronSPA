@@ -13,7 +13,7 @@ Guía operativa **Agent-First** para trabajar en el sitio comercial de **BLANDSK
 3. **Sistema de diseño (Skill):** [`.agents/skills/blandskron-cl-v2/SKILL.md`](.agents/skills/blandskron-cl-v2/SKILL.md) — Tokens CSS, capas, componentes y verificación visual.
 4. **Accesibilidad:** [`web/docs/accesibilidad.md`](web/docs/accesibilidad.md) — Matriz WCAG 2.2 nivel AA.
 5. **Despliegue:** [`web/docs/despliegue.md`](web/docs/despliegue.md) — Checklist de Docker y cPanel / Passenger.
-6. **KronCode y BEAIF:** [`web/docs/kroncode/README.md`](web/docs/kroncode/README.md) y [`web/docs/beaif/README.md`](web/docs/beaif/README.md) — Decisiones vigentes, mantenimiento y publicación de cada sección especial.
+6. **Productos (KronCode, KronFlow) y BEAIF:** [`web/docs/kroncode/README.md`](web/docs/kroncode/README.md) y [`web/docs/beaif/README.md`](web/docs/beaif/README.md) — Decisiones vigentes, mantenimiento y publicación de cada sección especial.
 7. **Roadmap vigente · Etapa 1 SEO:** [`web/docs/etapa-1/README.md`](web/docs/etapa-1/README.md) y [`tareas.md`](web/docs/etapa-1/tareas.md) — Auditoría, ciclos, Gantt, decisiones pendientes y fichas SEO-E1. Léelo antes de tomar una tarea SEO-E1. Ninguna página, sección ni componente se elimina sin confirmación del usuario.
 
 ---

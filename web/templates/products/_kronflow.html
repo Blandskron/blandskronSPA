@@ -1,0 +1,38 @@
+{% load static %}
+<div class="product-stage">
+  <div class="wrap">
+    <p class="eyebrow">KronFlow / Open source · Apache-2.0</p>
+    <h1 lang="en">Smart conversations. <span>Seamless automation.</span></h1>
+    <p class="lead">{{ page_description }}</p>
+    <div class="product-actions">
+      {% include "components/_boton.html" with href=home|add:"/download" texto=sections.download.0 %}
+      {% include "components/_boton.html" with href=home|add:"/docs" texto=sections.docs.0 variante="ghost" %}
+    </div>
+    <a class="product-screen" href="{% static 'kronflow/bandeja.png' %}">
+      <img src="{% static 'kronflow/bandeja.png' %}" width="1440" height="900" fetchpriority="high" alt="{% if english %}Enlarge the KronFlow inbox: a WhatsApp conversation with the AI agent active, the option to claim it and hand-off to a specialist{% else %}Ampliar la bandeja de KronFlow: una conversación de WhatsApp con el agente de IA activo, la opción de reclamar la atención y el traspaso a un especialista{% endif %}">
+    </a>
+  </div>
+</div>
+{% include "components/_separador.html" %}
+<div class="wrap product-grid product-grid--pares">
+  {% for heading,body in blocks %}
+  <section>
+    <span class="eyebrow" aria-hidden="true">0{{ forloop.counter }} /</span>
+    <h2>{{ heading }}</h2>
+    <p>{{ body }}</p>
+  </section>
+  {% endfor %}
+</div>
+{% include "components/_separador.html" %}
+<div class="wrap product-detail product-detail--texto">
+  <div>
+    <h2>{% if english %}Before you connect WhatsApp{% else %}Antes de conectar WhatsApp{% endif %}</h2>
+    <p>{% if english %}KronFlow runs on your infrastructure. Review the licence, the data it processes and how to report a vulnerability.{% else %}KronFlow se instala en tu infraestructura. Revisa la licencia, los datos que trata y cómo reportar una vulnerabilidad.{% endif %}</p>
+    <div class="product-actions">
+      {% include "especial/_enlace.html" with href=home|add:"/terms" texto=sections.terms.0 clase="especial-chip" %}
+      {% include "especial/_enlace.html" with href=home|add:"/privacy" texto=sections.privacy.0 clase="especial-chip" %}
+      {% include "especial/_enlace.html" with href=home|add:"/security" texto=sections.security.0 clase="especial-chip" %}
+      {% for label,url in links %}{% include "especial/_enlace.html" with href=url texto=label clase="especial-chip" %}{% endfor %}
+    </div>
+  </div>
+</div>
