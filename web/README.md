@@ -2,7 +2,7 @@
 
 Aplicación web comercial de **BLANDSKRON SpA** (`https://blandskron.cl`), construida con **Python 3.13** y **Django 6.0.11**.
 
-Secciones especiales: la [guía de KronCode](docs/kroncode/README.md) cubre la auditoría de privacidad, los enlaces de las tiendas y la sincronización de versiones. La [guía de BEAIF](docs/beaif/README.md) cubre las decisiones, la versión en inglés y la generación de documentos.
+Secciones especiales: la [guía de KronCode](docs/kroncode/README.md) cubre la auditoría de privacidad, los enlaces de las tiendas y la sincronización de versiones. La [guía de BEAIF](docs/beaif/README.md) cubre las decisiones, la versión en inglés y la generación de documentos. El roadmap vigente es la [Etapa 1 de posicionamiento orgánico](docs/etapa-1/README.md).
 
 ## Estructura
 
