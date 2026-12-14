@@ -851,6 +851,6 @@ INSIGHTS: tuple[Insight, ...] = (
 VALORES_TALENTO: tuple[Valor, ...] = (
     Valor("Aprendizaje continuo", "Formación y certificaciones como parte del trabajo."),
     Valor("Código abierto", "Contribuye a Agnara y al ecosistema Kron."),
-    Valor("Trabajo remoto", "Modalidad remota y flexible."),
+    Valor("Trabajo híbrido", "Remoto y presencial según cada proyecto."),
     Valor("Impacto real", "Proyectos que llegan a producción."),
 )

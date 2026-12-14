@@ -1,7 +1,7 @@
 {% load static %}<div class="util" role="navigation" aria-label="Enlaces de servicio">
   <div class="wrap">
     <span>Chile · Español</span>
-    <a href="{% if es_portada %}#talento{% else %}/#talento{% endif %}">Trabaja con nosotros</a>
+    <a href="/cultura/"{% if request.path == "/cultura/" %} aria-current="page"{% endif %}>Trabaja con nosotros</a>
     <a href="{{ SITIO.fundador_url }}" target="_blank" rel="noopener noreferrer">Fundador · blandskron.com<span class="sr-only"> (abre en otra pestaña)</span></a>
     <a href="{% if es_portada %}#contacto{% else %}/#contacto{% endif %}">Contacto</a>
   </div>

@@ -12,6 +12,10 @@ from django.utils.functional import SimpleLazyObject
 DIRECCION = "Morandé 835, piso 11, oficina 1107"
 COMUNA = "Santiago"
 
+# Página de empresa en LinkedIn. Vacía hasta que la empresa confirme la URL (D-E1-08); con
+# valor vacío no se muestra el enlace.
+LINKEDIN_EMPRESA_URL = ""
+
 WHATSAPP_DEFAULT_MESSAGE = "Hola, quiero agendar una reunión con Blandskron."
 
 
@@ -61,6 +65,7 @@ def sitio(request: HttpRequest) -> dict[str, Any]:
             "fundador_url": "https://blandskron.com/",
             "credenciales_url": "https://blandskron.com/credenciales/",
             "blog_url": "https://blandskron.com/blog/",
+            "linkedin_url": LINKEDIN_EMPRESA_URL,
         },
         "default_canonical_url": f"{settings.SITE_URL}{path}",
         "site_noindex": settings.SITE_NOINDEX,
