@@ -6,7 +6,7 @@ Roadmap oficial para consolidar a BLANDSKRON SpA como referente en Chile en inge
 | --- | --- |
 | Fecha límite | 31 de diciembre de 2026 |
 | Creado | 13 de diciembre de 2026, sobre `develop` en `3b92b01` (contenido igual a `main` en `3348a26`) |
-| Estado | Planificado. Ninguna tarea funcional está ejecutada. |
+| Estado | En ejecución. SEO-E1-001 decidió 5 de las 8 preguntas (D-E1-01, 05, 06, 07 y 08). Faltan los datos de D-E1-02, 03 y 04. |
 | Fichas de tareas | [tareas.md](tareas.md) |
 | Reglas del proyecto | [AGENTS.md](../../../AGENTS.md), [Skill de diseño](../../../.agents/skills/blandskron-cl-v2/SKILL.md), [accesibilidad](../accesibilidad.md), [despliegue](../despliegue.md), [KronDesignSystem](../kron.md) |
 
@@ -71,7 +71,7 @@ Se revisó el código de `develop`, las respuestas HTTP de producción y los rep
 
 ## 3. Servicios pedidos y servicios existentes
 
-Las 8 páginas actuales se conservan con su URL y evolucionan. Las páginas nuevas solo se crean si el usuario confirma en D-E1-01 que BLANDSKRON presta ese servicio hoy.
+Las 8 páginas actuales se conservan con su URL y evolucionan. Las páginas nuevas solo se crean si el usuario confirma en D-E1-01 que BLANDSKRON presta ese servicio hoy. El 13-12-2026 el usuario confirmó los 13 servicios (D-E1-01).
 
 | Servicio pedido | Hoy | Acción propuesta | Tarea |
 | --- | --- | --- | --- |
@@ -242,14 +242,14 @@ Las decisiones bloquean las tareas indicadas. El agente propone, el usuario deci
 
 | ID | Pregunta | Bloquea | Decisión |
 | --- | --- | --- | --- |
-| D-E1-01 | ¿Qué servicios de la sección 3 presta hoy BLANDSKRON, con qué alcance y con qué evidencia? Hay que confirmar sobre todo multiagente, GraphRAG, IA privada y modelos locales, integración, capacitación y FDE. | 005, 021 | Pendiente |
+| D-E1-01 | ¿Qué servicios de la sección 3 presta hoy BLANDSKRON, con qué alcance y con qué evidencia? Hay que confirmar sobre todo multiagente, GraphRAG, IA privada y modelos locales, integración, capacitación y FDE. | 005, 021 | **Decidido (13-12-2026, usuario).** Se confirman los 13 servicios. Las páginas nuevas son: IA empresarial (pilar), MCP, IA privada y modelos locales, integración de sistemas y APIs, capacitación empresarial, sistemas multiagente y Forward Deployed Engineering. GraphRAG va dentro de la página de RAG. La evidencia de cada servicio (proyecto, repositorio o experiencia descrita por el usuario) se aporta al redactar su página en 020 y 021. Lo que no tenga respaldo se describe como capacidad, sin cifras ni clientes. |
 | D-E1-02 | Datos reales para Empresa: año de fundación, historia, misión, visión y metodología. | 026 | Pendiente |
 | D-E1-03 | Perfil del fundador y colaboradores reales que pueden aparecer con su autorización, con sus perfiles públicos (LinkedIn, GitHub). | 027 | Pendiente |
 | D-E1-04 | URL o ID de verificación de cada certificación, y conferencias o contribuciones comprobables. | 028 | Pendiente |
-| D-E1-05 | Política de crawlers de IA: permitir rastreo para búsqueda (OAI-SearchBot, Claude-SearchBot, PerplexityBot) y decidir sobre entrenamiento (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended). Recomendación: permitir ambos, porque el contenido es público y busca ser citado. | 008 | Pendiente |
-| D-E1-06 | Herramienta de medición compatible con CSP `'self'` y privacidad. Recomendación: Search Console, Bing y registros del servidor, sin scripts de terceros. Alternativa: analítica propia en el mismo dominio. | 035 | Pendiente |
-| D-E1-07 | Proyectos del ecosistema que se publican, por ejemplo si se agregan KronDesignSystem, Auralith o Signals, y licencia confirmada de cada uno. | 023, 024 | Pendiente |
-| D-E1-08 | Perfil de empresa en Google (Business Profile) y en qué directorios registrarse. | 037 | Pendiente |
+| D-E1-05 | Política de crawlers de IA: permitir rastreo para búsqueda (OAI-SearchBot, Claude-SearchBot, PerplexityBot) y decidir sobre entrenamiento (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended). Recomendación: permitir ambos, porque el contenido es público y busca ser citado. | 008 | **Decidido (13-12-2026, usuario).** Se permiten todos los crawlers, de búsqueda y de entrenamiento, con grupos explícitos en `robots.txt`. Se mantienen los `Disallow` actuales de `/contacto/gracias/` y `/_cota/`. |
+| D-E1-06 | Herramienta de medición compatible con CSP `'self'` y privacidad. Recomendación: Search Console, Bing y registros del servidor, sin scripts de terceros. Alternativa: analítica propia en el mismo dominio. | 035 | **Decidido (13-12-2026, usuario).** No se agregan scripts ni cookies. La medición usa Search Console, Bing Webmaster Tools, los registros de LiteSpeed o AWStats y los leads por `origen` y `necesidad`. |
+| D-E1-07 | Proyectos del ecosistema que se publican, por ejemplo si se agregan KronDesignSystem, Auralith o Signals, y licencia confirmada de cada uno. | 023, 024 | **Decidido (13-12-2026, usuario).** Se publican los 7 proyectos actuales, KronCode (que conserva su sección) y KronDesignSystem. Auralith y Signals quedan fuera. «Open source» se usa solo donde la licencia esté verificada en su fuente: Agnara declara Apache-2.0 en PyPI y KronDesignSystem declara MIT en npm según [kron.md](../kron.md); hay que confirmarlo en 023. Los demás proyectos se rotulan «código público» hasta que 023 o 025 confirmen su licencia. |
+| D-E1-08 | Perfil de empresa en Google (Business Profile) y en qué directorios registrarse. | 037 | **Decidido (13-12-2026, usuario).** Se crean:<br>• Perfil de empresa en Google y Bing Places, con la oficina de Morandé 835, piso 11, oficina 1107, Santiago.<br>• Página de empresa en LinkedIn.<br>• Directorios con reseñas verificadas, como Clutch o GoodFirms, solo con reseñas de clientes reales.<br>• Listados open source, como índices de servidores MCP o de paquetes Python, solo para proyectos que cumplan sus criterios.<br>El agente prepara los datos y el usuario crea las cuentas. |
 | D-E1-09 | Cualquier eliminación o cambio de URL que surja en la etapa. | Según el caso | Sin solicitudes |
 
 ## 8. Matriz de trazabilidad
