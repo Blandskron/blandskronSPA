@@ -11,14 +11,14 @@ Cómo usarlas:
 
 | ID | Tarea | Prioridad | Estado | Fecha objetivo |
 | --- | --- | --- | --- | --- |
-| SEO-E1-001 | Decisiones de negocio y alcance | P0 | Pendiente (usuario) | 15-12-2026 |
+| SEO-E1-001 | Decisiones de negocio y alcance | P0 | En progreso · docs/seo-e1-001-decisiones · 13-12-2026. Faltan D-E1-02, 03 y 04 | 15-12-2026 |
 | SEO-E1-002 | Línea base técnica | P0 | Pendiente | 15-12-2026 |
 | SEO-E1-003 | Search Console y Bing Webmaster Tools | P0 | Pendiente (usuario) | 16-12-2026 |
 | SEO-E1-004 | HTTPS obligatorio, HSTS y despliegue pendiente | P0 | Pendiente (usuario) | 16-12-2026 |
-| SEO-E1-005 | Mapa de palabras clave y línea base competitiva | P0 | Bloqueada (D-E1-01) | 17-12-2026 |
+| SEO-E1-005 | Mapa de palabras clave y línea base competitiva | P0 | Pendiente | 17-12-2026 |
 | SEO-E1-006 | Decisión de renderizado e indexabilidad sin JS | P1 | Pendiente | 15-12-2026 |
 | SEO-E1-007 | Sitemap con `lastmod` y `hreflang` | P1 | Pendiente | 17-12-2026 |
-| SEO-E1-008 | Política explícita de crawlers | P1 | Bloqueada (D-E1-05) | 17-12-2026 |
+| SEO-E1-008 | Política explícita de crawlers | P1 | Pendiente | 17-12-2026 |
 | SEO-E1-009 | Metadatos y Open Graph por URL | P1 | Pendiente | 19-12-2026 |
 | SEO-E1-010 | JSON-LD de entidades | P1 | Pendiente | 26-12-2026 |
 | SEO-E1-011 | Canonical, parámetros y duplicados | P0 | Pendiente | 17-12-2026 |
@@ -31,9 +31,9 @@ Cómo usarlas:
 | SEO-E1-018 | Accesibilidad y responsive de lo nuevo | P1 | Bloqueada (016) | 22-12-2026 |
 | SEO-E1-019 | Modelo de contenido de servicios v2 | P0 | Bloqueada (016) | 22-12-2026 |
 | SEO-E1-020 | Enriquecer los 8 servicios existentes | P0 | Bloqueada (019) | 24-12-2026 |
-| SEO-E1-021 | Páginas de servicios nuevos confirmados | P1 | Bloqueada (D-E1-01) | 26-12-2026 |
+| SEO-E1-021 | Páginas de servicios nuevos confirmados | P1 | Bloqueada (020) | 26-12-2026 |
 | SEO-E1-022 | Enlazado interno temático | P0 | Bloqueada (021) | 28-12-2026 |
-| SEO-E1-023 | Verificación de fuentes de proyectos | P1 | Bloqueada (D-E1-07) | 20-12-2026 |
+| SEO-E1-023 | Verificación de fuentes de proyectos | P1 | Pendiente | 20-12-2026 |
 | SEO-E1-024 | Hub del ecosistema y páginas por proyecto | P1 | Bloqueada (023) | 27-12-2026 |
 | SEO-E1-025 | Repositorios y perfiles técnicos | P2 | Pendiente (usuario) | 27-12-2026 |
 | SEO-E1-026 | Empresa: historia, misión, visión y metodología | P1 | Bloqueada (D-E1-02) | 23-12-2026 |
@@ -45,9 +45,9 @@ Cómo usarlas:
 | SEO-E1-032 | Guías PDF a HTML indexable | P1 | Bloqueada (031) | 26-12-2026 |
 | SEO-E1-033 | Guía 00 de BEAIF en HTML | P2 | Bloqueada (032) | 27-12-2026 |
 | SEO-E1-034 | Artículos originales iniciales | P3 | Bloqueada (033) | 29-12-2026 |
-| SEO-E1-035 | Medición y conversiones | P1 | Bloqueada (D-E1-06) | 24-12-2026 |
+| SEO-E1-035 | Medición y conversiones | P1 | Bloqueada (003, 017) | 24-12-2026 |
 | SEO-E1-036 | Visibilidad en motores generativos | P1 | Bloqueada (005) | 18-12-2026 |
-| SEO-E1-037 | Directorios y backlinks legítimos | P2 | Bloqueada (D-E1-08) | 30-12-2026 |
+| SEO-E1-037 | Directorios y backlinks legítimos | P2 | Bloqueada (024, 030) | 30-12-2026 |
 | SEO-E1-038 | Revisión integral de preparación para producción | P0 | Bloqueada (todas las P0 y P1) | 31-12-2026 |
 
 ---
@@ -68,7 +68,7 @@ Cómo usarlas:
 - **Gates:** QG-4 y QG-6.
 - **Evidencias:** el diff de la tabla de decisiones.
 - **Riesgos y reversión:** si la decisión llega tarde, se recorta el alcance de 021 y 027. Reversión: no aplica.
-- **Estado:** Pendiente (usuario), 15-12-2026.
+- **Estado:** En progreso desde el 13-12-2026. Decididas D-E1-01, 05, 06, 07 y 08. Faltan D-E1-02, 03 y 04, que bloquean 026 a 028 pero no la ruta crítica. Fecha objetivo: 15-12-2026.
 
 ### SEO-E1-002 · Línea base técnica
 
@@ -147,7 +147,7 @@ Cómo usarlas:
 - **Gates:** QG-4 y QG-6.
 - **Evidencias:** la matriz, las fuentes y la fecha de consulta.
 - **Riesgos y reversión:** sin herramientas de volumen, la priorización es cualitativa y se ajusta con los datos de Search Console. Reversión: no aplica.
-- **Estado:** Bloqueada (D-E1-01), 17-12-2026.
+- **Estado:** Pendiente, 17-12-2026.
 
 ## C1 · SEO técnico
 
@@ -207,7 +207,7 @@ Cómo usarlas:
 - **Gates:** QG comunes.
 - **Evidencias:** tabla de user-agent con su respuesta.
 - **Riesgos y reversión:** un bloqueo involuntario desindexa el sitio, por eso la prueba exige que Googlebot y Bingbot estén permitidos. Reversión: revertir el PR.
-- **Estado:** Bloqueada (D-E1-05), 17-12-2026.
+- **Estado:** Pendiente (D-E1-05: permitir todos), 17-12-2026.
 
 ### SEO-E1-009 · Metadatos y Open Graph por URL
 
@@ -466,7 +466,7 @@ Cómo usarlas:
 - **Gates:** QG comunes.
 - **Evidencias:** el mapa actualizado y capturas.
 - **Riesgos y reversión:** una página sin respaldo real queda fuera; vale más no publicar. Reversión: revertir el PR. Como la URL sería nueva, revertir no requiere 301 salvo que ya esté indexada, y en ese caso hace falta D-E1-09.
-- **Estado:** Bloqueada (D-E1-01), 26-12-2026.
+- **Estado:** Bloqueada (020), 26-12-2026. D-E1-01 confirmó las 7 páginas nuevas.
 
 ### SEO-E1-022 · Enlazado interno temático
 
@@ -507,7 +507,7 @@ Cómo usarlas:
 - **Gates:** QG comunes.
 - **Evidencias:** el JSON y el diff de las correcciones.
 - **Riesgos y reversión:** el límite de la API de GitHub se respeta, porque la ejecución es manual. Reversión: revertir el PR.
-- **Estado:** Bloqueada (D-E1-07), 20-12-2026.
+- **Estado:** Pendiente (D-E1-07: 7 proyectos, KronCode y KronDesignSystem), 20-12-2026.
 
 ### SEO-E1-024 · Hub del ecosistema y páginas por proyecto
 
@@ -753,7 +753,7 @@ Cómo usarlas:
 - **Gates:** QG comunes.
 - **Evidencias:** el informe.
 - **Riesgos y reversión:** la analítica propia agrega superficie de ataque, por eso se recomienda empezar sin ella. Reversión: revertir el PR.
-- **Estado:** Bloqueada (D-E1-06), 24-12-2026.
+- **Estado:** Bloqueada (003, 017), 24-12-2026. D-E1-06: sin scripts.
 
 ### SEO-E1-036 · Visibilidad en motores generativos
 
@@ -794,7 +794,7 @@ Cómo usarlas:
 - **Gates:** QG-4 y QG-6.
 - **Evidencias:** la lista de perfiles.
 - **Riesgos y reversión:** crear cuentas requiere permiso explícito, así que el agente prepara los datos y el usuario crea las cuentas. Reversión: cerrar o editar el perfil.
-- **Estado:** Bloqueada (D-E1-08), 30-12-2026.
+- **Estado:** Bloqueada (024, 030), 30-12-2026. D-E1-08: Google y Bing Places, LinkedIn, directorios con reseñas y listados open source.
 
 ## C8 · Preparación para producción
 
