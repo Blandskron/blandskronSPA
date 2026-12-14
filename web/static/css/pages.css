@@ -225,4 +225,80 @@
       grid-template-columns: minmax(0, 1fr);
     }
   }
+
+  /* Cultura organizacional (/cultura/) */
+  .cultura-indice {
+    margin-block-start: var(--e-6);
+
+    & a {
+      text-decoration: none;
+
+      &:hover,
+      &:focus-visible {
+        color: var(--accent-text);
+      }
+    }
+  }
+
+  .cultura-texto {
+    font-size: var(--t-card);
+    color: var(--muted);
+
+    .feature & {
+      color: var(--on-feature-muted);
+    }
+  }
+
+  .cultura-nota {
+    font-size: var(--t-ui);
+    color: var(--muted);
+    border-inline-start: 2px solid var(--accent-text);
+    padding-inline-start: var(--e-3);
+  }
+
+  .cultura-grid {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .cultura-dos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cultura-enlaces {
+    margin-block-start: var(--e-6);
+
+    & a {
+      text-decoration: none;
+
+      &:hover strong,
+      &:focus-visible strong {
+        color: var(--accent-text);
+      }
+    }
+  }
+
+  .cultura-relacionados {
+    list-style: none;
+    padding: 0;
+    margin-block-start: var(--e-6);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-3) var(--e-6);
+  }
+
+  @media (max-width: 60rem) {
+    .cultura-grid,
+    .cultura-dos {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (min-width: 37.5rem) and (max-width: 60rem) {
+    .cultura-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
 }

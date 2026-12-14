@@ -1,0 +1,251 @@
+{% extends "base.html" %}
+{% load static core_links %}
+
+{% block content %}
+<div class="cultura">
+<section class="pagina-interior-cabecera" aria-labelledby="cul-title">
+  <div class="wrap">
+    <nav aria-label="Ruta de navegación">
+      <ol class="migas">
+        <li><a href="/">Inicio</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href="/empresa/">Empresa</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page">Cultura</li>
+      </ol>
+    </nav>
+    <div class="interior-intro">
+      {% include "components/_eyebrow.html" with texto="Cultura y modelo de trabajo" %}
+      <h1 id="cul-title" class="h-xl">Una cultura de ingeniería para que la IA funcione en el mundo real.</h1>
+      <p class="lead muted">{{ SITIO.razon_social }} es una empresa chilena de ingeniería tecnológica especializada en inteligencia artificial, sistemas agénticos, ingeniería de software, investigación aplicada y transformación empresarial. Esta página explica cómo trabajamos, qué valoramos y cómo crecemos como equipo.</p>
+      <div class="hero-actions">
+        {% include "components/_boton.html" with texto="Conoce nuestro ecosistema" href="#lab" variante="primary" icono="flecha-abajo" %}
+        {% include "components/_boton.html" with texto="Envíanos tu perfil" href="mailto:"|add:SITIO.correo|add:"?subject=Perfil%20para%20Blandskron" variante="ghost" %}
+      </div>
+    </div>
+
+    <nav class="cultura-indice" aria-label="En esta página">
+      <h2 class="sr-only">En esta página</h2>
+      <ul class="etiquetas-lista">
+        {% for ancla, texto in indice %}
+        <li><a href="#{{ ancla }}">{{ texto }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+  </div>
+</section>
+
+<section class="sec" id="proposito" aria-labelledby="cul-proposito-title">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        {% include "components/_eyebrow.html" with texto="Identidad" %}
+        <h2 id="cul-proposito-title" class="h-l">Por qué existimos y hacia dónde vamos.</h2>
+      </div>
+      <p class="lead muted">La buena tecnología no necesita impresionar. Necesita funcionar. Esa idea guía nuestras decisiones técnicas, comerciales y de equipo.</p>
+    </div>
+    <div class="pillars">
+      {% for d in declaraciones %}
+      <article class="pillar{% if d.destacada %} feature{% endif %} reveal">
+        <span class="tag">{{ d.etiqueta }}</span>
+        <h3>{{ d.titulo }}</h3>
+        <p class="cultura-texto">{{ d.texto }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="valores" aria-labelledby="cul-valores-title">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        {% include "components/_eyebrow.html" with texto="Cultura organizacional" %}
+        <h2 id="cul-valores-title" class="h-l">Once valores que se notan en el trabajo diario.</h2>
+      </div>
+      <p class="lead muted">No son declaraciones de pared: son criterios que usamos para decidir cómo diseñar, revisar, entregar y colaborar.</p>
+    </div>
+    <ul class="uses cultura-grid" role="list">
+      {% for v in valores %}
+      <li class="use reveal"><strong>{{ v.titulo }}</strong><p>{{ v.texto }}</p></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="modelo-laboral" aria-labelledby="cul-modelo-title">
+  <div class="wrap">
+    <div class="talent reveal">
+      <div class="talent-copy">
+        {% include "components/_eyebrow.html" with texto="Modelo laboral" %}
+        <h2 id="cul-modelo-title" class="h-l">Híbrido, flexible y basado en objetivos.</h2>
+        <p class="lead muted">Trabajamos de forma remota y presencial según lo que necesita cada proyecto. Confiamos en la autonomía de las personas y en acuerdos claros.</p>
+        <p class="cultura-nota">Este modelo describe cómo trabajamos. La modalidad, la jornada y las condiciones de cada colaboración se acuerdan por escrito en cada contrato.</p>
+      </div>
+      <ul class="values">
+        {% for v in modelo_laboral %}
+        <li><strong>{{ v.titulo }}</strong><span>{{ v.texto }}</span></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+{% include "components/_separador.html" %}
+
+<section class="sec" id="metodologia" aria-labelledby="cul-metodo-title">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        {% include "components/_eyebrow.html" with texto="Metodología de trabajo" %}
+        <h2 id="cul-metodo-title" class="h-l">Ingeniería ágil, cerca de quien usa el sistema.</h2>
+      </div>
+      <p class="lead muted">Con <strong>Forward Deployed Engineering</strong> nuestros ingenieros trabajan junto al equipo del cliente, entienden la operación desde adentro y llevan las soluciones a producción con ellos.</p>
+    </div>
+    <div class="pillars">
+      {% for pilar in metodologia %}
+      <article class="pillar{% if pilar.destacado %} feature{% endif %} reveal">
+        <span class="tag">{{ pilar.etiqueta }}</span>
+        <h3>{{ pilar.titulo }}</h3>
+        <ul>
+          {% for punto in pilar.puntos %}
+          <li><svg aria-hidden="true"><use href="{% static 'icons/sprite.svg' %}#ok"/></svg>{{ punto }}</li>
+          {% endfor %}
+        </ul>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="ia" aria-labelledby="cul-ia-title">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        {% include "components/_eyebrow.html" with texto="Inteligencia artificial en nuestra cultura" %}
+        <h2 id="cul-ia-title" class="h-l">La IA potencia a las personas. No las reemplaza.</h2>
+      </div>
+      <p class="lead muted">Usamos inteligencia artificial en todo nuestro trabajo, con las mismas reglas que proponemos a nuestros clientes: supervisión humana, datos protegidos y resultados verificados.</p>
+    </div>
+    <ul class="uses cultura-grid" role="list">
+      {% for v in ia_cultura %}
+      <li class="use reveal"><strong>{{ v.titulo }}</strong><p>{{ v.texto }}</p></li>
+      {% endfor %}
+    </ul>
+    <p class="seccion-pie">{% include "components/_boton.html" with texto="Conoce el framework BEAIF" href="/beaif/" variante="link" %}</p>
+  </div>
+</section>
+
+<section class="sec" id="desarrollo" aria-labelledby="cul-desarrollo-title">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        {% include "components/_eyebrow.html" with texto="Desarrollo profesional" %}
+        <h2 id="cul-desarrollo-title" class="h-l">Aprender es parte del trabajo.</h2>
+      </div>
+      <p class="lead muted">Distinguimos con honestidad lo que ya hacemos de lo que estamos construyendo a medida que el equipo crece.</p>
+    </div>
+    <div class="pillars cultura-dos">
+      {% for pilar in desarrollo %}
+      <article class="pillar{% if pilar.destacado %} feature{% endif %} reveal">
+        <span class="tag">{{ pilar.etiqueta }}</span>
+        <h3>{{ pilar.titulo }}</h3>
+        <ul>
+          {% for punto in pilar.puntos %}
+          <li><svg aria-hidden="true"><use href="{% static 'icons/sprite.svg' %}#ok"/></svg>{{ punto }}</li>
+          {% endfor %}
+        </ul>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% include "components/_separador.html" %}
+
+<section class="sec" id="lab" aria-labelledby="cul-lab-title">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        {% include "components/_eyebrow.html" with texto="Investigación, innovación y open source" %}
+        <h2 id="cul-lab-title" class="h-l">Blandskron Lab: construimos lo que usamos.</h2>
+      </div>
+      <p class="lead muted">La investigación aplicada y la tecnología propia son parte de nuestra identidad. Agnara y el ecosistema Kron nacen de problemas reales de nuestros proyectos y se publican para que otros equipos puedan usarlos y revisarlos.</p>
+    </div>
+    <div class="platforms">
+      {% for plataforma in plataformas %}
+      {% include "components/_plataforma_card.html" with plataforma=plataforma clase_extra="reveal" %}
+      {% endfor %}
+    </div>
+    <ul class="uses cultura-grid cultura-enlaces" role="list" aria-label="Repositorios y documentación">
+      {% for e in enlaces_ecosistema %}
+      <li class="use"><a href="{{ e.url }}"{% if e.url|es_externo %} target="_blank" rel="noopener noreferrer"{% endif %}><strong>{{ e.texto }}{% if e.url|es_externo %}<span class="sr-only"> (abre en otra pestaña)</span>{% endif %}</strong></a><p>{{ e.detalle }}</p></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="sec alt" id="personas" aria-labelledby="cul-personas-title">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        {% include "components/_eyebrow.html" with texto="Personas y ética" %}
+        <h2 id="cul-personas-title" class="h-l">Respeto por las personas, integridad en el trabajo.</h2>
+      </div>
+      <p class="lead muted">Queremos un lugar donde cualquier persona pueda hacer su mejor trabajo, y una forma de trabajar de la que nuestros clientes puedan fiarse.</p>
+    </div>
+    <div class="pillars cultura-dos">
+      {% for pilar in personas %}
+      <article class="pillar{% if pilar.destacado %} feature{% endif %} reveal">
+        <span class="tag">{{ pilar.etiqueta }}</span>
+        <h3>{{ pilar.titulo }}</h3>
+        <ul>
+          {% for punto in pilar.puntos %}
+          <li><svg aria-hidden="true"><use href="{% static 'icons/sprite.svg' %}#ok"/></svg>{{ punto }}</li>
+          {% endfor %}
+        </ul>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="talento" aria-labelledby="cul-talento-title">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        {% include "components/_eyebrow.html" with texto="Talento y oportunidades" %}
+        <h2 id="cul-talento-title" class="h-l">Construye con nosotros el futuro de la IA aplicada.</h2>
+      </div>
+      <p class="lead muted">Hoy no tenemos procesos de selección abiertos. Si te identificas con alguno de estos perfiles, conoce nuestros proyectos y escríbenos.</p>
+    </div>
+    <ul class="uses cultura-grid" role="list">
+      {% for v in perfiles %}
+      <li class="use reveal"><strong>{{ v.titulo }}</strong><p>{{ v.texto }}</p></li>
+      {% endfor %}
+    </ul>
+
+    <div class="band reveal">
+      <div>
+        <small>Principio Blandskron</small>
+        <p>La buena tecnología no necesita impresionar. Necesita funcionar.</p>
+      </div>
+      <div class="hero-actions">
+        {% include "components/_boton.html" with texto="Envíanos tu perfil" href="mailto:"|add:SITIO.correo|add:"?subject=Perfil%20para%20Blandskron" variante="primary" %}
+        {% include "components/_boton.html" with texto="Visita nuestro GitHub" href="https://github.com/Blandskron" variante="ghost" %}
+        {% if SITIO.linkedin_url %}
+        {% include "components/_boton.html" with texto="Síguenos en LinkedIn" href=SITIO.linkedin_url variante="ghost" %}
+        {% endif %}
+      </div>
+    </div>
+
+    <ul class="cultura-relacionados" aria-label="Sigue explorando">
+      <li>{% include "components/_boton.html" with texto="Servicios" href="/servicios/" variante="link" %}</li>
+      <li>{% include "components/_boton.html" with texto="Blandskron Lab" href="/tecnologia-propia/" variante="link" %}</li>
+      <li>{% include "components/_boton.html" with texto="Empresa" href="/empresa/" variante="link" %}</li>
+      <li>{% include "components/_boton.html" with texto="Contacto comercial" href="/contacto/" variante="link" %}</li>
+    </ul>
+  </div>
+</section>
+</div>
+{% endblock %}
