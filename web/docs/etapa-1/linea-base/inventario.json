@@ -1,0 +1,1161 @@
+{
+  "fecha": "2026-12-15T10:42:08-03:00",
+  "paginas": [
+    {
+      "url": "https://blandskron.cl/",
+      "estado": 200,
+      "profundidad": 0,
+      "ttfb_ms": 114.7,
+      "bytes_html": 60396,
+      "canonical": "https://blandskron.cl/",
+      "titulo": "Blandskron · Inteligencia artificial, automatización y servicios TI para empresas",
+      "h1": [
+        "Inteligencia artificial que funciona en el mundo real."
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 76,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/cultura/",
+      "estado": 200,
+      "profundidad": 1,
+      "ttfb_ms": 53.2,
+      "bytes_html": 41681,
+      "canonical": "https://blandskron.cl/cultura/",
+      "titulo": "Cultura de ingeniería y trabajo híbrido | BLANDSKRON SpA",
+      "h1": [
+        "Una cultura de ingeniería para que la IA funcione en el mundo real."
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 16,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/servicios/ia-generativa-y-agentes/",
+      "estado": 200,
+      "profundidad": 1,
+      "ttfb_ms": 103.7,
+      "bytes_html": 23054,
+      "canonical": "https://blandskron.cl/servicios/ia-generativa-y-agentes/",
+      "titulo": "IA generativa y agentes de IA para empresas | BLANDSKRON SpA",
+      "h1": [
+        "IA generativa y agentes"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 16,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/servicios/rag-y-conocimiento-corporativo/",
+      "estado": 200,
+      "profundidad": 1,
+      "ttfb_ms": 41.3,
+      "bytes_html": 23023,
+      "canonical": "https://blandskron.cl/servicios/rag-y-conocimiento-corporativo/",
+      "titulo": "RAG y conocimiento corporativo con IA | BLANDSKRON SpA",
+      "h1": [
+        "RAG y conocimiento corporativo"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 16,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/servicios/automatizacion-inteligente/",
+      "estado": 200,
+      "profundidad": 1,
+      "ttfb_ms": 43.1,
+      "bytes_html": 23032,
+      "canonical": "https://blandskron.cl/servicios/automatizacion-inteligente/",
+      "titulo": "Automatización inteligente de procesos | BLANDSKRON SpA",
+      "h1": [
+        "Automatización inteligente"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 16,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/servicios/ingenieria-de-software/",
+      "estado": 200,
+      "profundidad": 1,
+      "ttfb_ms": 47.5,
+      "bytes_html": 22917,
+      "canonical": "https://blandskron.cl/servicios/ingenieria-de-software/",
+      "titulo": "Ingeniería de software a medida en Chile | BLANDSKRON SpA",
+      "h1": [
+        "Ingeniería de software"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 16,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/servicios/datos-y-analitica/",
+      "estado": 200,
+      "profundidad": 1,
+      "ttfb_ms": 44.3,
+      "bytes_html": 22883,
+      "canonical": "https://blandskron.cl/servicios/datos-y-analitica/",
+      "titulo": "Datos y analítica para empresas | BLANDSKRON SpA",
+      "h1": [
+        "Datos y analítica"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 9,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/servicios/ciberseguridad-y-gobierno-de-ia/",
+      "estado": 200,
+      "profundidad": 1,
+      "ttfb_ms": 65.5,
+      "bytes_html": 23100,
+      "canonical": "https://blandskron.cl/servicios/ciberseguridad-y-gobierno-de-ia/",
+      "titulo": "Ciberseguridad y gobierno de IA | BLANDSKRON SpA",
+      "h1": [
+        "Ciberseguridad y gobierno de IA"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 16,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/servicios/cloud-y-devops/",
+      "estado": 200,
+      "profundidad": 1,
+      "ttfb_ms": 47.3,
+      "bytes_html": 22973,
+      "canonical": "https://blandskron.cl/servicios/cloud-y-devops/",
+      "titulo": "Cloud y DevOps para empresas | BLANDSKRON SpA",
+      "h1": [
+        "Cloud y DevOps"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 9,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/servicios/consultoria-y-formacion/",
+      "estado": 200,
+      "profundidad": 1,
+      "ttfb_ms": 47.5,
+      "bytes_html": 22945,
+      "canonical": "https://blandskron.cl/servicios/consultoria-y-formacion/",
+      "titulo": "Consultoría y formación en IA | BLANDSKRON SpA",
+      "h1": [
+        "Consultoría y formación"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 16,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/kronflow",
+      "estado": 200,
+      "profundidad": 1,
+      "ttfb_ms": 77.8,
+      "bytes_html": 15673,
+      "canonical": "https://blandskron.cl/kronflow",
+      "titulo": "Smart conversations. Seamless automation. · KronFlow | BLANDSKRON",
+      "h1": [
+        "Smart conversations. Seamless automation."
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 25,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/tecnologia-propia/",
+      "estado": 200,
+      "profundidad": 1,
+      "ttfb_ms": 55.9,
+      "bytes_html": 15059,
+      "canonical": "https://blandskron.cl/tecnologia-propia/",
+      "titulo": "Blandskron Lab · Plataformas propias | BLANDSKRON SpA",
+      "h1": [
+        "Tecnología propia, abierta y probada."
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 16,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/beaif/",
+      "estado": 200,
+      "profundidad": 1,
+      "ttfb_ms": 50.3,
+      "bytes_html": 26324,
+      "canonical": "https://blandskron.cl/beaif/",
+      "titulo": "BLANDSKRON Enterprise AI Framework · BEAIF | BLANDSKRON SpA",
+      "h1": [
+        "BLANDSKRON Enterprise AI Framework"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 31,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/privacidad/",
+      "estado": 200,
+      "profundidad": 1,
+      "ttfb_ms": 48.1,
+      "bytes_html": 15053,
+      "canonical": "https://blandskron.cl/privacidad/",
+      "titulo": "Política de privacidad | BLANDSKRON SpA",
+      "h1": [
+        "Política de privacidad"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 48,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/empresa/",
+      "estado": 200,
+      "profundidad": 1,
+      "ttfb_ms": 40.4,
+      "bytes_html": 18638,
+      "canonical": "https://blandskron.cl/empresa/",
+      "titulo": "Empresa · BLANDSKRON SpA",
+      "h1": [
+        "Ingeniería aplicada para que la IA funcione en producción."
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 16,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/kroncode",
+      "estado": 200,
+      "profundidad": 1,
+      "ttfb_ms": 50.4,
+      "bytes_html": 14568,
+      "canonical": "https://blandskron.cl/kroncode",
+      "titulo": "Your Code. Your Models. Your Agents. · KronCode | BLANDSKRON",
+      "h1": [
+        "Your Code. Your Models. Your Agents."
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 25,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/contacto/",
+      "estado": 200,
+      "profundidad": 1,
+      "ttfb_ms": 43.7,
+      "bytes_html": 14896,
+      "canonical": "https://blandskron.cl/contacto/",
+      "titulo": "Contacto · Agenda una reunión | BLANDSKRON SpA",
+      "h1": [
+        "Agenda una reunión con nuestro equipo."
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 46,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/terminos/",
+      "estado": 200,
+      "profundidad": 1,
+      "ttfb_ms": 71.1,
+      "bytes_html": 12515,
+      "canonical": "https://blandskron.cl/terminos/",
+      "titulo": "Términos de uso | BLANDSKRON SpA",
+      "h1": [
+        "Términos de uso"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 44,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/accesibilidad/",
+      "estado": 200,
+      "profundidad": 1,
+      "ttfb_ms": 36.3,
+      "bytes_html": 12175,
+      "canonical": "https://blandskron.cl/accesibilidad/",
+      "titulo": "Declaración de accesibilidad | BLANDSKRON SpA",
+      "h1": [
+        "Declaración de accesibilidad"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 16,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/servicios/",
+      "estado": 200,
+      "profundidad": 2,
+      "ttfb_ms": 39.0,
+      "bytes_html": 18806,
+      "canonical": "https://blandskron.cl/servicios/",
+      "titulo": "Soluciones de IA, automatización y servicios TI | BLANDSKRON SpA",
+      "h1": [
+        "De la estrategia a la operación, en un solo equipo."
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 9,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/kronflow/docs",
+      "estado": 200,
+      "profundidad": 2,
+      "ttfb_ms": 46.4,
+      "bytes_html": 13684,
+      "canonical": "https://blandskron.cl/kronflow/docs",
+      "titulo": "Documentación · KronFlow | BLANDSKRON",
+      "h1": [
+        "Documentación"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 8,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/kronflow/changelog",
+      "estado": 200,
+      "profundidad": 2,
+      "ttfb_ms": 40.3,
+      "bytes_html": 12285,
+      "canonical": "https://blandskron.cl/kronflow/changelog",
+      "titulo": "Historial de versiones · KronFlow | BLANDSKRON",
+      "h1": [
+        "Historial de versiones"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 8,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/kronflow/support",
+      "estado": 200,
+      "profundidad": 2,
+      "ttfb_ms": 47.7,
+      "bytes_html": 12491,
+      "canonical": "https://blandskron.cl/kronflow/support",
+      "titulo": "Soporte · KronFlow | BLANDSKRON",
+      "h1": [
+        "Soporte"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 8,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/kronflow/security",
+      "estado": 200,
+      "profundidad": 2,
+      "ttfb_ms": 50.1,
+      "bytes_html": 12532,
+      "canonical": "https://blandskron.cl/kronflow/security",
+      "titulo": "Seguridad · KronFlow | BLANDSKRON",
+      "h1": [
+        "Seguridad"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 8,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/en/kronflow",
+      "estado": 200,
+      "profundidad": 2,
+      "ttfb_ms": 36.9,
+      "bytes_html": 15414,
+      "canonical": "https://blandskron.cl/en/kronflow",
+      "titulo": "Smart conversations. Seamless automation. · KronFlow | BLANDSKRON",
+      "h1": [
+        "Smart conversations. Seamless automation."
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 8,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/kronflow/download",
+      "estado": 200,
+      "profundidad": 2,
+      "ttfb_ms": 45.5,
+      "bytes_html": 13869,
+      "canonical": "https://blandskron.cl/kronflow/download",
+      "titulo": "Instalación · KronFlow | BLANDSKRON",
+      "h1": [
+        "Instalación"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 8,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/kronflow/terms",
+      "estado": 200,
+      "profundidad": 2,
+      "ttfb_ms": 39.2,
+      "bytes_html": 13025,
+      "canonical": "https://blandskron.cl/kronflow/terms",
+      "titulo": "Términos de uso · KronFlow | BLANDSKRON",
+      "h1": [
+        "Términos de uso"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 8,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/kronflow/privacy",
+      "estado": 200,
+      "profundidad": 2,
+      "ttfb_ms": 50.1,
+      "bytes_html": 13749,
+      "canonical": "https://blandskron.cl/kronflow/privacy",
+      "titulo": "Privacidad · KronFlow | BLANDSKRON",
+      "h1": [
+        "Privacidad"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 8,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/beaif/plantillas/",
+      "estado": 200,
+      "profundidad": 2,
+      "ttfb_ms": 44.9,
+      "bytes_html": 29292,
+      "canonical": "https://blandskron.cl/beaif/plantillas/",
+      "titulo": "Plantillas · BEAIF | BLANDSKRON SpA",
+      "h1": [
+        "Plantillas"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 14,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/beaif/registros/",
+      "estado": 200,
+      "profundidad": 2,
+      "ttfb_ms": 42.2,
+      "bytes_html": 20344,
+      "canonical": "https://blandskron.cl/beaif/registros/",
+      "titulo": "Registros · BEAIF | BLANDSKRON SpA",
+      "h1": [
+        "Registros"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 14,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/beaif/ciclo/",
+      "estado": 200,
+      "profundidad": 2,
+      "ttfb_ms": 45.7,
+      "bytes_html": 15246,
+      "canonical": "https://blandskron.cl/beaif/ciclo/",
+      "titulo": "Ciclo de implementación · BEAIF | BLANDSKRON SpA",
+      "h1": [
+        "Ciclo de implementación"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 14,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/beaif/referencias/",
+      "estado": 200,
+      "profundidad": 2,
+      "ttfb_ms": 265.0,
+      "bytes_html": 18359,
+      "canonical": "https://blandskron.cl/beaif/referencias/",
+      "titulo": "Referencias · BEAIF | BLANDSKRON SpA",
+      "h1": [
+        "Referencias"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 14,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/en/beaif/",
+      "estado": 200,
+      "profundidad": 2,
+      "ttfb_ms": 63.5,
+      "bytes_html": 25929,
+      "canonical": "https://blandskron.cl/en/beaif/",
+      "titulo": "BLANDSKRON Enterprise AI Framework · BEAIF | BLANDSKRON SpA",
+      "h1": [
+        "BLANDSKRON Enterprise AI Framework"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 14,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/beaif/pilares/estrategia-y-liderazgo/",
+      "estado": 200,
+      "profundidad": 2,
+      "ttfb_ms": 49.5,
+      "bytes_html": 23322,
+      "canonical": "https://blandskron.cl/beaif/pilares/estrategia-y-liderazgo/",
+      "titulo": "Pilar 01 · Estrategia y liderazgo · BEAIF | BLANDSKRON SpA",
+      "h1": [
+        "Pilar 01 Estrategia y liderazgo"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 4,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/beaif/pilares/gobernanza-etica-y-cumplimiento/",
+      "estado": 200,
+      "profundidad": 2,
+      "ttfb_ms": 51.7,
+      "bytes_html": 23561,
+      "canonical": "https://blandskron.cl/beaif/pilares/gobernanza-etica-y-cumplimiento/",
+      "titulo": "Pilar 02 · Gobernanza, ética y cumplimiento · BEAIF | BLANDSKRON SpA",
+      "h1": [
+        "Pilar 02 Gobernanza, ética y cumplimiento"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 5,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/beaif/pilares/seguridad-privacidad-y-datos/",
+      "estado": 200,
+      "profundidad": 2,
+      "ttfb_ms": 61.7,
+      "bytes_html": 23910,
+      "canonical": "https://blandskron.cl/beaif/pilares/seguridad-privacidad-y-datos/",
+      "titulo": "Pilar 03 · Seguridad, privacidad y datos · BEAIF | BLANDSKRON SpA",
+      "h1": [
+        "Pilar 03 Seguridad, privacidad y datos"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 5,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/beaif/pilares/arquitectura-y-tecnologia/",
+      "estado": 200,
+      "profundidad": 2,
+      "ttfb_ms": 52.2,
+      "bytes_html": 24003,
+      "canonical": "https://blandskron.cl/beaif/pilares/arquitectura-y-tecnologia/",
+      "titulo": "Pilar 04 · Arquitectura y tecnología · BEAIF | BLANDSKRON SpA",
+      "h1": [
+        "Pilar 04 Arquitectura y tecnología"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 5,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/beaif/pilares/implementacion-y-operacion/",
+      "estado": 200,
+      "profundidad": 2,
+      "ttfb_ms": 66.9,
+      "bytes_html": 24563,
+      "canonical": "https://blandskron.cl/beaif/pilares/implementacion-y-operacion/",
+      "titulo": "Pilar 05 · Implementación y operación · BEAIF | BLANDSKRON SpA",
+      "h1": [
+        "Pilar 05 Implementación y operación"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 5,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/beaif/pilares/personas-cultura-y-adopcion/",
+      "estado": 200,
+      "profundidad": 2,
+      "ttfb_ms": 55.9,
+      "bytes_html": 24321,
+      "canonical": "https://blandskron.cl/beaif/pilares/personas-cultura-y-adopcion/",
+      "titulo": "Pilar 06 · Personas, cultura y adopción · BEAIF | BLANDSKRON SpA",
+      "h1": [
+        "Pilar 06 Personas, cultura y adopción"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 5,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/beaif/pilares/medicion-impacto-y-valor/",
+      "estado": 200,
+      "profundidad": 2,
+      "ttfb_ms": 55.5,
+      "bytes_html": 22429,
+      "canonical": "https://blandskron.cl/beaif/pilares/medicion-impacto-y-valor/",
+      "titulo": "Pilar 07 · Medición, impacto y valor · BEAIF | BLANDSKRON SpA",
+      "h1": [
+        "Pilar 07 Medición, impacto y valor"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 5,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/beaif/pilares/auditoria-y-mejora-continua/",
+      "estado": 200,
+      "profundidad": 2,
+      "ttfb_ms": 48.1,
+      "bytes_html": 22190,
+      "canonical": "https://blandskron.cl/beaif/pilares/auditoria-y-mejora-continua/",
+      "titulo": "Pilar 08 · Auditoría y mejora continua · BEAIF | BLANDSKRON SpA",
+      "h1": [
+        "Pilar 08 Auditoría y mejora continua"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 4,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/beaif/estructura/",
+      "estado": 200,
+      "profundidad": 2,
+      "ttfb_ms": 40.6,
+      "bytes_html": 13401,
+      "canonical": "https://blandskron.cl/beaif/estructura/",
+      "titulo": "Estructura de cada documento · BEAIF | BLANDSKRON SpA",
+      "h1": [
+        "Estructura de cada documento"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 14,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/kroncode/docs",
+      "estado": 200,
+      "profundidad": 2,
+      "ttfb_ms": 41.0,
+      "bytes_html": 12932,
+      "canonical": "https://blandskron.cl/kroncode/docs",
+      "titulo": "Documentación · KronCode | BLANDSKRON",
+      "h1": [
+        "Documentación"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 8,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/kroncode/changelog",
+      "estado": 200,
+      "profundidad": 2,
+      "ttfb_ms": 39.4,
+      "bytes_html": 11869,
+      "canonical": "https://blandskron.cl/kroncode/changelog",
+      "titulo": "Historial de versiones · KronCode | BLANDSKRON",
+      "h1": [
+        "Historial de versiones"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 8,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/kroncode/support",
+      "estado": 200,
+      "profundidad": 2,
+      "ttfb_ms": 38.5,
+      "bytes_html": 12767,
+      "canonical": "https://blandskron.cl/kroncode/support",
+      "titulo": "Soporte técnico · KronCode | BLANDSKRON",
+      "h1": [
+        "Soporte técnico"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 8,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/kroncode/security",
+      "estado": 200,
+      "profundidad": 2,
+      "ttfb_ms": 58.7,
+      "bytes_html": 11962,
+      "canonical": "https://blandskron.cl/kroncode/security",
+      "titulo": "Seguridad · KronCode | BLANDSKRON",
+      "h1": [
+        "Seguridad"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 8,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/en/kroncode",
+      "estado": 200,
+      "profundidad": 2,
+      "ttfb_ms": 40.7,
+      "bytes_html": 14418,
+      "canonical": "https://blandskron.cl/en/kroncode",
+      "titulo": "Your Code. Your Models. Your Agents. · KronCode | BLANDSKRON",
+      "h1": [
+        "Your Code. Your Models. Your Agents."
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 8,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/kroncode/download",
+      "estado": 200,
+      "profundidad": 2,
+      "ttfb_ms": 41.9,
+      "bytes_html": 12141,
+      "canonical": "https://blandskron.cl/kroncode/download",
+      "titulo": "Descargas · KronCode | BLANDSKRON",
+      "h1": [
+        "Descargas"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 8,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/kroncode/privacy",
+      "estado": 200,
+      "profundidad": 2,
+      "ttfb_ms": 39.9,
+      "bytes_html": 16253,
+      "canonical": "https://blandskron.cl/kroncode/privacy",
+      "titulo": "Política de privacidad · KronCode | BLANDSKRON",
+      "h1": [
+        "Política de privacidad"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 8,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/kroncode/terms",
+      "estado": 200,
+      "profundidad": 2,
+      "ttfb_ms": 41.1,
+      "bytes_html": 12613,
+      "canonical": "https://blandskron.cl/kroncode/terms",
+      "titulo": "Términos de uso · KronCode | BLANDSKRON",
+      "h1": [
+        "Términos de uso"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 8,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/en/kronflow/docs",
+      "estado": 200,
+      "profundidad": 3,
+      "ttfb_ms": 45.5,
+      "bytes_html": 13526,
+      "canonical": "https://blandskron.cl/en/kronflow/docs",
+      "titulo": "Documentation · KronFlow | BLANDSKRON",
+      "h1": [
+        "Documentation"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 8,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/en/kronflow/changelog",
+      "estado": 200,
+      "profundidad": 3,
+      "ttfb_ms": 38.5,
+      "bytes_html": 12165,
+      "canonical": "https://blandskron.cl/en/kronflow/changelog",
+      "titulo": "Release history · KronFlow | BLANDSKRON",
+      "h1": [
+        "Release history"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 8,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/en/kronflow/support",
+      "estado": 200,
+      "profundidad": 3,
+      "ttfb_ms": 35.1,
+      "bytes_html": 12338,
+      "canonical": "https://blandskron.cl/en/kronflow/support",
+      "titulo": "Support · KronFlow | BLANDSKRON",
+      "h1": [
+        "Support"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 8,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/en/kronflow/security",
+      "estado": 200,
+      "profundidad": 3,
+      "ttfb_ms": 55.6,
+      "bytes_html": 12341,
+      "canonical": "https://blandskron.cl/en/kronflow/security",
+      "titulo": "Security · KronFlow | BLANDSKRON",
+      "h1": [
+        "Security"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 8,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/en/kronflow/download",
+      "estado": 200,
+      "profundidad": 3,
+      "ttfb_ms": 41.0,
+      "bytes_html": 13647,
+      "canonical": "https://blandskron.cl/en/kronflow/download",
+      "titulo": "Install · KronFlow | BLANDSKRON",
+      "h1": [
+        "Install"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 8,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/en/kronflow/terms",
+      "estado": 200,
+      "profundidad": 3,
+      "ttfb_ms": 39.3,
+      "bytes_html": 12807,
+      "canonical": "https://blandskron.cl/en/kronflow/terms",
+      "titulo": "Terms of use · KronFlow | BLANDSKRON",
+      "h1": [
+        "Terms of use"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 8,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/en/kronflow/privacy",
+      "estado": 200,
+      "profundidad": 3,
+      "ttfb_ms": 54.3,
+      "bytes_html": 13496,
+      "canonical": "https://blandskron.cl/en/kronflow/privacy",
+      "titulo": "Privacy · KronFlow | BLANDSKRON",
+      "h1": [
+        "Privacy"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 8,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/en/beaif/templates/",
+      "estado": 200,
+      "profundidad": 3,
+      "ttfb_ms": 48.2,
+      "bytes_html": 28688,
+      "canonical": "https://blandskron.cl/en/beaif/templates/",
+      "titulo": "Templates · BEAIF | BLANDSKRON SpA",
+      "h1": [
+        "Templates"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 14,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/en/beaif/registers/",
+      "estado": 200,
+      "profundidad": 3,
+      "ttfb_ms": 50.1,
+      "bytes_html": 20199,
+      "canonical": "https://blandskron.cl/en/beaif/registers/",
+      "titulo": "Registers · BEAIF | BLANDSKRON SpA",
+      "h1": [
+        "Registers"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 14,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/en/beaif/cycle/",
+      "estado": 200,
+      "profundidad": 3,
+      "ttfb_ms": 46.1,
+      "bytes_html": 15251,
+      "canonical": "https://blandskron.cl/en/beaif/cycle/",
+      "titulo": "Implementation cycle · BEAIF | BLANDSKRON SpA",
+      "h1": [
+        "Implementation cycle"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 14,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/en/beaif/references/",
+      "estado": 200,
+      "profundidad": 3,
+      "ttfb_ms": 48.4,
+      "bytes_html": 18354,
+      "canonical": "https://blandskron.cl/en/beaif/references/",
+      "titulo": "References · BEAIF | BLANDSKRON SpA",
+      "h1": [
+        "References"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 14,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/en/beaif/pillars/strategy-and-leadership/",
+      "estado": 200,
+      "profundidad": 3,
+      "ttfb_ms": 45.9,
+      "bytes_html": 23181,
+      "canonical": "https://blandskron.cl/en/beaif/pillars/strategy-and-leadership/",
+      "titulo": "Pillar 01 · Strategy and leadership · BEAIF | BLANDSKRON SpA",
+      "h1": [
+        "Pillar 01 Strategy and leadership"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 4,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/en/beaif/pillars/governance-ethics-and-compliance/",
+      "estado": 200,
+      "profundidad": 3,
+      "ttfb_ms": 49.8,
+      "bytes_html": 23382,
+      "canonical": "https://blandskron.cl/en/beaif/pillars/governance-ethics-and-compliance/",
+      "titulo": "Pillar 02 · Governance, ethics and compliance · BEAIF | BLANDSKRON SpA",
+      "h1": [
+        "Pillar 02 Governance, ethics and compliance"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 5,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/en/beaif/pillars/security-privacy-and-data/",
+      "estado": 200,
+      "profundidad": 3,
+      "ttfb_ms": 76.1,
+      "bytes_html": 23624,
+      "canonical": "https://blandskron.cl/en/beaif/pillars/security-privacy-and-data/",
+      "titulo": "Pillar 03 · Security, privacy and data · BEAIF | BLANDSKRON SpA",
+      "h1": [
+        "Pillar 03 Security, privacy and data"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 5,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/en/beaif/pillars/architecture-and-technology/",
+      "estado": 200,
+      "profundidad": 3,
+      "ttfb_ms": 58.1,
+      "bytes_html": 23717,
+      "canonical": "https://blandskron.cl/en/beaif/pillars/architecture-and-technology/",
+      "titulo": "Pillar 04 · Architecture and technology · BEAIF | BLANDSKRON SpA",
+      "h1": [
+        "Pillar 04 Architecture and technology"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 5,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/en/beaif/pillars/implementation-and-operations/",
+      "estado": 200,
+      "profundidad": 3,
+      "ttfb_ms": 51.1,
+      "bytes_html": 24253,
+      "canonical": "https://blandskron.cl/en/beaif/pillars/implementation-and-operations/",
+      "titulo": "Pillar 05 · Implementation and operations · BEAIF | BLANDSKRON SpA",
+      "h1": [
+        "Pillar 05 Implementation and operations"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 5,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/en/beaif/pillars/people-culture-and-adoption/",
+      "estado": 200,
+      "profundidad": 3,
+      "ttfb_ms": 113.2,
+      "bytes_html": 24017,
+      "canonical": "https://blandskron.cl/en/beaif/pillars/people-culture-and-adoption/",
+      "titulo": "Pillar 06 · People, culture and adoption · BEAIF | BLANDSKRON SpA",
+      "h1": [
+        "Pillar 06 People, culture and adoption"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 5,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/en/beaif/pillars/measurement-impact-and-value/",
+      "estado": 200,
+      "profundidad": 3,
+      "ttfb_ms": 62.0,
+      "bytes_html": 22351,
+      "canonical": "https://blandskron.cl/en/beaif/pillars/measurement-impact-and-value/",
+      "titulo": "Pillar 07 · Measurement, impact and value · BEAIF | BLANDSKRON SpA",
+      "h1": [
+        "Pillar 07 Measurement, impact and value"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 5,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/en/beaif/pillars/audit-and-continuous-improvement/",
+      "estado": 200,
+      "profundidad": 3,
+      "ttfb_ms": 60.0,
+      "bytes_html": 22036,
+      "canonical": "https://blandskron.cl/en/beaif/pillars/audit-and-continuous-improvement/",
+      "titulo": "Pillar 08 · Audit and continuous improvement · BEAIF | BLANDSKRON SpA",
+      "h1": [
+        "Pillar 08 Audit and continuous improvement"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 4,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/en/beaif/structure/",
+      "estado": 200,
+      "profundidad": 3,
+      "ttfb_ms": 122.5,
+      "bytes_html": 13412,
+      "canonical": "https://blandskron.cl/en/beaif/structure/",
+      "titulo": "Structure of each document · BEAIF | BLANDSKRON SpA",
+      "h1": [
+        "Structure of each document"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 14,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/en/kroncode/docs",
+      "estado": 200,
+      "profundidad": 3,
+      "ttfb_ms": 57.3,
+      "bytes_html": 12742,
+      "canonical": "https://blandskron.cl/en/kroncode/docs",
+      "titulo": "Documentation · KronCode | BLANDSKRON",
+      "h1": [
+        "Documentation"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 8,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/en/kroncode/changelog",
+      "estado": 200,
+      "profundidad": 3,
+      "ttfb_ms": 70.0,
+      "bytes_html": 11689,
+      "canonical": "https://blandskron.cl/en/kroncode/changelog",
+      "titulo": "Release history · KronCode | BLANDSKRON",
+      "h1": [
+        "Release history"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 8,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/en/kroncode/support",
+      "estado": 200,
+      "profundidad": 3,
+      "ttfb_ms": 56.9,
+      "bytes_html": 12545,
+      "canonical": "https://blandskron.cl/en/kroncode/support",
+      "titulo": "Technical support · KronCode | BLANDSKRON",
+      "h1": [
+        "Technical support"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 8,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/en/kroncode/security",
+      "estado": 200,
+      "profundidad": 3,
+      "ttfb_ms": 42.7,
+      "bytes_html": 11821,
+      "canonical": "https://blandskron.cl/en/kroncode/security",
+      "titulo": "Security · KronCode | BLANDSKRON",
+      "h1": [
+        "Security"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 8,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/en/kroncode/download",
+      "estado": 200,
+      "profundidad": 3,
+      "ttfb_ms": 61.2,
+      "bytes_html": 11930,
+      "canonical": "https://blandskron.cl/en/kroncode/download",
+      "titulo": "Downloads · KronCode | BLANDSKRON",
+      "h1": [
+        "Downloads"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 8,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/en/kroncode/privacy",
+      "estado": 200,
+      "profundidad": 3,
+      "ttfb_ms": 53.5,
+      "bytes_html": 15530,
+      "canonical": "https://blandskron.cl/en/kroncode/privacy",
+      "titulo": "Privacy policy · KronCode | BLANDSKRON",
+      "h1": [
+        "Privacy policy"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 8,
+      "en_sitemap": true
+    },
+    {
+      "url": "https://blandskron.cl/en/kroncode/terms",
+      "estado": 200,
+      "profundidad": 3,
+      "ttfb_ms": 43.4,
+      "bytes_html": 12327,
+      "canonical": "https://blandskron.cl/en/kroncode/terms",
+      "titulo": "Terms of use · KronCode | BLANDSKRON",
+      "h1": [
+        "Terms of use"
+      ],
+      "robots": "index, follow",
+      "enlaces_entrantes": 8,
+      "en_sitemap": true
+    }
+  ],
+  "sitemap_no_alcanzadas": []
+}

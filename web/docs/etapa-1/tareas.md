@@ -12,11 +12,11 @@ Cómo usarlas:
 | ID | Tarea | Prioridad | Estado | Fecha objetivo |
 | --- | --- | --- | --- | --- |
 | SEO-E1-001 | Decisiones de negocio y alcance | P0 | En progreso · docs/seo-e1-001-decisiones · 13-12-2026. Faltan D-E1-02, 03 y 04 | 15-12-2026 |
-| SEO-E1-002 | Línea base técnica | P0 | Pendiente | 15-12-2026 |
+| SEO-E1-002 | Línea base técnica | P0 | Terminada · docs/seo-e1-002-linea-base · 15-12-2026 | 15-12-2026 |
 | SEO-E1-003 | Search Console y Bing Webmaster Tools | P0 | Pendiente (usuario) | 16-12-2026 |
 | SEO-E1-004 | HTTPS obligatorio, HSTS y despliegue pendiente | P0 | Pendiente (usuario) | 16-12-2026 |
 | SEO-E1-005 | Mapa de palabras clave y línea base competitiva | P0 | Pendiente | 17-12-2026 |
-| SEO-E1-006 | Decisión de renderizado e indexabilidad sin JS | P1 | Terminada · feature/seo-e1-006-renderizado · 15-12-2026 | 15-12-2026 |
+| SEO-E1-006 | Decisión de renderizado e indexabilidad sin JS | P1 | Terminada · 64b8a8a · PR #19 | 15-12-2026 |
 | SEO-E1-007 | Sitemap con `lastmod` y `hreflang` | P1 | Pendiente | 17-12-2026 |
 | SEO-E1-008 | Política explícita de crawlers | P1 | Pendiente | 17-12-2026 |
 | SEO-E1-009 | Metadatos y Open Graph por URL | P1 | Pendiente | 19-12-2026 |
@@ -88,7 +88,7 @@ Cómo usarlas:
 - **Gates:** QG-6.
 - **Evidencias:** los JSON de Lighthouse resumidos, fecha y hora.
 - **Riesgos y reversión:** la variabilidad de red se mitiga con 3 ejecuciones y anotando la hora. Reversión: no aplica.
-- **Estado:** Pendiente, 15-12-2026.
+- **Estado:** Terminada el 15-12-2026 en `docs/seo-e1-002-linea-base`. Resultado en [linea-base.md](linea-base.md): las 13 plantillas cumplen la meta de O2 salvo accesibilidad 98 en el detalle de servicio (`heading-order`). CrUX sin dato hasta 003.
 
 ### SEO-E1-003 · Search Console y Bing Webmaster Tools
 
@@ -168,7 +168,7 @@ Cómo usarlas:
 - **Gates:** QG comunes.
 - **Evidencias:** salida de la prueba.
 - **Riesgos y reversión:** ninguno relevante. Reversión: revertir el PR.
-- **Estado:** Terminada el 15-12-2026 en `feature/seo-e1-006-renderizado`. Decisión DT-E1-01 registrada en la sección 7 del plan y prueba `test_indexable_sin_js` en verde (45 rutas públicas y 32 de productos).
+- **Estado:** Terminada el 15-12-2026 en `64b8a8a`, integrada con el PR #19. Decisión DT-E1-01 registrada en la sección 7 del plan y prueba `test_indexable_sin_js` en verde (45 rutas públicas y 32 de productos).
 
 ### SEO-E1-007 · Sitemap con `lastmod` y `hreflang`
 
