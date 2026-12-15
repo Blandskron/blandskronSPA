@@ -16,7 +16,7 @@ Cómo usarlas:
 | SEO-E1-003 | Search Console y Bing Webmaster Tools | P0 | Pendiente (usuario) | 16-12-2026 |
 | SEO-E1-004 | HTTPS obligatorio, HSTS y despliegue pendiente | P0 | Pendiente (usuario) | 16-12-2026 |
 | SEO-E1-005 | Mapa de palabras clave y línea base competitiva | P0 | Pendiente | 17-12-2026 |
-| SEO-E1-006 | Decisión de renderizado e indexabilidad sin JS | P1 | Pendiente | 15-12-2026 |
+| SEO-E1-006 | Decisión de renderizado e indexabilidad sin JS | P1 | Terminada · feature/seo-e1-006-renderizado · 15-12-2026 | 15-12-2026 |
 | SEO-E1-007 | Sitemap con `lastmod` y `hreflang` | P1 | Pendiente | 17-12-2026 |
 | SEO-E1-008 | Política explícita de crawlers | P1 | Pendiente | 17-12-2026 |
 | SEO-E1-009 | Metadatos y Open Graph por URL | P1 | Pendiente | 19-12-2026 |
@@ -168,7 +168,7 @@ Cómo usarlas:
 - **Gates:** QG comunes.
 - **Evidencias:** salida de la prueba.
 - **Riesgos y reversión:** ninguno relevante. Reversión: revertir el PR.
-- **Estado:** Pendiente, 15-12-2026.
+- **Estado:** Terminada el 15-12-2026 en `feature/seo-e1-006-renderizado`. Decisión DT-E1-01 registrada en la sección 7 del plan y prueba `test_indexable_sin_js` en verde (45 rutas públicas y 32 de productos).
 
 ### SEO-E1-007 · Sitemap con `lastmod` y `hreflang`
 
