@@ -1,0 +1,1662 @@
+{
+  "lighthouse": "13.8.0",
+  "plantillas": {
+    "Portada": "/",
+    "Servicios": "/servicios/",
+    "Detalle de servicio": "/servicios/ingenieria-de-software/",
+    "Tecnología propia": "/tecnologia-propia/",
+    "Empresa": "/empresa/",
+    "Cultura": "/cultura/",
+    "Contacto": "/contacto/",
+    "Legal": "/privacidad/",
+    "KronCode": "/kroncode",
+    "KronFlow": "/kronflow",
+    "BEAIF portada": "/beaif/",
+    "BEAIF pilar": "/beaif/pilares/estrategia-y-liderazgo/",
+    "BEAIF catálogo": "/beaif/plantillas/"
+  },
+  "resultados": {
+    "movil": {
+      "Portada": {
+        "ejecuciones_validas": 3,
+        "errores_de_lighthouse": 5,
+        "performance": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "accessibility": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "best-practices": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "seo": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "lcp_ms": {
+          "mediana": 1218.538,
+          "min": 1009.8965000000001,
+          "max": 1240.2075,
+          "n": 3
+        },
+        "cls": {
+          "mediana": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        },
+        "tbt_ms": {
+          "mediana": 0,
+          "min": 0,
+          "max": 2,
+          "n": 3
+        },
+        "ttfb_ms": {
+          "mediana": 170,
+          "min": 133,
+          "max": 172,
+          "n": 3
+        },
+        "peso_kb": {
+          "mediana": 117.96484375,
+          "min": 117.94921875,
+          "max": 118.00390625,
+          "n": 3
+        },
+        "horas": [
+          "2026-12-15T14:04:47.144Z",
+          "2026-12-15T14:05:00.866Z",
+          "2026-12-15T14:05:16.594Z"
+        ]
+      },
+      "Servicios": {
+        "ejecuciones_validas": 3,
+        "errores_de_lighthouse": 0,
+        "performance": {
+          "mediana": 100,
+          "min": 99,
+          "max": 100,
+          "n": 3
+        },
+        "accessibility": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "best-practices": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "seo": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "lcp_ms": {
+          "mediana": 921.778,
+          "min": 921.422,
+          "max": 1095.827,
+          "n": 3
+        },
+        "cls": {
+          "mediana": 2.681198575223092e-05,
+          "min": 2.681198575223092e-05,
+          "max": 2.681198575223092e-05,
+          "n": 3
+        },
+        "tbt_ms": {
+          "mediana": 55.5,
+          "min": 0,
+          "max": 132,
+          "n": 3
+        },
+        "ttfb_ms": {
+          "mediana": 71,
+          "min": 65,
+          "max": 88,
+          "n": 3
+        },
+        "peso_kb": {
+          "mediana": 110.5283203125,
+          "min": 110.5283203125,
+          "max": 110.5732421875,
+          "n": 3
+        },
+        "horas": [
+          "2026-12-15T13:44:45.267Z",
+          "2026-12-15T13:45:01.508Z",
+          "2026-12-15T13:45:22.551Z"
+        ]
+      },
+      "Detalle de servicio": {
+        "ejecuciones_validas": 3,
+        "errores_de_lighthouse": 2,
+        "performance": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "accessibility": {
+          "mediana": 98,
+          "min": 98,
+          "max": 98,
+          "n": 3
+        },
+        "best-practices": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "seo": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "lcp_ms": {
+          "mediana": 1042.355,
+          "min": 927.226,
+          "max": 1075.009,
+          "n": 3
+        },
+        "cls": {
+          "mediana": 0.00041178991033842,
+          "min": 0,
+          "max": 0.00041178991033842,
+          "n": 3
+        },
+        "tbt_ms": {
+          "mediana": 0,
+          "min": 0,
+          "max": 38.5,
+          "n": 3
+        },
+        "ttfb_ms": {
+          "mediana": 150,
+          "min": 138,
+          "max": 167,
+          "n": 3
+        },
+        "peso_kb": {
+          "mediana": 111.0556640625,
+          "min": 111.05078125,
+          "max": 111.1005859375,
+          "n": 3
+        },
+        "horas": [
+          "2026-12-15T14:05:56.496Z",
+          "2026-12-15T13:47:04.674Z",
+          "2026-12-15T14:06:13.087Z"
+        ]
+      },
+      "Tecnología propia": {
+        "ejecuciones_validas": 3,
+        "errores_de_lighthouse": 2,
+        "performance": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "accessibility": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "best-practices": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "seo": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "lcp_ms": {
+          "mediana": 931.159,
+          "min": 925.291,
+          "max": 1043.905,
+          "n": 3
+        },
+        "cls": {
+          "mediana": 0.0001709422338059546,
+          "min": 0,
+          "max": 0.0001709422338059546,
+          "n": 3
+        },
+        "tbt_ms": {
+          "mediana": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        },
+        "ttfb_ms": {
+          "mediana": 145,
+          "min": 93,
+          "max": 246,
+          "n": 3
+        },
+        "peso_kb": {
+          "mediana": 109.19921875,
+          "min": 109.19921875,
+          "max": 109.19921875,
+          "n": 3
+        },
+        "horas": [
+          "2026-12-15T14:06:34.407Z",
+          "2026-12-15T14:06:44.537Z",
+          "2026-12-15T13:49:03.098Z"
+        ]
+      },
+      "Empresa": {
+        "ejecuciones_validas": 3,
+        "errores_de_lighthouse": 0,
+        "performance": {
+          "mediana": 100,
+          "min": 98,
+          "max": 100,
+          "n": 3
+        },
+        "accessibility": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "best-practices": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "seo": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "lcp_ms": {
+          "mediana": 1044.245,
+          "min": 926.306,
+          "max": 1055.126,
+          "n": 3
+        },
+        "cls": {
+          "mediana": 2.018106454468994e-05,
+          "min": 0,
+          "max": 2.018106454468994e-05,
+          "n": 3
+        },
+        "tbt_ms": {
+          "mediana": 0,
+          "min": 0,
+          "max": 161,
+          "n": 3
+        },
+        "ttfb_ms": {
+          "mediana": 92,
+          "min": 90,
+          "max": 126,
+          "n": 3
+        },
+        "peso_kb": {
+          "mediana": 110.4443359375,
+          "min": 110.421875,
+          "max": 110.4443359375,
+          "n": 3
+        },
+        "horas": [
+          "2026-12-15T13:50:18.463Z",
+          "2026-12-15T13:50:42.091Z",
+          "2026-12-15T13:50:59.151Z"
+        ]
+      },
+      "Cultura": {
+        "ejecuciones_validas": 3,
+        "errores_de_lighthouse": 2,
+        "performance": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "accessibility": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "best-practices": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "seo": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "lcp_ms": {
+          "mediana": 926.875,
+          "min": 921.67,
+          "max": 1036.662,
+          "n": 3
+        },
+        "cls": {
+          "mediana": 0.0002920589685395749,
+          "min": 0,
+          "max": 0.0002920589685395749,
+          "n": 3
+        },
+        "tbt_ms": {
+          "mediana": 0,
+          "min": 0,
+          "max": 61,
+          "n": 3
+        },
+        "ttfb_ms": {
+          "mediana": 111,
+          "min": 98,
+          "max": 115,
+          "n": 3
+        },
+        "peso_kb": {
+          "mediana": 114.6591796875,
+          "min": 114.63671875,
+          "max": 114.6591796875,
+          "n": 3
+        },
+        "horas": [
+          "2026-12-15T14:07:40.155Z",
+          "2026-12-15T14:07:50.520Z",
+          "2026-12-15T13:52:48.089Z"
+        ]
+      },
+      "Contacto": {
+        "ejecuciones_validas": 3,
+        "errores_de_lighthouse": 1,
+        "performance": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "accessibility": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "best-practices": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "seo": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "lcp_ms": {
+          "mediana": 931.4905,
+          "min": 926.705,
+          "max": 1140.4805000000001,
+          "n": 3
+        },
+        "cls": {
+          "mediana": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        },
+        "tbt_ms": {
+          "mediana": 0,
+          "min": 0,
+          "max": 23,
+          "n": 3
+        },
+        "ttfb_ms": {
+          "mediana": 93,
+          "min": 85,
+          "max": 143,
+          "n": 3
+        },
+        "peso_kb": {
+          "mediana": 110.00390625,
+          "min": 109.9609375,
+          "max": 110.072265625,
+          "n": 3
+        },
+        "horas": [
+          "2026-12-15T13:53:44.263Z",
+          "2026-12-15T13:53:56.596Z",
+          "2026-12-15T14:08:01.006Z"
+        ]
+      },
+      "Legal": {
+        "ejecuciones_validas": 3,
+        "errores_de_lighthouse": 0,
+        "performance": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "accessibility": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "best-practices": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "seo": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "lcp_ms": {
+          "mediana": 923.971,
+          "min": 923.132,
+          "max": 974.241,
+          "n": 3
+        },
+        "cls": {
+          "mediana": 0.001535247595255189,
+          "min": 0.001535247595255189,
+          "max": 0.001535247595255189,
+          "n": 3
+        },
+        "tbt_ms": {
+          "mediana": 51.5,
+          "min": 0,
+          "max": 53,
+          "n": 3
+        },
+        "ttfb_ms": {
+          "mediana": 52,
+          "min": 51,
+          "max": 97,
+          "n": 3
+        },
+        "peso_kb": {
+          "mediana": 110.041015625,
+          "min": 110.041015625,
+          "max": 110.041015625,
+          "n": 3
+        },
+        "horas": [
+          "2026-12-15T13:55:00.088Z",
+          "2026-12-15T13:55:13.377Z",
+          "2026-12-15T13:55:25.033Z"
+        ]
+      },
+      "KronCode": {
+        "ejecuciones_validas": 3,
+        "errores_de_lighthouse": 0,
+        "performance": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "accessibility": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "best-practices": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "seo": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "lcp_ms": {
+          "mediana": 1610.9295,
+          "min": 1531.9685,
+          "max": 1620.0304999999998,
+          "n": 3
+        },
+        "cls": {
+          "mediana": 0.0001335266084498926,
+          "min": 0,
+          "max": 0.0001335266084498926,
+          "n": 3
+        },
+        "tbt_ms": {
+          "mediana": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        },
+        "ttfb_ms": {
+          "mediana": 99,
+          "min": 50,
+          "max": 157,
+          "n": 3
+        },
+        "peso_kb": {
+          "mediana": 249.2607421875,
+          "min": 249.2607421875,
+          "max": 249.2626953125,
+          "n": 3
+        },
+        "horas": [
+          "2026-12-15T13:56:14.932Z",
+          "2026-12-15T13:56:26.854Z",
+          "2026-12-15T13:56:39.652Z"
+        ]
+      },
+      "KronFlow": {
+        "ejecuciones_validas": 3,
+        "errores_de_lighthouse": 1,
+        "performance": {
+          "mediana": 99,
+          "min": 99,
+          "max": 99,
+          "n": 3
+        },
+        "accessibility": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "best-practices": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "seo": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "lcp_ms": {
+          "mediana": 2064.773,
+          "min": 2052.944,
+          "max": 2113.376,
+          "n": 3
+        },
+        "cls": {
+          "mediana": 0.0002717744314557551,
+          "min": 0.0002717744314557551,
+          "max": 0.0002717744314557551,
+          "n": 3
+        },
+        "tbt_ms": {
+          "mediana": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        },
+        "ttfb_ms": {
+          "mediana": 86,
+          "min": 54,
+          "max": 88,
+          "n": 3
+        },
+        "peso_kb": {
+          "mediana": 281.109375,
+          "min": 281.109375,
+          "max": 281.1337890625,
+          "n": 3
+        },
+        "horas": [
+          "2026-12-15T13:57:21.325Z",
+          "2026-12-15T13:57:31.296Z",
+          "2026-12-15T14:08:12.092Z"
+        ]
+      },
+      "BEAIF portada": {
+        "ejecuciones_validas": 3,
+        "errores_de_lighthouse": 2,
+        "performance": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "accessibility": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "best-practices": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "seo": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "lcp_ms": {
+          "mediana": 1092.492,
+          "min": 997.749,
+          "max": 1095.313,
+          "n": 3
+        },
+        "cls": {
+          "mediana": 0.0001236295272720789,
+          "min": 0,
+          "max": 0.0001236295272720789,
+          "n": 3
+        },
+        "tbt_ms": {
+          "mediana": 0,
+          "min": 0,
+          "max": 46,
+          "n": 3
+        },
+        "ttfb_ms": {
+          "mediana": 153,
+          "min": 91,
+          "max": 501,
+          "n": 3
+        },
+        "peso_kb": {
+          "mediana": 113.8876953125,
+          "min": 113.8876953125,
+          "max": 113.888671875,
+          "n": 3
+        },
+        "horas": [
+          "2026-12-15T14:09:29.108Z",
+          "2026-12-15T13:59:13.235Z",
+          "2026-12-15T13:59:28.119Z"
+        ]
+      },
+      "BEAIF pilar": {
+        "ejecuciones_validas": 3,
+        "errores_de_lighthouse": 0,
+        "performance": {
+          "mediana": 100,
+          "min": 99,
+          "max": 100,
+          "n": 3
+        },
+        "accessibility": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "best-practices": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "seo": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "lcp_ms": {
+          "mediana": 1033.4389999999999,
+          "min": 1013.928,
+          "max": 1035.239,
+          "n": 3
+        },
+        "cls": {
+          "mediana": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        },
+        "tbt_ms": {
+          "mediana": 2,
+          "min": 0,
+          "max": 38,
+          "n": 3
+        },
+        "ttfb_ms": {
+          "mediana": 124,
+          "min": 55,
+          "max": 379,
+          "n": 3
+        },
+        "peso_kb": {
+          "mediana": 113.0029296875,
+          "min": 112.978515625,
+          "max": 113.0244140625,
+          "n": 3
+        },
+        "horas": [
+          "2026-12-15T14:00:17.286Z",
+          "2026-12-15T14:00:35.708Z",
+          "2026-12-15T14:00:52.116Z"
+        ]
+      },
+      "BEAIF catálogo": {
+        "ejecuciones_validas": 3,
+        "errores_de_lighthouse": 0,
+        "performance": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "accessibility": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "best-practices": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "seo": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "lcp_ms": {
+          "mediana": 988.056,
+          "min": 928.759,
+          "max": 1068.05,
+          "n": 3
+        },
+        "cls": {
+          "mediana": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        },
+        "tbt_ms": {
+          "mediana": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        },
+        "ttfb_ms": {
+          "mediana": 122,
+          "min": 117,
+          "max": 489,
+          "n": 3
+        },
+        "peso_kb": {
+          "mediana": 113.369140625,
+          "min": 113.3662109375,
+          "max": 113.3896484375,
+          "n": 3
+        },
+        "horas": [
+          "2026-12-15T14:02:03.811Z",
+          "2026-12-15T14:02:16.150Z",
+          "2026-12-15T14:02:26.359Z"
+        ]
+      }
+    },
+    "escritorio": {
+      "Portada": {
+        "ejecuciones_validas": 3,
+        "errores_de_lighthouse": 1,
+        "performance": {
+          "mediana": 100,
+          "min": 98,
+          "max": 100,
+          "n": 3
+        },
+        "accessibility": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "best-practices": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "seo": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "lcp_ms": {
+          "mediana": 308.74,
+          "min": 264.099,
+          "max": 325.606,
+          "n": 3
+        },
+        "cls": {
+          "mediana": 4.489666425216149e-05,
+          "min": 0,
+          "max": 0.002827871373429639,
+          "n": 3
+        },
+        "tbt_ms": {
+          "mediana": 0,
+          "min": 0,
+          "max": 119.99999999999994,
+          "n": 3
+        },
+        "ttfb_ms": {
+          "mediana": 151,
+          "min": 129,
+          "max": 184,
+          "n": 3
+        },
+        "peso_kb": {
+          "mediana": 117.970703125,
+          "min": 117.896484375,
+          "max": 118.0029296875,
+          "n": 3
+        },
+        "horas": [
+          "2026-12-15T14:05:35.887Z",
+          "2026-12-15T13:44:05.433Z",
+          "2026-12-15T13:44:26.826Z"
+        ]
+      },
+      "Servicios": {
+        "ejecuciones_validas": 3,
+        "errores_de_lighthouse": 0,
+        "performance": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "accessibility": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "best-practices": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "seo": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "lcp_ms": {
+          "mediana": 364.95799999999997,
+          "min": 351.28200000000004,
+          "max": 374.71799999999996,
+          "n": 3
+        },
+        "cls": {
+          "mediana": 4.562219097392902e-06,
+          "min": 4.562219097392902e-06,
+          "max": 0.0001648080815338704,
+          "n": 3
+        },
+        "tbt_ms": {
+          "mediana": 0,
+          "min": 0,
+          "max": 11,
+          "n": 3
+        },
+        "ttfb_ms": {
+          "mediana": 64,
+          "min": 62,
+          "max": 149,
+          "n": 3
+        },
+        "peso_kb": {
+          "mediana": 110.5283203125,
+          "min": 110.50390625,
+          "max": 110.544921875,
+          "n": 3
+        },
+        "horas": [
+          "2026-12-15T13:45:42.867Z",
+          "2026-12-15T13:46:04.102Z",
+          "2026-12-15T13:46:27.299Z"
+        ]
+      },
+      "Detalle de servicio": {
+        "ejecuciones_validas": 3,
+        "errores_de_lighthouse": 1,
+        "performance": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "accessibility": {
+          "mediana": 98,
+          "min": 98,
+          "max": 98,
+          "n": 3
+        },
+        "best-practices": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "seo": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "lcp_ms": {
+          "mediana": 286.03,
+          "min": 261.23699999999997,
+          "max": 301.979,
+          "n": 3
+        },
+        "cls": {
+          "mediana": 6.871653940523188e-05,
+          "min": 6.871653940523188e-05,
+          "max": 6.871653940523188e-05,
+          "n": 3
+        },
+        "tbt_ms": {
+          "mediana": 0,
+          "min": 0,
+          "max": 6,
+          "n": 3
+        },
+        "ttfb_ms": {
+          "mediana": 106,
+          "min": 103,
+          "max": 186,
+          "n": 3
+        },
+        "peso_kb": {
+          "mediana": 111.0556640625,
+          "min": 111.05078125,
+          "max": 111.0712890625,
+          "n": 3
+        },
+        "horas": [
+          "2026-12-15T13:47:34.508Z",
+          "2026-12-15T13:47:50.896Z",
+          "2026-12-15T14:06:23.153Z"
+        ]
+      },
+      "Tecnología propia": {
+        "ejecuciones_validas": 3,
+        "errores_de_lighthouse": 2,
+        "performance": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "accessibility": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "best-practices": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "seo": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "lcp_ms": {
+          "mediana": 298.156,
+          "min": 274.608,
+          "max": 322.433,
+          "n": 3
+        },
+        "cls": {
+          "mediana": 4.713013750144377e-05,
+          "min": 4.713013750144377e-05,
+          "max": 0.0001604383289415603,
+          "n": 3
+        },
+        "tbt_ms": {
+          "mediana": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        },
+        "ttfb_ms": {
+          "mediana": 101,
+          "min": 100,
+          "max": 114,
+          "n": 3
+        },
+        "peso_kb": {
+          "mediana": 109.19921875,
+          "min": 109.193359375,
+          "max": 109.244140625,
+          "n": 3
+        },
+        "horas": [
+          "2026-12-15T14:06:54.638Z",
+          "2026-12-15T14:07:07.192Z",
+          "2026-12-15T13:50:01.521Z"
+        ]
+      },
+      "Empresa": {
+        "ejecuciones_validas": 3,
+        "errores_de_lighthouse": 2,
+        "performance": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "accessibility": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "best-practices": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "seo": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "lcp_ms": {
+          "mediana": 278.259,
+          "min": 260.725,
+          "max": 343.534,
+          "n": 3
+        },
+        "cls": {
+          "mediana": 3.45768184223462e-06,
+          "min": 3.45768184223462e-06,
+          "max": 3.45768184223462e-06,
+          "n": 3
+        },
+        "tbt_ms": {
+          "mediana": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        },
+        "ttfb_ms": {
+          "mediana": 66,
+          "min": 55,
+          "max": 105,
+          "n": 3
+        },
+        "peso_kb": {
+          "mediana": 110.421875,
+          "min": 110.421875,
+          "max": 110.466796875,
+          "n": 3
+        },
+        "horas": [
+          "2026-12-15T14:07:17.370Z",
+          "2026-12-15T14:07:30.108Z",
+          "2026-12-15T13:52:04.313Z"
+        ]
+      },
+      "Cultura": {
+        "ejecuciones_validas": 3,
+        "errores_de_lighthouse": 0,
+        "performance": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "accessibility": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "best-practices": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "seo": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "lcp_ms": {
+          "mediana": 333.28499999999997,
+          "min": 303.956,
+          "max": 334.799,
+          "n": 3
+        },
+        "cls": {
+          "mediana": 0.005890448608122825,
+          "min": 0.005890448608122825,
+          "max": 0.005890448608122825,
+          "n": 3
+        },
+        "tbt_ms": {
+          "mediana": 16,
+          "min": 0,
+          "max": 16,
+          "n": 3
+        },
+        "ttfb_ms": {
+          "mediana": 81,
+          "min": 81,
+          "max": 123,
+          "n": 3
+        },
+        "peso_kb": {
+          "mediana": 114.654296875,
+          "min": 114.63671875,
+          "max": 114.65625,
+          "n": 3
+        },
+        "horas": [
+          "2026-12-15T13:53:00.733Z",
+          "2026-12-15T13:53:17.340Z",
+          "2026-12-15T13:53:31.465Z"
+        ]
+      },
+      "Contacto": {
+        "ejecuciones_validas": 3,
+        "errores_de_lighthouse": 0,
+        "performance": {
+          "mediana": 100,
+          "min": 99,
+          "max": 100,
+          "n": 3
+        },
+        "accessibility": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "best-practices": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "seo": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "lcp_ms": {
+          "mediana": 284.48,
+          "min": 271.7425,
+          "max": 388.644,
+          "n": 3
+        },
+        "cls": {
+          "mediana": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        },
+        "tbt_ms": {
+          "mediana": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        },
+        "ttfb_ms": {
+          "mediana": 109,
+          "min": 71,
+          "max": 128,
+          "n": 3
+        },
+        "peso_kb": {
+          "mediana": 110.0234375,
+          "min": 109.966796875,
+          "max": 110.0322265625,
+          "n": 3
+        },
+        "horas": [
+          "2026-12-15T13:54:21.763Z",
+          "2026-12-15T13:54:35.345Z",
+          "2026-12-15T13:54:46.842Z"
+        ]
+      },
+      "Legal": {
+        "ejecuciones_validas": 3,
+        "errores_de_lighthouse": 0,
+        "performance": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "accessibility": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "best-practices": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "seo": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "lcp_ms": {
+          "mediana": 289.986,
+          "min": 282.157,
+          "max": 333.522,
+          "n": 3
+        },
+        "cls": {
+          "mediana": 0.0001713421216546494,
+          "min": 0.0001713421216546494,
+          "max": 0.0026096741223840744,
+          "n": 3
+        },
+        "tbt_ms": {
+          "mediana": 0,
+          "min": 0,
+          "max": 3,
+          "n": 3
+        },
+        "ttfb_ms": {
+          "mediana": 97,
+          "min": 87,
+          "max": 195,
+          "n": 3
+        },
+        "peso_kb": {
+          "mediana": 110.0634765625,
+          "min": 110.0576171875,
+          "max": 110.0859375,
+          "n": 3
+        },
+        "horas": [
+          "2026-12-15T13:55:37.233Z",
+          "2026-12-15T13:55:48.977Z",
+          "2026-12-15T13:56:02.349Z"
+        ]
+      },
+      "KronCode": {
+        "ejecuciones_validas": 3,
+        "errores_de_lighthouse": 0,
+        "performance": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "accessibility": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "best-practices": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "seo": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "lcp_ms": {
+          "mediana": 393.23900000000003,
+          "min": 380.1205,
+          "max": 405.7075,
+          "n": 3
+        },
+        "cls": {
+          "mediana": 9.455664133674647e-05,
+          "min": 9.455664133674647e-05,
+          "max": 9.455664133674647e-05,
+          "n": 3
+        },
+        "tbt_ms": {
+          "mediana": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        },
+        "ttfb_ms": {
+          "mediana": 81,
+          "min": 66,
+          "max": 82,
+          "n": 3
+        },
+        "peso_kb": {
+          "mediana": 249.2451171875,
+          "min": 249.2451171875,
+          "max": 249.25,
+          "n": 3
+        },
+        "horas": [
+          "2026-12-15T13:56:50.400Z",
+          "2026-12-15T13:57:00.990Z",
+          "2026-12-15T13:57:11.435Z"
+        ]
+      },
+      "KronFlow": {
+        "ejecuciones_validas": 3,
+        "errores_de_lighthouse": 4,
+        "performance": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "accessibility": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "best-practices": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "seo": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "lcp_ms": {
+          "mediana": 472.42499999999995,
+          "min": 456.63800000000003,
+          "max": 488.7819999999999,
+          "n": 3
+        },
+        "cls": {
+          "mediana": 0.0001524742485113784,
+          "min": 4.540683666096318e-05,
+          "max": 0.0001524742485113784,
+          "n": 3
+        },
+        "tbt_ms": {
+          "mediana": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        },
+        "ttfb_ms": {
+          "mediana": 93,
+          "min": 91,
+          "max": 117,
+          "n": 3
+        },
+        "peso_kb": {
+          "mediana": 281.1103515625,
+          "min": 281.087890625,
+          "max": 281.15625,
+          "n": 3
+        },
+        "horas": [
+          "2026-12-15T14:08:22.171Z",
+          "2026-12-15T14:08:45.532Z",
+          "2026-12-15T14:08:58.936Z"
+        ]
+      },
+      "BEAIF portada": {
+        "ejecuciones_validas": 3,
+        "errores_de_lighthouse": 0,
+        "performance": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "accessibility": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "best-practices": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "seo": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "lcp_ms": {
+          "mediana": 287.523,
+          "min": 285.022,
+          "max": 349.975,
+          "n": 3
+        },
+        "cls": {
+          "mediana": 9.569677873969994e-05,
+          "min": 4.574233797521208e-05,
+          "max": 9.569677873969994e-05,
+          "n": 3
+        },
+        "tbt_ms": {
+          "mediana": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        },
+        "ttfb_ms": {
+          "mediana": 127,
+          "min": 74,
+          "max": 143,
+          "n": 3
+        },
+        "peso_kb": {
+          "mediana": 113.900390625,
+          "min": 113.8935546875,
+          "max": 113.9345703125,
+          "n": 3
+        },
+        "horas": [
+          "2026-12-15T13:59:39.132Z",
+          "2026-12-15T13:59:52.305Z",
+          "2026-12-15T14:00:02.766Z"
+        ]
+      },
+      "BEAIF pilar": {
+        "ejecuciones_validas": 3,
+        "errores_de_lighthouse": 0,
+        "performance": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "accessibility": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "best-practices": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "seo": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "lcp_ms": {
+          "mediana": 331.769,
+          "min": 320.418,
+          "max": 429.553,
+          "n": 3
+        },
+        "cls": {
+          "mediana": 4.574233797521208e-05,
+          "min": 4.574233797521208e-05,
+          "max": 4.574233797521208e-05,
+          "n": 3
+        },
+        "tbt_ms": {
+          "mediana": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        },
+        "ttfb_ms": {
+          "mediana": 157,
+          "min": 133,
+          "max": 182,
+          "n": 3
+        },
+        "peso_kb": {
+          "mediana": 112.95703125,
+          "min": 112.931640625,
+          "max": 112.978515625,
+          "n": 3
+        },
+        "horas": [
+          "2026-12-15T14:01:11.236Z",
+          "2026-12-15T14:01:31.243Z",
+          "2026-12-15T14:01:49.088Z"
+        ]
+      },
+      "BEAIF catálogo": {
+        "ejecuciones_validas": 3,
+        "errores_de_lighthouse": 0,
+        "performance": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "accessibility": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "best-practices": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "seo": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100,
+          "n": 3
+        },
+        "lcp_ms": {
+          "mediana": 281.581,
+          "min": 275.26599999999996,
+          "max": 293.091,
+          "n": 3
+        },
+        "cls": {
+          "mediana": 4.574233797521208e-05,
+          "min": 4.574233797521208e-05,
+          "max": 4.574233797521208e-05,
+          "n": 3
+        },
+        "tbt_ms": {
+          "mediana": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        },
+        "ttfb_ms": {
+          "mediana": 112,
+          "min": 106,
+          "max": 198,
+          "n": 3
+        },
+        "peso_kb": {
+          "mediana": 113.3671875,
+          "min": 113.365234375,
+          "max": 113.3818359375,
+          "n": 3
+        },
+        "horas": [
+          "2026-12-15T14:02:36.420Z",
+          "2026-12-15T14:02:46.098Z",
+          "2026-12-15T14:02:58.452Z"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "fecha": "2026-12-15T10:41:32-03:00",
+  "plantillas": [
+    {
+      "plantilla": "Portada",
+      "ruta": "/",
+      "primera_ms": 105.7,
+      "caliente_mediana_ms": 73.0,
+      "caliente_min_ms": 58.2,
+      "caliente_max_ms": 117.0,
+      "bytes_html": 60396
+    },
+    {
+      "plantilla": "Servicios",
+      "ruta": "/servicios/",
+      "primera_ms": 56.1,
+      "caliente_mediana_ms": 50.6,
+      "caliente_min_ms": 43.9,
+      "caliente_max_ms": 68.1,
+      "bytes_html": 18806
+    },
+    {
+      "plantilla": "Detalle de servicio",
+      "ruta": "/servicios/ingenieria-de-software/",
+      "primera_ms": 43.8,
+      "caliente_mediana_ms": 56.1,
+      "caliente_min_ms": 41.0,
+      "caliente_max_ms": 71.5,
+      "bytes_html": 22917
+    },
+    {
+      "plantilla": "Tecnología propia",
+      "ruta": "/tecnologia-propia/",
+      "primera_ms": 65.9,
+      "caliente_mediana_ms": 47.2,
+      "caliente_min_ms": 41.8,
+      "caliente_max_ms": 55.7,
+      "bytes_html": 15059
+    },
+    {
+      "plantilla": "Empresa",
+      "ruta": "/empresa/",
+      "primera_ms": 69.4,
+      "caliente_mediana_ms": 53.1,
+      "caliente_min_ms": 42.9,
+      "caliente_max_ms": 88.9,
+      "bytes_html": 18638
+    },
+    {
+      "plantilla": "Cultura",
+      "ruta": "/cultura/",
+      "primera_ms": 77.7,
+      "caliente_mediana_ms": 54.5,
+      "caliente_min_ms": 48.3,
+      "caliente_max_ms": 67.5,
+      "bytes_html": 41681
+    },
+    {
+      "plantilla": "Contacto",
+      "ruta": "/contacto/",
+      "primera_ms": 51.1,
+      "caliente_mediana_ms": 48.6,
+      "caliente_min_ms": 42.8,
+      "caliente_max_ms": 66.2,
+      "bytes_html": 14898
+    },
+    {
+      "plantilla": "Legal",
+      "ruta": "/privacidad/",
+      "primera_ms": 34.7,
+      "caliente_mediana_ms": 37.9,
+      "caliente_min_ms": 33.3,
+      "caliente_max_ms": 77.1,
+      "bytes_html": 15053
+    },
+    {
+      "plantilla": "KronCode",
+      "ruta": "/kroncode",
+      "primera_ms": 48.4,
+      "caliente_mediana_ms": 40.8,
+      "caliente_min_ms": 37.3,
+      "caliente_max_ms": 78.2,
+      "bytes_html": 14568
+    },
+    {
+      "plantilla": "KronFlow",
+      "ruta": "/kronflow",
+      "primera_ms": 58.2,
+      "caliente_mediana_ms": 59.3,
+      "caliente_min_ms": 42.4,
+      "caliente_max_ms": 64.6,
+      "bytes_html": 15673
+    },
+    {
+      "plantilla": "BEAIF portada",
+      "ruta": "/beaif/",
+      "primera_ms": 60.4,
+      "caliente_mediana_ms": 50.6,
+      "caliente_min_ms": 41.8,
+      "caliente_max_ms": 271.5,
+      "bytes_html": 26324
+    },
+    {
+      "plantilla": "BEAIF pilar",
+      "ruta": "/beaif/pilares/estrategia-y-liderazgo/",
+      "primera_ms": 57.5,
+      "caliente_mediana_ms": 51.3,
+      "caliente_min_ms": 45.9,
+      "caliente_max_ms": 64.5,
+      "bytes_html": 23322
+    },
+    {
+      "plantilla": "BEAIF catálogo",
+      "ruta": "/beaif/plantillas/",
+      "primera_ms": 73.9,
+      "caliente_mediana_ms": 56.8,
+      "caliente_min_ms": 45.2,
+      "caliente_max_ms": 75.5,
+      "bytes_html": 29292
+    }
+  ],
+  "http": {
+    "estado": 200,
+    "location": "",
+    "hsts_https": ""
+  }
+}
