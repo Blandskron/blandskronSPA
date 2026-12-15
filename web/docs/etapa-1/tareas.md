@@ -12,10 +12,10 @@ Cómo usarlas:
 | ID | Tarea | Prioridad | Estado | Fecha objetivo |
 | --- | --- | --- | --- | --- |
 | SEO-E1-001 | Decisiones de negocio y alcance | P0 | En progreso · docs/seo-e1-001-decisiones · 13-12-2026. Faltan D-E1-02, 03 y 04 | 15-12-2026 |
-| SEO-E1-002 | Línea base técnica | P0 | Terminada · docs/seo-e1-002-linea-base · 15-12-2026 | 15-12-2026 |
+| SEO-E1-002 | Línea base técnica | P0 | Terminada · e9f75a2 · PR #20 | 15-12-2026 |
 | SEO-E1-003 | Search Console y Bing Webmaster Tools | P0 | Pendiente (usuario) | 16-12-2026 |
 | SEO-E1-004 | HTTPS obligatorio, HSTS y despliegue pendiente | P0 | Pendiente (usuario) | 16-12-2026 |
-| SEO-E1-005 | Mapa de palabras clave y línea base competitiva | P0 | Pendiente | 17-12-2026 |
+| SEO-E1-005 | Mapa de palabras clave y línea base competitiva | P0 | Terminada · develop, sin PR · 15-12-2026 | 17-12-2026 |
 | SEO-E1-006 | Decisión de renderizado e indexabilidad sin JS | P1 | Terminada · 64b8a8a · PR #19 | 15-12-2026 |
 | SEO-E1-007 | Sitemap con `lastmod` y `hreflang` | P1 | Pendiente | 17-12-2026 |
 | SEO-E1-008 | Política explícita de crawlers | P1 | Pendiente | 17-12-2026 |
@@ -24,7 +24,7 @@ Cómo usarlas:
 | SEO-E1-011 | Canonical, parámetros y duplicados | P0 | Pendiente | 17-12-2026 |
 | SEO-E1-012 | Rendimiento y Core Web Vitals | P1 | Pendiente | 27-12-2026 |
 | SEO-E1-013 | Cabeceras de seguridad | P1 | Pendiente | 18-12-2026 |
-| SEO-E1-014 | Propuesta de valor, H1 y títulos | P0 | Bloqueada (005) | 19-12-2026 |
+| SEO-E1-014 | Propuesta de valor, H1 y títulos | P0 | Pendiente | 19-12-2026 |
 | SEO-E1-015 | Arquitectura de información y navegación | P0 | Bloqueada (014) | 21-12-2026 |
 | SEO-E1-016 | Componentes del sistema de diseño | P1 | Bloqueada (014) | 21-12-2026 |
 | SEO-E1-017 | Conversión comercial | P1 | Bloqueada (015) | 23-12-2026 |
@@ -46,7 +46,7 @@ Cómo usarlas:
 | SEO-E1-033 | Guía 00 de BEAIF en HTML | P2 | Bloqueada (032) | 27-12-2026 |
 | SEO-E1-034 | Artículos originales iniciales | P3 | Bloqueada (033) | 29-12-2026 |
 | SEO-E1-035 | Medición y conversiones | P1 | Bloqueada (003, 017) | 24-12-2026 |
-| SEO-E1-036 | Visibilidad en motores generativos | P1 | Bloqueada (005) | 18-12-2026 |
+| SEO-E1-036 | Visibilidad en motores generativos | P1 | Pendiente | 18-12-2026 |
 | SEO-E1-037 | Directorios y backlinks legítimos | P2 | Bloqueada (024, 030) | 30-12-2026 |
 | SEO-E1-038 | Revisión integral de preparación para producción | P0 | Bloqueada (todas las P0 y P1) | 31-12-2026 |
 
@@ -88,7 +88,7 @@ Cómo usarlas:
 - **Gates:** QG-6.
 - **Evidencias:** los JSON de Lighthouse resumidos, fecha y hora.
 - **Riesgos y reversión:** la variabilidad de red se mitiga con 3 ejecuciones y anotando la hora. Reversión: no aplica.
-- **Estado:** Terminada el 15-12-2026 en `docs/seo-e1-002-linea-base`. Resultado en [linea-base.md](linea-base.md): las 13 plantillas cumplen la meta de O2 salvo accesibilidad 98 en el detalle de servicio (`heading-order`). CrUX sin dato hasta 003.
+- **Estado:** Terminada el 15-12-2026 en `e9f75a2`, integrada con el PR #20. Resultado en [linea-base.md](linea-base.md): las 13 plantillas cumplen la meta de O2 salvo accesibilidad 98 en el detalle de servicio (`heading-order`). CrUX sin dato hasta 003.
 
 ### SEO-E1-003 · Search Console y Bing Webmaster Tools
 
@@ -147,7 +147,7 @@ Cómo usarlas:
 - **Gates:** QG-4 y QG-6.
 - **Evidencias:** la matriz, las fuentes y la fecha de consulta.
 - **Riesgos y reversión:** sin herramientas de volumen, la priorización es cualitativa y se ajusta con los datos de Search Console. Reversión: no aplica.
-- **Estado:** Pendiente, 17-12-2026.
+- **Estado:** Terminada el 15-12-2026, directo en `develop` por pedido del usuario. Matriz de 96 URL (77 actuales y 19 previstas) en [palabras-clave.md](palabras-clave.md) y prueba `test_palabras_clave` en verde. Volúmenes sin dato hasta tener Search Console (003).
 
 ## C1 · SEO técnico
 
@@ -332,7 +332,7 @@ Cómo usarlas:
 - **Gates:** QG comunes.
 - **Evidencias:** capturas antes y después en claro y oscuro.
 - **Riesgos y reversión:** perder términos que ya posicionan se mitiga revisando las consultas actuales en Search Console. Reversión: revertir el PR.
-- **Estado:** Bloqueada (005), 19-12-2026.
+- **Estado:** Pendiente, 19-12-2026. 005 terminada.
 
 ### SEO-E1-015 · Arquitectura de información y navegación
 
@@ -772,7 +772,7 @@ Cómo usarlas:
 - **Gates:** QG-4 y QG-6.
 - **Evidencias:** el registro y las capturas.
 - **Riesgos y reversión:** las respuestas no son deterministas, por eso se registran el modo y la fecha. Reversión: no aplica.
-- **Estado:** Bloqueada (005), 18-12-2026.
+- **Estado:** Pendiente, 18-12-2026. 005 terminada.
 
 ### SEO-E1-037 · Directorios y backlinks legítimos
 
