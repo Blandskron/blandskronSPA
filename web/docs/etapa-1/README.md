@@ -6,7 +6,7 @@ Roadmap oficial para consolidar a BLANDSKRON SpA como referente en Chile en inge
 | --- | --- |
 | Fecha límite | 31 de diciembre de 2026 |
 | Creado | 13 de diciembre de 2026, sobre `develop` en `3b92b01` (contenido igual a `main` en `3348a26`) |
-| Estado | En ejecución. SEO-E1-001 decidió 5 de las 8 preguntas (D-E1-01, 05, 06, 07 y 08). Faltan los datos de D-E1-02, 03 y 04. |
+| Estado | En ejecución. SEO-E1-001 decidió 5 de las 8 preguntas (D-E1-01, 05, 06, 07 y 08). Faltan los datos de D-E1-02, 03 y 04. SEO-E1-006 terminada (DT-E1-01). |
 | Fichas de tareas | [tareas.md](tareas.md) |
 | Reglas del proyecto | [AGENTS.md](../../../AGENTS.md), [Skill de diseño](../../../.agents/skills/blandskron-cl-v2/SKILL.md), [accesibilidad](../accesibilidad.md), [despliegue](../despliegue.md), [KronDesignSystem](../kron.md) |
 
@@ -251,6 +251,14 @@ Las decisiones bloquean las tareas indicadas. El agente propone, el usuario deci
 | D-E1-07 | Proyectos del ecosistema que se publican, por ejemplo si se agregan KronDesignSystem, Auralith o Signals, y licencia confirmada de cada uno. | 023, 024 | **Decidido (13-12-2026, usuario).** Se publican los 7 proyectos actuales, KronCode (que conserva su sección) y KronDesignSystem. Auralith y Signals quedan fuera. «Open source» se usa solo donde la licencia esté verificada en su fuente: Agnara declara Apache-2.0 en PyPI y KronDesignSystem declara MIT en npm según [kron.md](../kron.md); hay que confirmarlo en 023. Los demás proyectos se rotulan «código público» hasta que 023 o 025 confirmen su licencia. |
 | D-E1-08 | Perfil de empresa en Google (Business Profile) y en qué directorios registrarse. | 037 | **Decidido (13-12-2026, usuario).** Se crean:<br>• Perfil de empresa en Google y Bing Places, con la oficina de Morandé 835, piso 11, oficina 1107, Santiago.<br>• Página de empresa en LinkedIn.<br>• Directorios con reseñas verificadas, como Clutch o GoodFirms, solo con reseñas de clientes reales.<br>• Listados open source, como índices de servidores MCP o de paquetes Python, solo para proyectos que cumplan sus criterios.<br>El agente prepara los datos y el usuario crea las cuentas. |
 | D-E1-09 | Cualquier eliminación o cambio de URL que surja en la etapa. | Según el caso | Sin solicitudes |
+
+### Decisiones técnicas
+
+Las toma el agente dentro de las reglas de la etapa y quedan respaldadas por una prueba.
+
+| ID | Decisión | Tarea | Respaldo |
+| --- | --- | --- | --- |
+| DT-E1-01 | **Renderizado (15-12-2026).** No se agrega SSR, SSG ni prerendering. Django ya entrega el HTML completo en la respuesta del servidor, y otro mecanismo agregaría complejidad sin beneficio. Sin JS, el `<body>` conserva la clase `no-js`: `.no-js .reveal` muestra las secciones con animación y `.no-js .panel[hidden]` muestra los 6 paneles de industrias. El rotador del hero muestra la primera frase como texto; las demás son variantes decorativas en `data-phrases` y no se exigen como contenido indexable. | SEO-E1-006 | `apps/core/tests/test_indexable_sin_js.py` recorre `RUTAS_HTML_PUBLICAS` y las páginas de KronCode y KronFlow: exige un H1, párrafos, texto principal y enlaces dentro de `<main>`, ningún script en línea y ningún bloque `hidden` salvo los paneles de pestañas. |
 
 ## 8. Matriz de trazabilidad
 
