@@ -2,14 +2,14 @@
 
 Aplicación web comercial de **BLANDSKRON SpA** (`https://blandskron.cl`), construida con **Python 3.13** y **Django 6.0.11**.
 
-Secciones especiales: la [guía de KronCode](docs/kroncode/README.md) cubre la auditoría de privacidad, los enlaces de las tiendas y la sincronización de versiones. La [guía de BEAIF](docs/beaif/README.md) cubre las decisiones, la versión en inglés y la generación de documentos.
+Secciones especiales: la [guía de KronCode](docs/kroncode/README.md) cubre la auditoría de privacidad, los enlaces de las tiendas y la sincronización de versiones. La [guía de BEAIF](docs/beaif/README.md) cubre las decisiones, la versión en inglés y la generación de documentos. El roadmap vigente es la [Etapa 1 de posicionamiento orgánico](docs/etapa-1/README.md).
 
 ## Estructura
 
 - [`config/`](config/settings.py): configuración por entorno, rutas raíz, middleware CSP estricta y redirección `www` → canónico ([`config/security.py`](config/security.py)), validación E.164 de WhatsApp ([`config/whatsapp.py`](config/whatsapp.py)), context processor `SITIO` ([`config/context_processors.py`](config/context_processors.py)) y WSGI/ASGI.
-- `apps/core/`: portada (`/`), `/empresa/`, páginas legales (`/privacidad/`, `/terminos/`, `/accesibilidad/`), manejadores `403`/`404`/`500` (autónoma sin BD) y `503`, SEO JSON-LD ([`apps/core/seo.py`](apps/core/seo.py)), archivos técnicos (`/sitemap.xml`, `/robots.txt`, `/llms.txt`, `/humans.txt`, `/.well-known/security.txt`), redirecciones `301` de rutas `.html` legadas y guía visual `/_cota/` (solo con `DEBUG=True`).
+- `apps/core/`: portada (`/`), `/empresa/`, `/cultura/` (cultura organizacional y modelo laboral; textos en [`apps/core/cultura.py`](apps/core/cultura.py), sin horarios, beneficios ni vacantes no aprobados), páginas legales (`/privacidad/`, `/terminos/`, `/accesibilidad/`), manejadores `403`/`404`/`500` (autónoma sin BD) y `503`, SEO JSON-LD ([`apps/core/seo.py`](apps/core/seo.py)), archivos técnicos (`/sitemap.xml`, `/robots.txt`, `/llms.txt`, `/humans.txt`, `/.well-known/security.txt`), redirecciones `301` de rutas `.html` legadas y guía visual `/_cota/` (solo con `DEBUG=True`).
 - `apps/servicios/`: contenido estructurado ([`apps/servicios/content.py`](apps/servicios/content.py)) con las 8 soluciones, arquitectura Agente + RAG, 6 industrias, 4 modelos TI y 7 plataformas de Blandskron Lab; vistas `/servicios/`, `/servicios/<slug>/` y `/tecnologia-propia/`.
-- `apps/products/`: KronCode bilingüe en `/kroncode` y `/en/kroncode`, con el catálogo de productos y la sincronización de versiones (`python -m apps.products.releases`).
+- `apps/products/`: KronCode (`/kroncode`) y KronFlow (`/kronflow`), bilingües con su versión `/en/`, con el catálogo de productos y la sincronización de versiones (`python -m apps.products.releases`).
 - `apps/beaif/`: BEAIF en `/beaif/` y `/en/beaif/`, con contenido en `content.py` y `content_en.py`.
 - `guias/`: fuentes HTML y CSS de las tres guías descargables de la portada y de los documentos de BEAIF (`guias/beaif/`). [`guias/generar.py`](guias/generar.py) produce los archivos con los tokens del sitio: genera en `static/guias/` los PDF de las guías y en `static/beaif/` los PDF, DOCX y XLSX de BEAIF.
 - `apps/casos/`: modelo `Caso` con restricción `publicado ⇒ autorizado_por_cliente`, admin y vistas `/casos/` y `/casos/<slug>/` (`404` y sección oculta en portada mientras haya `< 2` casos publicados).

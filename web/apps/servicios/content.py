@@ -751,7 +751,8 @@ PLATAFORMAS_PROPIAS: tuple[Plataforma, ...] = (
         categoria="CRM · Automatización",
         estado="Community",
         resumen="Bandeja de WhatsApp, oportunidades y asistencia de IA con aprobación humana.",
-        url="https://github.com/Blandskron/KronFlow",
+        url="/kronflow",
+        cta="Conoce KronFlow",
     ),
     Plataforma(
         nombre="KronShield",
@@ -851,6 +852,6 @@ INSIGHTS: tuple[Insight, ...] = (
 VALORES_TALENTO: tuple[Valor, ...] = (
     Valor("Aprendizaje continuo", "Formación y certificaciones como parte del trabajo."),
     Valor("Código abierto", "Contribuye a Agnara y al ecosistema Kron."),
-    Valor("Trabajo remoto", "Modalidad remota y flexible."),
+    Valor("Trabajo híbrido", "Remoto y presencial según cada proyecto."),
     Valor("Impacto real", "Proyectos que llegan a producción."),
 )

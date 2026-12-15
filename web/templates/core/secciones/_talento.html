@@ -5,7 +5,8 @@
         {% include "components/_eyebrow.html" with texto="Talento" %}
         <h2 id="tal-title" class="h-l">Construye el futuro de la IA aplicada con nosotros.</h2>
         <p class="lead muted">Buscamos personas curiosas, rigurosas y con ganas de resolver problemas reales con tecnología.</p>
-        <div>
+        <div class="hero-actions">
+          {% include "components/_boton.html" with texto="Conoce nuestra cultura" href="/cultura/" variante="primary" %}
           {% include "components/_boton.html" with texto="Envíanos tu perfil" href="mailto:"|add:SITIO.correo|add:"?subject=Postulaci%C3%B3n%20Blandskron" variante="ghost" %}
         </div>
       </div>

@@ -43,6 +43,17 @@ Desde web ejecutar `.\.venv\Scripts\python.exe -m apps.products.releases` antes 
 
 Registrar enlaces HTTPS confirmados en stores de apps/products/catalog.py para Microsoft Store, WinGet, Flathub, Snap Store u otros canales. Verificar identidad del editor e instalación antes de activar cada ficha. Para otro producto registrar slug, repositorio, contenido bilingüe y tiendas, crear su portada en templates/products y sincronizar. La vista, las rutas, el pie, el sitemap y la plantilla interior son compartidos.
 
+## Productos publicados con sección propia
+
+Cada producto recibe su sección solo cuando su desarrollo se da por cerrado. Al publicarla, la tarjeta de la portada y de /tecnologia-propia/ apunta a la sección interna en lugar de GitHub, y el pie del sitio la enlaza.
+
+| Producto | Ruta | Contenido | Contrastado con |
+| --- | --- | --- | --- |
+| KronCode | /kroncode | apps/products/kroncode.py | Commit dc23348 |
+| KronFlow | /kronflow | apps/products/kronflow.py | v2.0.0 (11-12-2026), licencia Apache-2.0 |
+
+KronFlow se distribuye como código fuente, así que sus versiones no tienen archivos adjuntos. Sus términos indican que el conector de WhatsApp usa Baileys, que no es una API oficial, y que el proyecto no tiene afiliación con Meta. Revisa ambos puntos en cada versión mayor. La captura de la portada (static/kronflow/bandeja.png) usa datos sintéticos.
+
 - 119 pruebas de aplicaciones y 24 subpruebas correctas, incluidas solicitudes Django GET y HEAD con HTTPS simulado, CSP, indexación, sitemap y filtros de artefactos.
 - 32 pruebas E2E correctas. Chromium y axe cubren las ocho rutas en español e inglés en 320, 390, 768, 1024 y 1440 px, en claro y oscuro. Se comprobaron 160 combinaciones con acceso directo y recarga. Sin desbordes ni incidencias graves o críticas detectadas. [Escritorio](preview-light-1440.png) y [móvil](preview-dark-390.png).
 - Después de desplegar, repetir GET y recarga en navegador privado en cada URL. Revisar TLS, CSP, canonical, hreflang, robots.txt, sitemap.xml y ausencia de noindex. Comprobar los enlaces desde la aplicación y las fichas antes de solicitar certificación.

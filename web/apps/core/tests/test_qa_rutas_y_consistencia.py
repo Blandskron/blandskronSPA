@@ -21,6 +21,7 @@ RUTAS_HTML_PUBLICAS: tuple[str, ...] = (
     *(s.url for s in SERVICIOS),
     "/tecnologia-propia/",
     "/empresa/",
+    "/cultura/",
     "/contacto/",
     "/privacidad/",
     "/terminos/",

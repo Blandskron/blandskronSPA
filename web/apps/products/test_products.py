@@ -90,3 +90,23 @@ def test_release_filter():
     rows = list(published(repo, [dict(release, draft=True), dict(release, prerelease=True), release]))
     assert len(rows) == 1
     assert rows[0]["assets"] == [("app", base + "download/v1/app")]
+
+
+@pytest.mark.django_db
+def test_kronflow(client):
+    suffixes = ("", "/privacy", "/terms", "/support", "/download", "/docs", "/security", "/changelog")
+    expected = {prefix + "kronflow" + suffix for prefix in ("", "en/") for suffix in suffixes}
+    assert {path for path, params in pages() if params["slug"] == "kronflow"} == expected
+    home = client.get("/kronflow", secure=True).content.decode()
+    assert "Smart conversations." in home and "kronflow/bandeja" in home
+    assert 'href="/kronflow/download"' in home and "Apache-2.0" in home
+    assert (
+        "no tiene afiliación ni respaldo de Meta o WhatsApp"
+        in client.get("/kronflow/terms", secure=True).content.decode()
+    )
+    descargas = client.get("/kronflow/download", secure=True).content.decode()
+    assert "https://github.com/Blandskron/KronFlow/releases/tag/v2.0.0" in descargas
+    for url in ("/", "/tecnologia-propia/"):
+        html = client.get(url, secure=True).content.decode()
+        assert 'href="/kronflow"' in html
+        assert 'href="https://github.com/Blandskron/KronFlow"' not in html

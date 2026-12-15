@@ -8,6 +8,7 @@ app_name = "core"
 urlpatterns: list[URLPattern] = [
     path("", views.inicio, name="inicio"),
     path("empresa/", views.empresa, name="empresa"),
+    path("cultura/", views.cultura, name="cultura"),
     path("privacidad/", views.privacidad, name="privacidad"),
     path("terminos/", views.terminos, name="terminos"),
     path("accesibilidad/", views.accesibilidad, name="accesibilidad"),

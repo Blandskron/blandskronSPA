@@ -12,6 +12,7 @@ from apps.beaif.content import PILARES as BEAIF_PILARES
 from apps.beaif.content import rutas as beaif_rutas
 from apps.casos.models import Caso, casos_visibles
 from apps.contacto.forms import ContactoForm
+from apps.core import cultura as c
 from apps.core.seo import schema_pagina_interior, schema_portada
 from apps.products.catalog import pages as product_pages
 from apps.servicios.content import (
@@ -251,6 +252,36 @@ def empresa(request: HttpRequest) -> HttpResponse:
     )
 
 
+def cultura(request: HttpRequest) -> HttpResponse:
+    """Cultura organizacional, modelo laboral y propuesta para el talento (enlace oficial para LinkedIn)."""
+    return render(
+        request,
+        "core/cultura.html",
+        {
+            "page_title": "Cultura de ingeniería y trabajo híbrido | BLANDSKRON SpA",
+            "page_description": (
+                "Cultura, valores y modelo de trabajo híbrido de BLANDSKRON SpA: ingeniería de software "
+                "e IA aplicada en Chile, desarrollo profesional y open source."
+            ),
+            "seccion_activa": "empresa",
+            "declaraciones": c.DECLARACIONES,
+            "valores": c.VALORES,
+            "modelo_laboral": c.MODELO_LABORAL,
+            "metodologia": c.METODOLOGIA,
+            "ia_cultura": c.IA_EN_LA_CULTURA,
+            "desarrollo": (c.DESARROLLO_HOY, c.DESARROLLO_FUTURO),
+            "personas": (c.BIENESTAR, c.ETICA),
+            "perfiles": c.PERFILES,
+            "plataformas": PLATAFORMAS_PROPIAS,
+            "enlaces_ecosistema": c.ENLACES_ECOSISTEMA,
+            "indice": c.INDICE,
+            "structured_data": schema_pagina_interior(
+                (("Inicio", "/"), ("Empresa", "/empresa/"), ("Cultura", "/cultura/"))
+            ),
+        },
+    )
+
+
 def privacidad(request: HttpRequest) -> HttpResponse:
     return render(
         request,
@@ -343,6 +374,7 @@ def sitemap_xml(request: HttpRequest) -> HttpResponse:
         *(s.url for s in SERVICIOS),
         "/tecnologia-propia/",
         "/empresa/",
+        "/cultura/",
         "/contacto/",
         "/privacidad/",
         "/terminos/",
@@ -397,6 +429,7 @@ def llms_txt(request: HttpRequest) -> HttpResponse:
         f"- English version (pages and framework guide; documents in Spanish): {base}/en/beaif/\n\n"
         "## Información corporativa y contacto\n\n"
         f"- Empresa: {base}/empresa/\n"
+        f"- Cultura, valores y modelo de trabajo: {base}/cultura/\n"
         f"- Contacto comercial: {base}/contacto/\n"
         f"- Correo: {settings.CONTACT_EMAIL_PUBLIC}\n"
         "- Sede: Santiago, Chile (cobertura remota nacional)\n"

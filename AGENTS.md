@@ -13,14 +13,15 @@ Guía operativa **Agent-First** para trabajar en el sitio comercial de **BLANDSK
 3. **Sistema de diseño (Skill):** [`.agents/skills/blandskron-cl-v2/SKILL.md`](.agents/skills/blandskron-cl-v2/SKILL.md) — Tokens CSS, capas, componentes y verificación visual.
 4. **Accesibilidad:** [`web/docs/accesibilidad.md`](web/docs/accesibilidad.md) — Matriz WCAG 2.2 nivel AA.
 5. **Despliegue:** [`web/docs/despliegue.md`](web/docs/despliegue.md) — Checklist de Docker y cPanel / Passenger.
-6. **KronCode y BEAIF:** [`web/docs/kroncode/README.md`](web/docs/kroncode/README.md) y [`web/docs/beaif/README.md`](web/docs/beaif/README.md) — Decisiones vigentes, mantenimiento y publicación de cada sección especial.
+6. **Productos (KronCode, KronFlow) y BEAIF:** [`web/docs/kroncode/README.md`](web/docs/kroncode/README.md) y [`web/docs/beaif/README.md`](web/docs/beaif/README.md) — Decisiones vigentes, mantenimiento y publicación de cada sección especial.
+7. **Roadmap vigente · Etapa 1 SEO:** [`web/docs/etapa-1/README.md`](web/docs/etapa-1/README.md) y [`tareas.md`](web/docs/etapa-1/tareas.md) — Auditoría, ciclos, Gantt, decisiones pendientes y fichas SEO-E1. Léelo antes de tomar una tarea SEO-E1. Ninguna página, sección ni componente se elimina sin confirmación del usuario.
 
 ---
 
 ## Arquitectura y rutas principales
 
 - **`web/config/`:** `settings.py` (configuración por entorno), `urls.py` (incluye `handler403`/`404`/`500`), `security.py` (`CanonicalHostMiddleware` `www` → canónico y `SecurityHeadersMiddleware` con CSP estricta), `whatsapp.py` (validación E.164) y `context_processors.py` (`SITIO`, `casos_visibles`).
-- **`web/apps/core/`:** `/` (portada), `/empresa/`, `/privacidad/`, `/terminos/`, `/accesibilidad/`, `/_cota/` (solo `DEBUG=True`), `seo.py` (JSON-LD), `/sitemap.xml`, `/robots.txt`, `/llms.txt`, `/humans.txt`, `/.well-known/security.txt`, redirecciones `301` de `.html` legados y manejadores de error (`500.html` autónoma sin BD).
+- **`web/apps/core/`:** `/` (portada), `/empresa/`, `/cultura/` (cultura, modelo laboral y talento; contenido en `cultura.py`), `/privacidad/`, `/terminos/`, `/accesibilidad/`, `/_cota/` (solo `DEBUG=True`), `seo.py` (JSON-LD), `/sitemap.xml`, `/robots.txt`, `/llms.txt`, `/humans.txt`, `/.well-known/security.txt`, redirecciones `301` de `.html` legados y manejadores de error (`500.html` autónoma sin BD).
 - **`web/apps/servicios/`:** `content.py` (dataclasses inmutables con las 8 soluciones, diagrama Agente + RAG, 6 industrias, 4 modelos TI y 7 plataformas Lab), `/servicios/`, `/servicios/<slug>/` y `/tecnologia-propia/`.
 - **`web/guias/`:** fuentes de las guías PDF de la portada y de los documentos base de BEAIF (`guias/beaif/`). Tras editarlas ejecuta `guias/generar.py [guias|beaif]` y versiona juntos la fuente y los PDF/DOCX/XLSX de `web/static/guias/` o `web/static/beaif/`.
 - **`web/apps/beaif/`:** BLANDSKRON Enterprise AI Framework en `/beaif/` y `/en/beaif/`. `content.py` y `content_en.py` concentran pilares, documentos, plantillas, registros, referencias verificadas y textos de interfaz. En inglés, las páginas y la guía 00 están traducidas, y las demás descargas se mantienen en español. Las descargas aparecen solo si el archivo existe en `static/beaif/`. Usa el layout especial de `templates/especial/`.

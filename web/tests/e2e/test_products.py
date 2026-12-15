@@ -24,7 +24,8 @@ def test_products(live_server, page, axe, width, theme):
         assert page.locator("link[rel=canonical]").get_attribute("href").endswith("/" + route)
         assert_sin_desborde_horizontal(page, url)
         assert_sin_violaciones_graves(axe, page, url)
-        if params["slug"] == "kroncode" and not params["section"]:
+        if not params["section"]:
             assert page.locator(".product-screen img").evaluate("el=>el.naturalWidth") > 0
-            if os.getenv("PRODUCT_SCREENSHOTS") and width in (390, 1440) and params["lang"] == "es":
+            capturar = params["slug"] == "kroncode" and params["lang"] == "es" and width in (390, 1440)
+            if os.getenv("PRODUCT_SCREENSHOTS") and capturar:
                 page.screenshot(path=f"../preview-{theme}-{width}.png", full_page=True)
