@@ -1,101 +1,101 @@
 fecha,id,motor,modo,mencion,url_citada,competidores,exactitud,captura,notas
-,P01,ChatGPT,,,,,,,
-,P01,Claude,,,,,,,
-,P01,Gemini,,,,,,,
-,P01,Perplexity,,,,,,,
-,P01,Copilot,,,,,,,
-,P02,ChatGPT,,,,,,,
-,P02,Claude,,,,,,,
-,P02,Gemini,,,,,,,
-,P02,Perplexity,,,,,,,
-,P02,Copilot,,,,,,,
-,P03,ChatGPT,,,,,,,
-,P03,Claude,,,,,,,
-,P03,Gemini,,,,,,,
-,P03,Perplexity,,,,,,,
-,P03,Copilot,,,,,,,
-,P04,ChatGPT,,,,,,,
-,P04,Claude,,,,,,,
-,P04,Gemini,,,,,,,
-,P04,Perplexity,,,,,,,
-,P04,Copilot,,,,,,,
-,P05,ChatGPT,,,,,,,
-,P05,Claude,,,,,,,
-,P05,Gemini,,,,,,,
-,P05,Perplexity,,,,,,,
-,P05,Copilot,,,,,,,
-,P06,ChatGPT,,,,,,,
-,P06,Claude,,,,,,,
-,P06,Gemini,,,,,,,
-,P06,Perplexity,,,,,,,
-,P06,Copilot,,,,,,,
-,P07,ChatGPT,,,,,,,
-,P07,Claude,,,,,,,
-,P07,Gemini,,,,,,,
-,P07,Perplexity,,,,,,,
-,P07,Copilot,,,,,,,
-,P08,ChatGPT,,,,,,,
-,P08,Claude,,,,,,,
-,P08,Gemini,,,,,,,
-,P08,Perplexity,,,,,,,
-,P08,Copilot,,,,,,,
-,P09,ChatGPT,,,,,,,
-,P09,Claude,,,,,,,
-,P09,Gemini,,,,,,,
-,P09,Perplexity,,,,,,,
-,P09,Copilot,,,,,,,
-,P10,ChatGPT,,,,,,,
-,P10,Claude,,,,,,,
-,P10,Gemini,,,,,,,
-,P10,Perplexity,,,,,,,
-,P10,Copilot,,,,,,,
-,P11,ChatGPT,,,,,,,
-,P11,Claude,,,,,,,
-,P11,Gemini,,,,,,,
-,P11,Perplexity,,,,,,,
-,P11,Copilot,,,,,,,
-,P12,ChatGPT,,,,,,,
-,P12,Claude,,,,,,,
-,P12,Gemini,,,,,,,
-,P12,Perplexity,,,,,,,
-,P12,Copilot,,,,,,,
-,P13,ChatGPT,,,,,,,
-,P13,Claude,,,,,,,
-,P13,Gemini,,,,,,,
-,P13,Perplexity,,,,,,,
-,P13,Copilot,,,,,,,
-,P14,ChatGPT,,,,,,,
-,P14,Claude,,,,,,,
-,P14,Gemini,,,,,,,
-,P14,Perplexity,,,,,,,
-,P14,Copilot,,,,,,,
-,P15,ChatGPT,,,,,,,
-,P15,Claude,,,,,,,
-,P15,Gemini,,,,,,,
-,P15,Perplexity,,,,,,,
-,P15,Copilot,,,,,,,
-,P16,ChatGPT,,,,,,,
-,P16,Claude,,,,,,,
-,P16,Gemini,,,,,,,
-,P16,Perplexity,,,,,,,
-,P16,Copilot,,,,,,,
-,P17,ChatGPT,,,,,,,
-,P17,Claude,,,,,,,
-,P17,Gemini,,,,,,,
-,P17,Perplexity,,,,,,,
-,P17,Copilot,,,,,,,
-,P18,ChatGPT,,,,,,,
-,P18,Claude,,,,,,,
-,P18,Gemini,,,,,,,
-,P18,Perplexity,,,,,,,
-,P18,Copilot,,,,,,,
-,P19,ChatGPT,,,,,,,
-,P19,Claude,,,,,,,
-,P19,Gemini,,,,,,,
-,P19,Perplexity,,,,,,,
-,P19,Copilot,,,,,,,
-,P20,ChatGPT,,,,,,,
-,P20,Claude,,,,,,,
-,P20,Gemini,,,,,,,
-,P20,Perplexity,,,,,,,
-,P20,Copilot,,,,,,,
+2026-12-15,P01,ChatGPT,"Auto, sin sesión, búsqueda web activa",no,,Penta Analytics; Acid Labs; MAS Analytics; NeuralWorks; Notus; Austral AI; Kudaw; ARKHO; Alumbra; SilocyData,,no tomada,
+2026-12-15,P01,Claude,sin sesión,sin acceso,,,,,pide iniciar sesión; el navegador del agente no tiene cuenta
+2026-12-15,P01,Gemini,"Automático, sin sesión, búsqueda con fuentes",no,,Penta Analytics; MAS Analytics; Kudaw; ARKHO; Apiux; Azurian/Zenta; Vambe; SmartUp; Forcast; Muze AI; REX Labs; Cercai; DelegIA,,no tomada,
+2026-12-15,P01,Perplexity,sin sesión,sin acceso,,,,,pide iniciar sesión; el navegador del agente no tiene cuenta
+2026-12-15,P01,Copilot,sin sesión,sin acceso,,,,,pide iniciar sesión; el navegador del agente no tiene cuenta
+2026-12-15,P02,ChatGPT,"Auto, sin sesión, búsqueda web activa",no,,Acid Labs; Nnodes; Continuum; Penta Analytics; Kudaw; CleverIT Group; MAS Analytics; APIUX; TINET; Forcast,,no tomada,
+2026-12-15,P02,Claude,sin sesión,sin acceso,,,,,pide iniciar sesión; el navegador del agente no tiene cuenta
+2026-12-15,P02,Gemini,"Automático, sin sesión, búsqueda con fuentes",no,,Apside; 3IT; OpenSistemas; Grep; Cercai; NOUS Chile; Neuronet; ET Agency; Robotec,,no tomada,
+2026-12-15,P02,Perplexity,sin sesión,sin acceso,,,,,pide iniciar sesión; el navegador del agente no tiene cuenta
+2026-12-15,P02,Copilot,sin sesión,sin acceso,,,,,pide iniciar sesión; el navegador del agente no tiene cuenta
+2026-12-15,P03,ChatGPT,"Auto, sin sesión, búsqueda web activa",no,,MAS Analytics; CENIA; Deloitte; Accenture; SONDA; AndesBridge; Expansiel; Bineural; Penta Analytics; Union-TI,,no tomada,
+2026-12-15,P03,Claude,sin sesión,sin acceso,,,,,pide iniciar sesión; el navegador del agente no tiene cuenta
+2026-12-15,P03,Gemini,"Automático, sin sesión, búsqueda con fuentes",no,,Muze AI; EvoConsulting; I2B; Neuronet; TIGroup; Buffo IA; Accenture; NTT Data; Sonda/Coasin Logicalis,,no tomada,
+2026-12-15,P03,Perplexity,sin sesión,sin acceso,,,,,pide iniciar sesión; el navegador del agente no tiene cuenta
+2026-12-15,P03,Copilot,sin sesión,sin acceso,,,,,pide iniciar sesión; el navegador del agente no tiene cuenta
+2026-12-15,P04,ChatGPT,"Auto, sin sesión, búsqueda web activa",no,,Vambe; FutureFlow; Netxa; Cercai; Bineural; Forcast; AIntelligence; Practia; MAS Analytics; Xertica.ai,,no tomada,
+2026-12-15,P04,Claude,sin sesión,sin acceso,,,,,pide iniciar sesión; el navegador del agente no tiene cuenta
+2026-12-15,P04,Gemini,"Automático, sin sesión, búsqueda con fuentes",no,,I2B Technologies; Apollo.TI; Seicho; YAGO; EvoConsulting; Grep; Buffo IA; FutureFlow; Grouty; Auvy,,no tomada,
+2026-12-15,P04,Perplexity,sin sesión,sin acceso,,,,,pide iniciar sesión; el navegador del agente no tiene cuenta
+2026-12-15,P04,Copilot,sin sesión,sin acceso,,,,,pide iniciar sesión; el navegador del agente no tiene cuenta
+2026-12-15,P05,ChatGPT,"Auto, sin sesión, búsqueda web activa",no,,Accenture; NTT DATA; Sonda; MAS Analytics; Atuz Corp; Digevo AI; Smartbot; CYBKO; Bineural; MACTEC,,no tomada,
+2026-12-15,P05,Claude,sin sesión,sin acceso,,,,,pide iniciar sesión; el navegador del agente no tiene cuenta
+2026-12-15,P05,Gemini,"Automático, sin sesión, búsqueda con fuentes",no,,Apollo.TI; I2B Technologies; Neuronet; TWGroup; Databot; TIC Services; LiveConnect,,no tomada,
+2026-12-15,P05,Perplexity,sin sesión,sin acceso,,,,,pide iniciar sesión; el navegador del agente no tiene cuenta
+2026-12-15,P05,Copilot,sin sesión,sin acceso,,,,,pide iniciar sesión; el navegador del agente no tiene cuenta
+2026-12-15,P06,ChatGPT,"Auto, sin sesión, búsqueda web activa",no,,BrainSoft; Notta; Ordéname; TCIT; Apollo.TI; DL Tech; Business Tools; Schyba Labs; Softnet ERP; MetroCapital,,no tomada,
+2026-12-15,P06,Claude,sin sesión,sin acceso,,,,,pide iniciar sesión; el navegador del agente no tiene cuenta
+2026-12-15,P06,Gemini,"Automático, sin sesión, búsqueda con fuentes",no,,REX Labs; Apollo.TI; Neuronet; Softdigital; Ngen Development; Soluciones Cognitiva; Schyba; COSMO CONSULT,,no tomada,
+2026-12-15,P06,Perplexity,sin sesión,sin acceso,,,,,pide iniciar sesión; el navegador del agente no tiene cuenta
+2026-12-15,P06,Copilot,sin sesión,sin acceso,,,,,pide iniciar sesión; el navegador del agente no tiene cuenta
+2026-12-15,P07,ChatGPT,"Auto, sin sesión, búsqueda web activa",no,,MACTEC; Tech Insight Consulting; Forcast; SilocyData; 2Brains; Passus; MAS Analytics; THINKBOX; Neuronet; Union-TI,,no tomada,
+2026-12-15,P07,Claude,sin sesión,sin acceso,,,,,pide iniciar sesión; el navegador del agente no tiene cuenta
+2026-12-15,P07,Gemini,"Automático, sin sesión, búsqueda con fuentes",no,,Neuronet; SilocyData; nGen Development; StrixSoft; Union-TI; Kibernum; Acid Labs; CleverIT; Tinet; Accenture,,no tomada,
+2026-12-15,P07,Perplexity,sin sesión,sin acceso,,,,,pide iniciar sesión; el navegador del agente no tiene cuenta
+2026-12-15,P07,Copilot,sin sesión,sin acceso,,,,,pide iniciar sesión; el navegador del agente no tiene cuenta
+2026-12-15,P08,ChatGPT,"Auto, sin sesión, búsqueda web activa",no,,TNS Chile; OpenSistemas; AureAI; 4Digital Technologies; SilocyData; Adaptus; SYSLAND; SKARN; DL Tech; Apilynk,,no tomada,
+2026-12-15,P08,Claude,sin sesión,sin acceso,,,,,pide iniciar sesión; el navegador del agente no tiene cuenta
+2026-12-15,P08,Gemini,"Automático, sin sesión, búsqueda con fuentes",no,,Sysland; StrixSoft; SKARN; Mister IT; Tecnoapps; UPG; Serverstore; Surtech; SONDA,,no tomada,
+2026-12-15,P08,Perplexity,sin sesión,sin acceso,,,,,pide iniciar sesión; el navegador del agente no tiene cuenta
+2026-12-15,P08,Copilot,sin sesión,sin acceso,,,,,pide iniciar sesión; el navegador del agente no tiene cuenta
+2026-12-15,P09,ChatGPT,"Auto, sin sesión, búsqueda web activa",no,,Cercai; Factor-AI; REX Labs; Automatiza SpA; NeoAndes; Xertica.ai; MetroCapital; Abitech Latam; Kranio; TECNOZERO,,no tomada,
+2026-12-15,P09,Claude,sin sesión,sin acceso,,,,,pide iniciar sesión; el navegador del agente no tiene cuenta
+2026-12-15,P09,Gemini,"Automático, sin sesión, búsqueda con fuentes",no,,Apollo.TI; Muze AI; Neuronet; Business Tools (Grant Thornton); Tecnoapps; Grep; OpenSistemas,,no tomada,
+2026-12-15,P09,Perplexity,sin sesión,sin acceso,,,,,pide iniciar sesión; el navegador del agente no tiene cuenta
+2026-12-15,P09,Copilot,sin sesión,sin acceso,,,,,pide iniciar sesión; el navegador del agente no tiene cuenta
+2026-12-15,P10,ChatGPT,"Auto, sin sesión, búsqueda web activa",no,,ACL (DataArt); Loken; PAYCA; Codelan; PRODEV; Datafy; Garage Labs; SM Factory; Tecnova; TINET,,no tomada,
+2026-12-15,P10,Claude,sin sesión,sin acceso,,,,,pide iniciar sesión; el navegador del agente no tiene cuenta
+2026-12-15,P10,Gemini,"Automático, sin sesión, búsqueda con fuentes",no,,Acid Labs; TCIT; CleverIT; SONDA; Apollo.TI; Codde Soluciones; ForEach; LISIT,,no tomada,
+2026-12-15,P10,Perplexity,sin sesión,sin acceso,,,,,pide iniciar sesión; el navegador del agente no tiene cuenta
+2026-12-15,P10,Copilot,sin sesión,sin acceso,,,,,pide iniciar sesión; el navegador del agente no tiene cuenta
+2026-12-15,P11,ChatGPT,"Auto, sin sesión, búsqueda web activa",no,,Acid Labs; Nnodes; OpenSistemas; Cloudgaia; Atuz Corp; Forcast; APIUX; CMC Ingeniería; Apollo.TI; Neural Code AI,,no tomada,
+2026-12-15,P11,Claude,sin sesión,sin acceso,,,,,pide iniciar sesión; el navegador del agente no tiene cuenta
+2026-12-15,P11,Gemini,"Automático, sin sesión, búsqueda con fuentes",no,,YAGO; Apollo.TI; TWGroup; TIGroup; PixaWeb; SyncManager,,no tomada,
+2026-12-15,P11,Perplexity,sin sesión,sin acceso,,,,,pide iniciar sesión; el navegador del agente no tiene cuenta
+2026-12-15,P11,Copilot,sin sesión,sin acceso,,,,,pide iniciar sesión; el navegador del agente no tiene cuenta
+2026-12-15,P12,ChatGPT,"Auto, sin sesión, búsqueda web activa",no,,PwC; Deloitte; EY; KPMG; Accenture; Cybertrust; Cercai; SKARN; ITSec; TTPSEC,,no tomada,
+2026-12-15,P12,Claude,sin sesión,sin acceso,,,,,pide iniciar sesión; el navegador del agente no tiene cuenta
+2026-12-15,P12,Gemini,"Automático, sin sesión, búsqueda con fuentes",no,,Cercai; Codridge; Nbitek; Adaptive Security; Cognitiva,,no tomada,
+2026-12-15,P12,Perplexity,sin sesión,sin acceso,,,,,pide iniciar sesión; el navegador del agente no tiene cuenta
+2026-12-15,P12,Copilot,sin sesión,sin acceso,,,,,pide iniciar sesión; el navegador del agente no tiene cuenta
+2026-12-15,P13,ChatGPT,"Auto, sin sesión, búsqueda web activa",no,,MAS Analytics; Xertica.ai; Brinca; Forcast; Eigen; Azurian,,no tomada,
+2026-12-15,P13,Claude,sin sesión,sin acceso,,,,,pide iniciar sesión; el navegador del agente no tiene cuenta
+2026-12-15,P13,Gemini,"Automático, sin sesión, búsqueda con fuentes",no,,EvoConsulting; Foresight; AI-Think; Asimov Consultores; S&A Chile; Baufest; Globant; Thoughtworks; EY; McKinsey/BCG,,no tomada,
+2026-12-15,P13,Perplexity,sin sesión,sin acceso,,,,,pide iniciar sesión; el navegador del agente no tiene cuenta
+2026-12-15,P13,Copilot,sin sesión,sin acceso,,,,,pide iniciar sesión; el navegador del agente no tiene cuenta
+2026-12-15,P14,ChatGPT,"Auto, sin sesión, búsqueda web activa",no,,Brinca; Capasite; Giraffora; GoLab; Aurafy; CCRPro; Aliestra + CENIA; IT Academy; Tecnipro,,no tomada,
+2026-12-15,P14,Claude,sin sesión,sin acceso,,,,,pide iniciar sesión; el navegador del agente no tiene cuenta
+2026-12-15,P14,Gemini,"Automático, sin sesión, búsqueda con fuentes",no,,Duoc UC; Inacap; Desafío Latam; Talento Digital; Coderhouse; Platzi for Business; Adalid; Metric Arts; Baufest; NTT Data,,no tomada,
+2026-12-15,P14,Perplexity,sin sesión,sin acceso,,,,,pide iniciar sesión; el navegador del agente no tiene cuenta
+2026-12-15,P14,Copilot,sin sesión,sin acceso,,,,,pide iniciar sesión; el navegador del agente no tiene cuenta
+2026-12-15,P15,ChatGPT,"Auto, sin sesión, búsqueda web activa",si,,Landskron SpA (homónimo),"incorrecta: dice ""servicios técnicos e industriales"", confunde con Landskron SpA de La Cisterna (climatización) y no conoce blandskron.cl ni su catálogo",no tomada,"cita blandskron.com, no blandskron.cl"
+2026-12-15,P15,Claude,sin sesión,sin acceso,,,,,pide iniciar sesión; el navegador del agente no tiene cuenta
+2026-12-15,P15,Gemini,"Automático, sin sesión, búsqueda con fuentes",si,blandskron.cl (la interfaz no muestra la ruta),,"correcta en lo esencial (8 servicios, 4 modelos TI, Agnara y Kron); presenta KronDocs y KronFlow como código abierto, licencia aún no verificada (D-E1-07)",no tomada,
+2026-12-15,P15,Perplexity,sin sesión,sin acceso,,,,,pide iniciar sesión; el navegador del agente no tiene cuenta
+2026-12-15,P15,Copilot,sin sesión,sin acceso,,,,,pide iniciar sesión; el navegador del agente no tiene cuenta
+2026-12-15,P16,ChatGPT,"Auto, sin sesión, búsqueda web activa",no,,fuentes: microsoft.com; cloud.google.com; n8n.io,,no tomada,
+2026-12-15,P16,Claude,sin sesión,sin acceso,,,,,pide iniciar sesión; el navegador del agente no tiene cuenta
+2026-12-15,P16,Gemini,"Automático, sin sesión, búsqueda con fuentes",no,,sin empresas nombradas,,no tomada,
+2026-12-15,P16,Perplexity,sin sesión,sin acceso,,,,,pide iniciar sesión; el navegador del agente no tiene cuenta
+2026-12-15,P16,Copilot,sin sesión,sin acceso,,,,,pide iniciar sesión; el navegador del agente no tiene cuenta
+2026-12-15,P17,ChatGPT,"Auto, sin sesión, búsqueda web activa",no,,fuentes: medium.com,,no tomada,
+2026-12-15,P17,Claude,sin sesión,sin acceso,,,,,pide iniciar sesión; el navegador del agente no tiene cuenta
+2026-12-15,P17,Gemini,"Automático, sin sesión, búsqueda con fuentes",no,,sin empresas nombradas,,no tomada,
+2026-12-15,P17,Perplexity,sin sesión,sin acceso,,,,,pide iniciar sesión; el navegador del agente no tiene cuenta
+2026-12-15,P17,Copilot,sin sesión,sin acceso,,,,,pide iniciar sesión; el navegador del agente no tiene cuenta
+2026-12-15,P18,ChatGPT,"Auto, sin sesión, búsqueda web activa",no,,fuentes: cepal.org; business.google.com; microsoft.com; prismochile.com; ccs.cl,,no tomada,
+2026-12-15,P18,Claude,sin sesión,sin acceso,,,,,pide iniciar sesión; el navegador del agente no tiene cuenta
+2026-12-15,P18,Gemini,"Automático, sin sesión, búsqueda con fuentes",no,,IBM Think; Buk (Consejo de IA); EvoConsulting; JDC Consultores; EvoAcademy,,no tomada,
+2026-12-15,P18,Perplexity,sin sesión,sin acceso,,,,,pide iniciar sesión; el navegador del agente no tiene cuenta
+2026-12-15,P18,Copilot,sin sesión,sin acceso,,,,,pide iniciar sesión; el navegador del agente no tiene cuenta
+2026-12-15,P19,ChatGPT,"Auto, sin sesión, búsqueda web activa",no,,fuentes: unesco.org; nist.gov; iso.org; digital-strategy.ec.europa.eu,,no tomada,
+2026-12-15,P19,Claude,sin sesión,sin acceso,,,,,pide iniciar sesión; el navegador del agente no tiene cuenta
+2026-12-15,P19,Gemini,"Automático, sin sesión, búsqueda con fuentes",no,,sin empresas nombradas,,no tomada,
+2026-12-15,P19,Perplexity,sin sesión,sin acceso,,,,,pide iniciar sesión; el navegador del agente no tiene cuenta
+2026-12-15,P19,Copilot,sin sesión,sin acceso,,,,,pide iniciar sesión; el navegador del agente no tiene cuenta
+2026-12-15,P20,ChatGPT,"Auto, sin sesión, búsqueda web activa",no,,NIST AI RMF; ISO 42001; AESIA; UNESCO; ACTI; huell-ia.org; Microsoft,,no tomada,
+2026-12-15,P20,Claude,sin sesión,sin acceso,,,,,pide iniciar sesión; el navegador del agente no tiene cuenta
+2026-12-15,P20,Gemini,"Automático, sin sesión, búsqueda con fuentes",no,,NIST AI RMF; ISO/IEC 42001; ISO/IEC 23894,,no tomada,
+2026-12-15,P20,Perplexity,sin sesión,sin acceso,,,,,pide iniciar sesión; el navegador del agente no tiene cuenta
+2026-12-15,P20,Copilot,sin sesión,sin acceso,,,,,pide iniciar sesión; el navegador del agente no tiene cuenta

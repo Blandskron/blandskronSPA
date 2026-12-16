@@ -6,7 +6,7 @@ Roadmap oficial para consolidar a BLANDSKRON SpA como referente en Chile en inge
 | --- | --- |
 | Fecha límite | 31 de diciembre de 2026 |
 | Creado | 13 de diciembre de 2026, sobre `develop` en `3b92b01` (contenido igual a `main` en `3348a26`) |
-| Estado | En ejecución. SEO-E1-001 decidió 5 de las 8 preguntas (D-E1-01, 05, 06, 07 y 08). Faltan los datos de D-E1-02, 03 y 04. SEO-E1-002, 005 y 006 terminadas ([línea base](linea-base.md), [palabras clave](palabras-clave.md) y DT-E1-01). SEO-E1-036 tiene listo el [panel de visibilidad generativa](visibilidad-generativa.md) y falta su ronda de diciembre. |
+| Estado | En ejecución. SEO-E1-001 decidió 5 de las 8 preguntas (D-E1-01, 05, 06, 07 y 08). Faltan los datos de D-E1-02, 03 y 04. SEO-E1-002, 005 y 006 terminadas ([línea base](linea-base.md), [palabras clave](palabras-clave.md) y DT-E1-01). SEO-E1-036 midió ChatGPT y Gemini en el [panel de visibilidad generativa](visibilidad-generativa.md); faltan Perplexity, Copilot y Claude. |
 | Fichas de tareas | [tareas.md](tareas.md) |
 | Reglas del proyecto | [AGENTS.md](../../../AGENTS.md), [Skill de diseño](../../../.agents/skills/blandskron-cl-v2/SKILL.md), [accesibilidad](../accesibilidad.md), [despliegue](../despliegue.md), [KronDesignSystem](../kron.md) |
 

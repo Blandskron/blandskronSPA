@@ -46,7 +46,7 @@ Cómo usarlas:
 | SEO-E1-033 | Guía 00 de BEAIF en HTML | P2 | Bloqueada (032) | 27-12-2026 |
 | SEO-E1-034 | Artículos originales iniciales | P3 | Bloqueada (033) | 29-12-2026 |
 | SEO-E1-035 | Medición y conversiones | P1 | Bloqueada (003, 017) | 24-12-2026 |
-| SEO-E1-036 | Visibilidad en motores generativos | P1 | En progreso · develop · 15-12-2026. Panel y protocolo listos; falta la ronda de diciembre | 18-12-2026 |
+| SEO-E1-036 | Visibilidad en motores generativos | P1 | En progreso · develop · 15-12-2026. ChatGPT y Gemini medidos; faltan Perplexity, Copilot y Claude (requieren sesión) | 18-12-2026 |
 | SEO-E1-037 | Directorios y backlinks legítimos | P2 | Bloqueada (024, 030) | 30-12-2026 |
 | SEO-E1-038 | Revisión integral de preparación para producción | P0 | Bloqueada (todas las P0 y P1) | 31-12-2026 |
 
@@ -772,7 +772,7 @@ Cómo usarlas:
 - **Gates:** QG-4 y QG-6.
 - **Evidencias:** el registro y las capturas.
 - **Riesgos y reversión:** las respuestas no son deterministas, por eso se registran el modo y la fecha. Reversión: no aplica.
-- **Estado:** En progreso · develop · 15-12-2026. El panel de 20 consultas, el protocolo y el registro están en [visibilidad-generativa.md](visibilidad-generativa.md). Falta ejecutar la ronda de diciembre (100 consultas) y completar su resumen.
+- **Estado:** En progreso · develop · 15-12-2026. El panel de 20 consultas, el protocolo y el registro están en [visibilidad-generativa.md](visibilidad-generativa.md). La ronda del 15-12-2026 midió ChatGPT y Gemini (40 consultas, 1 mención en cada uno, solo en la consulta de marca). Faltan las 60 consultas de Perplexity, Copilot y Claude, que exigen iniciar sesión.
 
 ### SEO-E1-037 · Directorios y backlinks legítimos
 

@@ -7,7 +7,7 @@ Mide si ChatGPT, Claude, Gemini, Perplexity y Copilot mencionan o citan a BLANDS
 | Panel | 20 consultas fijas, sacadas de los términos de prioridad Alta y Media de las secciones 3.1 y 3.3 del mapa. |
 | Motores | ChatGPT, Claude, Gemini, Perplexity y Copilot. Para Google se suma el informe de IA generativa de Search Console cuando esté verificado (SEO-E1-003). |
 | Registro | [visibilidad-generativa/2026-12.csv](visibilidad-generativa/2026-12.csv): una fila por consulta y motor (100 filas por ronda). Cada mes se agrega un archivo `AAAA-MM.csv` con las mismas columnas. |
-| Línea base | **Pendiente de ejecutar.** El panel y el formato están listos; faltan las 100 respuestas de diciembre de 2026. |
+| Línea base | **Parcial (15-12-2026).** ChatGPT y Gemini consultados (40 respuestas). Perplexity, Copilot y Claude pidieron iniciar sesión y quedan `sin acceso` hasta que alguien con cuenta complete esas 60 filas antes del 31-12-2026. |
 
 ## 1. Panel de 20 consultas
 
@@ -76,16 +76,29 @@ La etapa 1 no fija una meta numérica de mención: indexar y aparecer en motores
 
 ## 5. Línea base de diciembre de 2026
 
-Pendiente. Se completa al terminar la ronda con el resumen por motor:
+Ronda del 15 de diciembre de 2026, ejecutada por el agente en el navegador integrado de la aplicación de escritorio de Claude, desde Santiago, sin sesión iniciada en ningún motor. Cada consulta se envió una vez, en una conversación nueva, y se registró la primera respuesta.
 
-| Motor | Consultadas | Menciones | Citas | Exactitud | Competidores frecuentes |
+| Motor | Consultadas | Menciones | Citas a blandskron.cl | Exactitud | Competidores frecuentes |
 | --- | --- | --- | --- | --- | --- |
-| ChatGPT | — | — | — | — | — |
-| Claude | — | — | — | — | — |
-| Gemini | — | — | — | — | — |
-| Perplexity | — | — | — | — | — |
-| Copilot | — | — | — | — | — |
+| ChatGPT | 20 | 1 (P15) | 0 | 0 de 1 | MAS Analytics (7), Forcast (5), Penta Analytics, Acid Labs, SilocyData, Accenture, Bineural y Cercai (3) |
+| Claude | Sin acceso | — | — | — | — |
+| Gemini | 20 | 1 (P15) | 1 (P15) | 1 de 1 | Neuronet y Apollo.TI (6), EvoConsulting (4), Muze AI, Cercai y Grep (3) |
+| Perplexity | Sin acceso | — | — | — | — |
+| Copilot | Sin acceso | — | — | — | — |
 | Google (Search Console) | Depende de SEO-E1-003 | — | — | — | — |
+
+Lectura:
+
+- **Sin presencia en consultas genéricas.** En las 19 consultas sin marca, ningún motor nombra a BLANDSKRON, Agnara, KronCode, KronFlow ni BEAIF. Tampoco en P06 (MCP) ni en P20 (framework abierto de gobernanza), donde tenemos respaldo propio.
+- **La marca se confunde en ChatGPT.** En P15, ChatGPT no encuentra blandskron.cl: cita blandskron.com (sitio personal del fundador), describe «servicios técnicos e industriales» y propone como posible equivalente a Landskron SpA, una empresa de climatización con otro domicilio. Refuerza la necesidad de SEO-E1-010 (JSON-LD con `Organization`, `sameAs` y `founder`), SEO-E1-030 (coherencia NAP) y de que blandskron.com enlace a blandskron.cl como su empresa.
+- **Gemini sí conoce el sitio.** En P15 resume bien los 8 servicios y los 4 modelos de trabajo citando blandskron.cl, aunque presenta KronDocs y KronFlow como código abierto, algo que D-E1-07 aún no confirma.
+- **Competencia.** En las 40 respuestas, los más nombrados fueron MAS Analytics y Apollo.TI (8), Neuronet (7), Forcast y Cercai (6), y Acid Labs y Accenture (5). Varios coinciden con la lectura de mercado del [mapa de palabras clave](palabras-clave.md) (SilocyData, Acid Labs, Forcast).
+
+Desvíos del protocolo en esta ronda:
+
+- **Capturas.** No se guardaron capturas: el agente leyó cada respuesta con un script que extrae mención, enlaces y nombres destacados, y el CSV registra `no tomada`. Las conversaciones de ChatGPT y Gemini sin sesión no quedan guardadas.
+- **Competidores.** Se anotan hasta 10 nombres destacados por respuesta, no la lista completa.
+- **Motores sin acceso.** Perplexity, Copilot y Claude exigen iniciar sesión. Sus 60 filas se completan con una cuenta del equipo antes del 31-12-2026 y se actualiza esta tabla.
 
 ## 6. Limitaciones
 
