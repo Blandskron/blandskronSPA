@@ -110,3 +110,29 @@ def test_kronflow(client):
         html = client.get(url, secure=True).content.decode()
         assert 'href="/kronflow"' in html
         assert 'href="https://github.com/Blandskron/KronFlow"' not in html
+
+
+@pytest.mark.django_db
+def test_kronplan(client):
+    suffixes = ("", "/privacy", "/terms", "/support", "/download", "/docs", "/security", "/changelog")
+    expected = {prefix + "kronplan" + suffix for prefix in ("", "en/") for suffix in suffixes}
+    assert {path for path, params in pages() if params["slug"] == "kronplan"} == expected
+    home = client.get("/kronplan", secure=True).content.decode()
+    assert "Voten en privado." in home and "kronplan/mesa" in home
+    assert 'href="/kronplan/download"' in home and "MIT" in home
+    assert "Vote in private." in client.get("/en/kronplan", secure=True).content.decode()
+    assert "licencia MIT" in client.get("/kronplan/terms", secure=True).content.decode()
+    descargas = client.get("/kronplan/download", secure=True).content.decode()
+    assert "https://github.com/Blandskron/KronPlan/releases" in descargas
+    for url in ("/", "/tecnologia-propia/"):
+        html = client.get(url, secure=True).content.decode()
+        assert 'href="https://github.com/Blandskron/KronPlan"' not in html
+    assert 'href="/kronplan"' in client.get("/tecnologia-propia/", secure=True).content.decode()
+
+
+@pytest.mark.django_db
+def test_footer_aplicaciones(client):
+    html = client.get("/", secure=True).content.decode()
+    columna = html.split("<h2>Aplicaciones</h2>", 1)[1].split("</ul>", 1)[0]
+    for slug in ("kroncode", "kronflow", "kronplan"):
+        assert f'href="/{slug}"' in columna

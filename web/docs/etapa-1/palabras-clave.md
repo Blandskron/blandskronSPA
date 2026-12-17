@@ -92,10 +92,9 @@ Notas de canibalización:
 | `/tecnologia-propia/kronshield/` | Prevista (024) | Navegacional | KronShield | herramienta de ciberseguridad | Baja |
 | `/tecnologia-propia/kronforge/` | Prevista (024) | Navegacional | KronForge, herramientas para agentes | herramientas para agentes de IA | Media |
 | `/tecnologia-propia/kronlearn/` | Prevista (024) | Navegacional | KronLearn, aprendizaje adaptativo | plataforma de aprendizaje con IA | Baja |
-| `/tecnologia-propia/kronplan/` | Prevista (024) | Navegacional | KronPlan, estimación ágil | estimación de proyectos ágiles | Baja |
 | `/tecnologia-propia/krondesignsystem/` | Prevista (024) | Navegacional | KronDesignSystem | sistema de diseño accesible | Baja |
 
-KronCode y KronFlow tienen sección propia (`/kroncode` y `/kronflow`). SEO-E1-024 las enlaza desde el hub y no crea `/tecnologia-propia/kroncode/` ni `/tecnologia-propia/kronflow/`, para no duplicarlas.
+KronCode, KronFlow y KronPlan tienen sección propia (`/kroncode`, `/kronflow` y `/kronplan`). SEO-E1-024 las enlaza desde el hub y no crea `/tecnologia-propia/kroncode/`, `/tecnologia-propia/kronflow/` ni `/tecnologia-propia/kronplan/`, para no duplicarlas.
 
 ### 3.3 Knowledge Hub
 
@@ -188,6 +187,22 @@ Rutas propuestas para SEO-E1-031 a 033. Las guías apuntan a la intención infor
 | `/en/kronflow/security` | Actual | Informativa | KronFlow security | report a KronFlow vulnerability | Baja |
 | `/en/kronflow/terms` | Actual | Navegacional | KronFlow terms of use | KronFlow license terms | Baja |
 | `/en/kronflow/privacy` | Actual | Navegacional | KronFlow privacy policy | data processed by KronFlow | Baja |
+| `/kronplan` | Actual | Navegacional | KronPlan, planning poker open source | estimación ágil en tiempo real; votos privados hasta el reveal | Media |
+| `/kronplan/download` | Actual | Transaccional | instalar KronPlan | requisitos de KronPlan | Baja |
+| `/kronplan/docs` | Actual | Informativa | documentación de KronPlan | guía de uso de KronPlan | Baja |
+| `/kronplan/changelog` | Actual | Informativa | versiones de KronPlan | novedades de KronPlan | Baja |
+| `/kronplan/support` | Actual | Navegacional | soporte de KronPlan | reportar un problema en KronPlan | Baja |
+| `/kronplan/security` | Actual | Informativa | seguridad de KronPlan | reportar una vulnerabilidad de KronPlan | Baja |
+| `/kronplan/terms` | Actual | Navegacional | términos de uso de KronPlan | licencia de uso de KronPlan | Baja |
+| `/kronplan/privacy` | Actual | Navegacional | privacidad de KronPlan | datos que procesa KronPlan | Baja |
+| `/en/kronplan` | Actual | Navegacional | KronPlan open-source planning poker | real-time agile estimation | Baja |
+| `/en/kronplan/download` | Actual | Transaccional | install KronPlan | KronPlan requirements | Baja |
+| `/en/kronplan/docs` | Actual | Informativa | KronPlan documentation | KronPlan user guide | Baja |
+| `/en/kronplan/changelog` | Actual | Informativa | KronPlan release notes | KronPlan updates | Baja |
+| `/en/kronplan/support` | Actual | Navegacional | KronPlan support | report a KronPlan issue | Baja |
+| `/en/kronplan/security` | Actual | Informativa | KronPlan security | report a KronPlan vulnerability | Baja |
+| `/en/kronplan/terms` | Actual | Navegacional | KronPlan terms of use | KronPlan license terms | Baja |
+| `/en/kronplan/privacy` | Actual | Navegacional | KronPlan privacy policy | data processed by KronPlan | Baja |
 
 ## 4. Qué cambia en cada tarea
 

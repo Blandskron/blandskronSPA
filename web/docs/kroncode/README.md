@@ -45,14 +45,17 @@ Registrar enlaces HTTPS confirmados en stores de apps/products/catalog.py para M
 
 ## Productos publicados con sección propia
 
-Cada producto recibe su sección solo cuando su desarrollo se da por cerrado. Al publicarla, la tarjeta de la portada y de /tecnologia-propia/ apunta a la sección interna en lugar de GitHub, y el pie del sitio la enlaza.
+Cada producto recibe su sección solo cuando su desarrollo se da por cerrado. Al publicarla, la tarjeta de la portada y de /tecnologia-propia/ apunta a la sección interna en lugar de GitHub, y la columna «Aplicaciones» del pie del sitio la enlaza.
 
 | Producto | Ruta | Contenido | Contrastado con |
 | --- | --- | --- | --- |
 | KronCode | /kroncode | apps/products/kroncode.py | Commit dc23348 |
 | KronFlow | /kronflow | apps/products/kronflow.py | v2.0.0 (11-12-2026), licencia Apache-2.0 |
+| KronPlan | /kronplan | apps/products/kronplan.py | 1.0.1 declarada en pyproject.toml (17-12-2026), licencia MIT |
 
 KronFlow se distribuye como código fuente, así que sus versiones no tienen archivos adjuntos. Sus términos indican que el conector de WhatsApp usa Baileys, que no es una API oficial, y que el proyecto no tiene afiliación con Meta. Revisa ambos puntos en cada versión mayor. La captura de la portada (static/kronflow/bandeja.png) usa datos sintéticos.
+
+KronPlan también se distribuye como código fuente. Sus releases v1.0.0 y v1.0.1 siguen en borrador en GitHub, por eso apps/products/kronplan.json está vacío y las páginas de instalación e historial remiten al CHANGELOG. Al publicar una release, ejecuta la sincronización. La captura de la portada (static/kronplan/mesa.png) proviene de docs/screenshots/current/votacion-dark-1440.png del repositorio y usa datos de ejemplo.
 
 - 119 pruebas de aplicaciones y 24 subpruebas correctas, incluidas solicitudes Django GET y HEAD con HTTPS simulado, CSP, indexación, sitemap y filtros de artefactos.
 - 32 pruebas E2E correctas. Chromium y axe cubren las ocho rutas en español e inglés en 320, 390, 768, 1024 y 1440 px, en claro y oscuro. Se comprobaron 160 combinaciones con acceso directo y recarga. Sin desbordes ni incidencias graves o críticas detectadas. [Escritorio](preview-light-1440.png) y [móvil](preview-dark-390.png).

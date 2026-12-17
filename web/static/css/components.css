@@ -1945,8 +1945,8 @@
 
   .foot-grid {
     display: grid;
-    grid-template-columns: 1.4fr repeat(4, minmax(0, 1fr));
-    gap: 2.5rem;
+    grid-template-columns: 1.2fr repeat(4, minmax(0, 1fr)) minmax(0, 1.3fr);
+    gap: 2rem;
   }
 
   .foot-desc {
@@ -1992,6 +1992,17 @@
     gap: var(--e-4);
     flex-wrap: wrap;
     font-size: 0.84375rem;
+  }
+
+  @media (max-width: 75rem) {
+    .foot-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2.5rem;
+
+      & > div:first-child {
+        grid-column: 1 / -1;
+      }
+    }
   }
 
   @media (max-width: 60rem) {

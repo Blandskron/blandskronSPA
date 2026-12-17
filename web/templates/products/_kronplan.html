@@ -1,0 +1,38 @@
+{% load static %}
+<div class="product-stage">
+  <div class="wrap">
+    <p class="eyebrow">KronPlan / Open source · MIT</p>
+    <h1>{% if english %}Vote in private. <span>Reveal together.</span>{% else %}Voten en privado. <span>Revelen juntos.</span>{% endif %}</h1>
+    <p class="lead">{{ page_description }}</p>
+    <div class="product-actions">
+      {% include "components/_boton.html" with href=home|add:"/download" texto=sections.download.0 %}
+      {% include "components/_boton.html" with href=home|add:"/docs" texto=sections.docs.0 variante="ghost" %}
+    </div>
+    <a class="product-screen" href="{% static 'kronplan/mesa.png' %}">
+      <img src="{% static 'kronplan/mesa.png' %}" width="1440" height="900" fetchpriority="high" alt="{% if english %}Enlarge the KronPlan table: four people have voted on a story with their cards still hidden, and the facilitator can reveal the votes{% else %}Ampliar la mesa de KronPlan: cuatro personas votaron una historia con las cartas aún ocultas y quien facilita puede revelar los votos{% endif %}">
+    </a>
+  </div>
+</div>
+{% include "components/_separador.html" %}
+<div class="wrap product-grid product-grid--pares">
+  {% for heading,body in blocks %}
+  <section>
+    <span class="eyebrow" aria-hidden="true">0{{ forloop.counter }} /</span>
+    <h2>{{ heading }}</h2>
+    <p>{{ body }}</p>
+  </section>
+  {% endfor %}
+</div>
+{% include "components/_separador.html" %}
+<div class="wrap product-detail product-detail--texto">
+  <div>
+    <h2>{% if english %}Before your first room{% else %}Antes de abrir tu primera sala{% endif %}</h2>
+    <p>{% if english %}KronPlan runs on your infrastructure. Review the licence, the data it processes and how to report a vulnerability.{% else %}KronPlan se instala en tu infraestructura. Revisa la licencia, los datos que trata y cómo reportar una vulnerabilidad.{% endif %}</p>
+    <div class="product-actions">
+      {% include "especial/_enlace.html" with href=home|add:"/terms" texto=sections.terms.0 clase="especial-chip" %}
+      {% include "especial/_enlace.html" with href=home|add:"/privacy" texto=sections.privacy.0 clase="especial-chip" %}
+      {% include "especial/_enlace.html" with href=home|add:"/security" texto=sections.security.0 clase="especial-chip" %}
+      {% for label,url in links %}{% include "especial/_enlace.html" with href=url texto=label clase="especial-chip" %}{% endfor %}
+    </div>
+  </div>
+</div>

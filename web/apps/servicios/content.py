@@ -788,7 +788,8 @@ PLATAFORMAS_PROPIAS: tuple[Plataforma, ...] = (
             "Espacio de estimación colaborativa en tiempo real para equipos ágiles, con revelado "
             "de votos por facilitación sobre Django, Channels y Redis."
         ),
-        url="https://github.com/Blandskron/KronPlan",
+        url="/kronplan",
+        cta="Conoce KronPlan",
         en_portada=False,
     ),
 )

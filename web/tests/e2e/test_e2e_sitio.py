@@ -137,7 +137,7 @@ def test_flujo_formulario_contacto_invalido_y_valido(live_server, page: Page) ->
 @pytest.mark.django_db(transaction=True)
 def test_contrato_corporativo(live_server, page: Page) -> None:
     page.goto(live_server.url)
-    expect(page.locator(".footer h2")).to_have_count(4)
+    expect(page.locator(".footer h2")).to_have_count(5)
     page.keyboard.press("Tab")
     expect(page.locator(".skip")).to_be_focused()
     for tema in TEMAS:
