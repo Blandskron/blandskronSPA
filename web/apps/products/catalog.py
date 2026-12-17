@@ -1,5 +1,6 @@
 from .kroncode import content
 from .kronflow import content as kronflow_content
+from .kronplan import content as kronplan_content
 
 PRODUCTS = {
     "kroncode": {
@@ -13,6 +14,12 @@ PRODUCTS = {
         "name": "KronFlow",
         "repo": "Blandskron/KronFlow",
         "content": kronflow_content,
+        "stores": {},
+    },
+    "kronplan": {
+        "name": "KronPlan",
+        "repo": "Blandskron/KronPlan",
+        "content": kronplan_content,
         "stores": {},
     },
 }
